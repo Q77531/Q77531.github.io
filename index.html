@@ -116,8 +116,9 @@
     .price-card.is-bundle { border-color: rgba(90,200,250,.45); background: rgba(90,200,250,.08); }
     .price-note { margin: 0 0 18px !important; color: var(--muted) !important; font-size: 12px !important; line-height: 1.7; }
     .buy-steps { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: buy; }
-    .buy-steps li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; color: var(--muted); font-size: 13px; counter-increment: buy; }
-    .buy-steps li::before { content: counter(buy); width: 22px; height: 22px; border: 1px solid var(--line-strong); border-radius: 50%; display: grid; place-items: center; color: var(--accent); font-family: var(--mono); font-size: 12px; }
+    .buy-steps li { position: relative; padding-left: 32px; color: var(--muted); font-size: 13px; line-height: 1.7; counter-increment: buy; }
+    .buy-steps li a { color: var(--accent); }
+    .buy-steps li::before { content: counter(buy); position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border: 1px solid var(--line-strong); border-radius: 50%; display: grid; place-items: center; color: var(--accent); font-family: var(--mono); font-size: 12px; }
     .contact-stack { display: grid; gap: 12px; }
     .contact-card { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: rgba(242,239,232,.025); text-decoration: none; }
     .contact-card:hover { border-color: var(--accent); }
