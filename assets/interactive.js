@@ -30,26 +30,30 @@
 
   const render = (key) => {
     const mod = MODULES[key] || MODULES.jie;
-    grid.replaceChildren(...mod.tiles.map(([title, sub]) => {
+    grid.textContent = '';
+    mod.tiles.forEach(([title, sub]) => {
       const tile = document.createElement('div');
       tile.className = 'app-tile';
       const strong = document.createElement('strong');
       strong.textContent = title;
       const small = document.createElement('small');
       small.textContent = sub;
-      tile.append(strong, small);
-      return tile;
-    }));
-    rows.replaceChildren(...mod.rows.map(([text, value]) => {
+      tile.appendChild(strong);
+      tile.appendChild(small);
+      grid.appendChild(tile);
+    });
+    rows.textContent = '';
+    mod.rows.forEach(([text, value]) => {
       const row = document.createElement('div');
       row.className = 'app-row';
       const label = document.createElement('span');
       label.textContent = text;
       const valueEl = document.createElement('span');
       valueEl.textContent = value;
-      row.append(label, valueEl);
-      return row;
-    }));
+      row.appendChild(label);
+      row.appendChild(valueEl);
+      rows.appendChild(row);
+    });
   };
 
   const selectTab = (tab, focus) => {
@@ -83,7 +87,7 @@
   const idleSrc = 'assets/pet-idle.gif';
   let petTimer = 0;
   petButton.addEventListener('click', () => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     window.clearTimeout(petTimer);
     pet.src = idleSrc;
     petTimer = window.setTimeout(() => {
