@@ -135,22 +135,30 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .guide-toc .toc-group {
   margin: 14px 0 4px;
   color: var(--soft);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: .1em;
+  letter-spacing: .08em;
   text-transform: uppercase;
 }
 .chapter-head {
   padding: 12px 0 34px;
   border-bottom: 1px solid var(--line);
 }
-.chapter-kicker {
-  margin: 0 0 10px !important;
-  color: var(--accent) !important;
-  font-family: var(--mono);
-  font-size: 11px !important;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+.chapter-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.chapter-breadcrumb a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.chapter-breadcrumb a:hover {
+  text-decoration: underline;
 }
 .chapter-head h1 {
   margin: 0;
@@ -185,7 +193,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   margin: 0 0 5px !important;
   color: var(--muted) !important;
   font-family: var(--mono);
-  font-size: 10px !important;
+  font-size: 11px !important;
   letter-spacing: .08em;
   text-transform: uppercase;
 }
@@ -244,7 +252,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   padding-top: 8px;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
 }
 .route-grid {
   display: grid;
@@ -294,7 +302,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   display: block;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: .04em;
 }
 .chapter-nav strong {
@@ -308,6 +316,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 }
 .table-wrap {
   margin: 16px 0 22px;
+  padding: 8px;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;

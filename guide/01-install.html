@@ -42,7 +42,9 @@
 
     <div class="guide-content">
       <header class="chapter-head">
-        <p class="chapter-kicker">第 1 章 · 先把插件装起来</p>
+        <nav class="chapter-breadcrumb" aria-label="面包屑">
+          <a href="../guide.html">教程</a><span>/</span><span>第 1 章 · 先把插件装起来</span>
+        </nav>
         <h1>安装、更新与卸载</h1>
         <p class="chapter-lede">这一章只做一件事：让你的 Obsidian 里出现「Q 操作台」「Q 截面」「Q 日历」三个入口。更新时最容易出错，所以后面会单独讲清楚哪些文件要换、哪些必须留下。</p>
         <div class="chapter-meta">约 8 分钟 · 需要：电脑、Obsidian、分发包</div>
@@ -50,9 +52,9 @@
 
       <nav class="page-toc" aria-label="本页目录">
         <p class="page-toc-title">本页内容</p>
-        <a href="#check">1. 先确认三件事</a>
+        <a href="#check">1. 先确认你拿到的是哪种包</a>
         <a href="#package">2. 分发包里有什么</a>
-        <a href="#install">3. 安装 Q-Section</a>
+        <a href="#install">3. 安装（仅插件包）</a>
         <a href="#enable">4. 第一次启用</a>
         <a href="#update">5. 更新：只换三个文件</a>
         <a href="#update-pet">6. 更新 Desktop Pet</a>
@@ -61,11 +63,20 @@
       </nav>
 
       <section id="check">
-        <h2>1. 先确认三件事</h2>
+        <h2>1. 先确认你拿到的是哪种包</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>你拿到的是</th><th>怎么开始</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Starter Vault 基础版</strong></td><td>解压后打开 <code>Q-Section-Starter</code> 文件夹作为库。Q-Section 已经预装在 <code>.obsidian/plugins/qsection/</code>，直接看第 4 节「第一次启用」。</td></tr>
+              <tr><td><strong>只有插件三文件</strong></td><td>按第 3 节手动放进 <code>.obsidian/plugins/qsection/</code>，再回第 4 节启用。</td></tr>
+            </tbody>
+          </table>
+        </div>
         <ul class="checklist">
           <li>你打开的是要长期使用的那个库，不是旧库、测试库或桌面上的空文件夹。</li>
           <li>Obsidian 是当前稳定版。版本太旧时，Bases 可能打不开，Q 操作台里的总览也会缺失。</li>
-          <li>你拿到了分发包。Q-Section 是私人分发，不在社区插件市场里，安装靠手动放文件。</li>
+          <li>Q-Section 是私人分发，不在社区插件市场里；要么用预装的 Starter Vault，要么手动放三个文件。</li>
         </ul>
         <div class="callout">安装前先把整个库复制一份，或至少备份 <code>.obsidian/plugins/qsection/data.json</code>。插件装坏了可以重装，库里的笔记不要拿来冒险。</div>
       </section>
@@ -73,6 +84,7 @@
       <section id="package">
         <h2>2. 分发包里有什么</h2>
         <p>解压后先看文件，不要急着把整个压缩包拖进 Obsidian。你至少应该看到下面这些文件：</p>
+        <div class="callout">如果你打开的是 <strong>Starter Vault 基础版</strong>，Q-Section 的文件已经在 <code>.obsidian/plugins/qsection/</code> 里，不需要再复制一次。</div>
         <div class="table-wrap">
           <table>
             <thead><tr><th>插件</th><th>必须放进去的文件</th><th>说明</th></tr></thead>
@@ -86,8 +98,9 @@
       </section>
 
       <section id="install">
-        <h2>3. 安装 Q-Section</h2>
-        <p>目标只有一个：把三个文件放进库里的 <code>.obsidian/plugins/qsection/</code>。</p>
+        <h2>3. 安装 Q-Section（仅单独插件包）</h2>
+        <p>如果你用的是 Starter Vault 基础版，跳过这一节；插件已经装好。只有拿到单独三个文件时，才按下面做。</p>
+        <div class="callout">目标只有一个：把 <code>manifest.json</code>、<code>main.js</code>、<code>styles.css</code> 放进库里的 <code>.obsidian/plugins/qsection/</code>。</div>
         <ol class="steps">
           <li>先退出 Obsidian。这样不会出现文件被占用、替换到一半的情况。</li>
           <li>打开你的库文件夹。Windows 在文件资源管理器里打开；macOS 在 Finder 里打开。看不到 <code>.obsidian</code> 时，先打开「显示隐藏文件」。</li>
@@ -109,6 +122,7 @@
 
       <section id="enable">
         <h2>4. 第一次启用</h2>
+        <p>如果你用的是 Starter Vault，Q-Section 已经预装并在社区插件列表里启用；没有看到三个图标时，先执行一次「Reload app without saving」。</p>
         <p>启用后，左侧 ribbon 会出现三个图标；命令面板里也能搜到同名命令：</p>
         <div class="table-wrap">
           <table>
