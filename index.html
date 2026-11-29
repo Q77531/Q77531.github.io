@@ -63,9 +63,12 @@
     .app-top { display: flex; align-items: center; justify-content: space-between; padding: 4px 4px 16px; border-bottom: 1px solid var(--line); }
     .app-title { font-size: 14px; font-weight: 800; }
     .app-sub { color: var(--muted); font-family: var(--mono); font-size: 12px; }
-    .app-tabs { display: flex; gap: 4px; margin: 14px 0 16px; }
-    .app-tabs span { padding: 5px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 12px; }
-    .app-tabs span:first-child { color: var(--ground); background: var(--accent); border-color: var(--accent); }
+    .app-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 14px 0 16px; }
+    .app-tabs button { appearance: none; padding: 5px 9px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font-family: var(--font); font-size: 11px; line-height: 1.5; cursor: pointer; }
+    .app-tabs button:hover { border-color: var(--line-strong); color: var(--ink); }
+    .app-tabs button[aria-selected="true"] { color: var(--ground); background: var(--accent); border-color: var(--accent); }
+    .app-tabs button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .app-module-panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     .app-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .app-tile { padding: 13px; border: 1px solid var(--line); border-radius: 10px; background: rgba(17,19,24,.55); }
     .app-tile strong { display: block; font-size: 21px; letter-spacing: -.04em; }
@@ -73,7 +76,9 @@
     .app-rows { display: grid; gap: 7px; margin-top: 13px; }
     .app-row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 11px; border-radius: 8px; background: rgba(242,239,232,.05); color: var(--soft); font-size: 12px; }
     .app-row span:last-child { color: var(--accent); font-family: var(--mono); }
-    .pet-float { position: absolute; right: -10px; bottom: -24px; width: 150px; filter: drop-shadow(0 12px 18px rgba(0,0,0,.4)); transform: rotate(3deg); }
+    .pet-button { position: absolute; right: -10px; bottom: -24px; width: 150px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+    .pet-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 12px; }
+    .pet-float { display: block; width: 100%; height: auto; filter: drop-shadow(0 12px 18px rgba(0,0,0,.4)); transform: rotate(3deg); }
     section { padding: 72px 0; border-top: 1px solid var(--line); scroll-margin-top: 28px; }
     .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
     h2 { margin: 0; font-size: clamp(25px, 3vw, 36px); line-height: 1.2; letter-spacing: -.035em; }
@@ -152,7 +157,7 @@
       .site-nav { flex-wrap: wrap; gap: 12px 16px; }
       .hero { padding: 46px 0 54px; }
       .hero-art { min-height: 320px; }
-      .pet-float { width: 112px; right: 0; bottom: -12px; }
+      .pet-button { width: 112px; right: 0; bottom: -12px; }
       .grid-2, .grid-3, .update-grid, .qr-grid { grid-template-columns: 1fr; }
       .workflow { grid-template-columns: 1fr 1fr; }
       .section-head { align-items: flex-start; flex-direction: column; gap: 10px; }
@@ -193,20 +198,30 @@
           <div class="hero-glow"></div>
           <div class="app-card">
             <div class="app-top"><span class="app-title">Q 截面</span><span class="app-sub">READ ONLY · 6 MODULES</span></div>
-            <div class="app-tabs"><span>截面</span><span>推进</span><span>产出</span><span>输入</span><span>节奏</span></div>
-            <div class="app-grid">
-              <div class="app-tile"><strong>项目</strong><small>Active / Paused</small></div>
-              <div class="app-tile"><strong>领域</strong><small>长期方向</small></div>
-              <div class="app-tile"><strong>内容</strong><small>选题 → 复盘</small></div>
-              <div class="app-tile"><strong>复习</strong><small>今天到期</small></div>
+            <div class="app-tabs" role="tablist" aria-label="Q 截面模块">
+              <button type="button" role="tab" id="tab-jie" aria-selected="true" tabindex="0" data-module="jie">截面</button>
+              <button type="button" role="tab" id="tab-tuijin" aria-selected="false" tabindex="-1" data-module="tuijin">推进</button>
+              <button type="button" role="tab" id="tab-chanchu" aria-selected="false" tabindex="-1" data-module="chanchu">产出</button>
+              <button type="button" role="tab" id="tab-shuru" aria-selected="false" tabindex="-1" data-module="shuru">输入</button>
+              <button type="button" role="tab" id="tab-jiezou" aria-selected="false" tabindex="-1" data-module="jiezou">节奏</button>
             </div>
-            <div class="app-rows">
-              <div class="app-row"><span>自动路由 · 改字段就搬家</span><span>ON</span></div>
-              <div class="app-row"><span>Q 日历 · 日程 / 倒数日 / 专注</span><span>LINKED</span></div>
-              <div class="app-row"><span>Desktop Pet · 透镜 / 尺子 / 行走</span><span>ALIVE</span></div>
+            <div class="app-module-panel" id="app-panel" role="tabpanel" aria-labelledby="tab-jie" tabindex="0">
+              <div class="app-grid" id="app-grid">
+                <div class="app-tile"><strong>项目</strong><small>Active / Paused</small></div>
+                <div class="app-tile"><strong>领域</strong><small>长期方向</small></div>
+                <div class="app-tile"><strong>内容</strong><small>选题 → 复盘</small></div>
+                <div class="app-tile"><strong>复习</strong><small>今天到期</small></div>
+              </div>
+              <div class="app-rows" id="app-rows">
+                <div class="app-row"><span>自动路由 · 改字段就搬家</span><span>ON</span></div>
+                <div class="app-row"><span>Q 日历 · 日程 / 倒数日 / 专注</span><span>LINKED</span></div>
+                <div class="app-row"><span>Desktop Pet · 透镜 / 尺子 / 行走</span><span>ALIVE</span></div>
+              </div>
             </div>
           </div>
-          <img class="pet-float" src="assets/desktop-pet.png" alt="Q Section 桌宠：年轮切片师" />
+          <button class="pet-button" id="hero-pet-button" type="button" aria-label="播放桌宠待机动画">
+            <img class="pet-float" id="hero-pet" src="assets/desktop-pet.png" alt="Q Section 桌宠：年轮切片师" />
+          </button>
         </div>
       </section>
 
@@ -306,5 +321,6 @@
 
     <footer><span><span class="dot"></span>Q Section · 先跑通，再优化。</span><span><a href="https://q77531.github.io/">q77531.github.io</a> · <a href="https://github.com/Q77531/Q77531" target="_blank" rel="me">Q77531 更新记录</a></span></footer>
   </div>
+  <script src="assets/interactive.js" defer></script>
 </body>
 </html>
