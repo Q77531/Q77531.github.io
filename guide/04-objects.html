@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>4. 对象、字段与关系 · Q-Section 教程</title>
+  <meta name="description" content="Q-Section 对象教程：项目、领域、任务、资源、笔记、内容、日志七类对象，字段、状态、关系和专题层级。" />
+  <meta name="theme-color" content="#111318" />
+  <link rel="icon" href="../assets/avatar.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+  <header class="guide-header">
+    <a class="brand" href="../index.html"><span class="brand-mark">Q</span><span>Q Section</span></a>
+    <nav class="guide-nav" aria-label="教程导航">
+      <a class="back" href="../guide.html">← 教程目录</a>
+      <a href="../index.html#buy">购买 / 授权</a>
+      <a href="../index.html#contact">联系</a>
+    </nav>
+  </header>
+
+  <main class="guide-wrap">
+    <aside class="guide-toc" aria-label="教程目录">
+      <p class="guide-toc-title">教程目录</p>
+      <a href="../guide.html">教程首页</a>
+      <p class="toc-group">开始使用</p>
+      <a href="01-install.html">1. 安装、更新与卸载</a>
+      <a href="02-vault.html">2. 库、目录与备份</a>
+      <a href="03-interfaces.html">3. 三个界面</a>
+      <p class="toc-group">搭起来</p>
+      <a href="04-objects.html" class="is-current" aria-current="page">4. 对象、字段与关系</a>
+      <a href="05-routing.html">5. 路由、模板与 Base</a>
+      <p class="toc-group">每天用</p>
+      <a href="06-daily.html">6. 每天怎么用</a>
+      <a href="07-learning.html">7. 学习与复习</a>
+      <a href="08-content.html">8. 内容与产出</a>
+      <p class="toc-group">维护</p>
+      <a href="09-sync-faq.html">9. 同步、手机与排错</a>
+      <p class="toc-group">进阶</p>
+      <a href="10-ai.html">10. 和 AI 一起用</a>
+    </aside>
+
+    <div class="guide-content">
+      <header class="chapter-head">
+        <p class="chapter-kicker">第 4 章 · 让系统认识你的东西</p>
+        <h1>对象、字段与关系</h1>
+        <p class="chapter-lede">Q-Section 不是按文件夹猜内容，而是看每篇笔记最上面的 frontmatter。字段写对了，它就知道这是项目、任务还是笔记，也知道该放到哪、该和谁关联。</p>
+        <div class="chapter-meta">约 12 分钟 · 先建一个领域、一个项目、一个任务</div>
+      </header>
+
+      <nav class="page-toc" aria-label="本页目录">
+        <p class="page-toc-title">本页内容</p>
+        <a href="#what">1. 对象是什么</a>
+        <a href="#types">2. 七类对象</a>
+        <a href="#status">3. 状态和阶段</a>
+        <a href="#create">4. 用操作台新建</a>
+        <a href="#example">5. 第一个项目 / 任务 / 领域</a>
+        <a href="#relation">6. 关系怎么连</a>
+        <a href="#levels">7. 什么时候再加一层</a>
+        <a href="#mistakes">8. 常见字段错误</a>
+      </nav>
+
+      <section id="what">
+        <h2>1. 对象是什么</h2>
+        <p>对象就是「系统需要识别的一篇笔记」。它的最上面有一段属性：</p>
+        <div class="code-block"><button class="copy-button" type="button">复制</button><pre><code>---
+type: project
+status: active
+area: "[[02_Areas/学习/学习]]"
+目标: 跑通第一个 Q-Section 流程
+完成定义: 能新建、路由、复习一条笔记
+---</code></pre></div>
+        <p>其中 <code>type</code> 是最关键的字段。没有它，Q-Section 不会把这篇笔记当成项目、任务或内容，也不会自动路由。</p>
+      </section>
+
+      <section id="types">
+        <h2>2. 七类对象</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>type</th><th>放在哪</th><th>关键字段</th><th>用来做什么</th></tr></thead>
+            <tbody>
+              <tr><td><strong>project</strong></td><td><code>01_Projects/</code></td><td><code>status</code>, <code>area</code>, <code>目标</code>, <code>完成定义</code>, <code>开始</code>, <code>结束</code></td><td>有期限、有结果的一件事。</td></tr>
+              <tr><td><strong>area</strong></td><td><code>02_Areas/</code></td><td><code>status</code>, <code>目标</code>, <code>核心方向</code>, <code>校准</code></td><td>长期方向，不设完成日期。</td></tr>
+              <tr><td><strong>task</strong></td><td><code>08_Tasks/</code></td><td><code>status</code>, <code>project</code>, <code>关联领域</code>, <code>截止</code></td><td>可以勾掉的一步。</td></tr>
+              <tr><td><strong>resource</strong></td><td><code>03_Resources/</code></td><td><code>topic</code>, <code>source</code>, <code>author</code>, <code>my_take</code></td><td>书、文章、课程等资料。</td></tr>
+              <tr><td><strong>note</strong></td><td><code>03_Resources/&lt;Topic&gt;/Notes/</code></td><td><code>topic</code>, <code>note_kind</code></td><td>概念、问题、题型、方法、辨析等原子笔记。</td></tr>
+              <tr><td><strong>content</strong></td><td><code>05_Content/</code></td><td><code>content_stage</code>, <code>platform</code>, <code>topic</code>, <code>project</code>, <code>发布日期</code>, <code>链接</code></td><td>选题、脚本、素材、发布、复盘。</td></tr>
+              <tr><td><strong>journal</strong></td><td><code>07_Journal/</code></td><td><code>period</code>, <code>date</code></td><td>日 / 周 / 月 / 季 / 年日志。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small-note">不确定用哪个时：能勾掉的是任务，有完成定义的是项目，长期维持的是领域，学到的一个点是笔记，对外发布的是内容。</p>
+      </section>
+
+      <section id="status">
+        <h2>3. 状态和阶段</h2>
+        <h3>任务状态</h3>
+        <ul>
+          <li><code>todo</code>：待办。没有截止日期时进 <code>08_Tasks/每日任务</code>；有截止日期时进 <code>08_Tasks/Todo</code>。</li>
+          <li><code>doing</code>：正在做，进 <code>08_Tasks/Doing</code>。</li>
+          <li><code>done</code>：完成，进 <code>08_Tasks/Done</code>。</li>
+        </ul>
+        <h3>项目 / 领域状态</h3>
+        <ul>
+          <li><code>active</code>：进行中。</li>
+          <li><code>paused</code>：暂停。</li>
+          <li><code>done</code>：完成，归档。</li>
+          <li><code>archived</code>：归档，不再活跃。</li>
+        </ul>
+        <h3>内容阶段</h3>
+        <p><code>idea</code> → <code>draft</code> → <code>asset</code> → <code>published</code> → <code>review</code> → <code>archived</code>。改阶段时，文件会自动进入 <code>05_Content</code> 下对应目录。</p>
+      </section>
+
+      <section id="create">
+        <h2>4. 用操作台新建</h2>
+        <p>新手尽量不要手写一套字段。先用 Q 操作台 → 新建，它会套模板、放初始文件夹，并打开新文件。</p>
+        <ol class="steps">
+          <li>打开 Q 操作台，找到「新建」。</li>
+          <li>点你要的对象：项目、领域、任务、笔记、内容、资源、学习卡或日志。</li>
+          <li>在新文件里补标题、目标和关键字段。不要删掉模板里的 <code>type</code>。</li>
+          <li>保存后回 Q 截面刷新，确认它出现在对应模块。</li>
+        </ol>
+        <div class="callout">不要用「新建空白 Markdown」再手写一套字段。模板已经处理了初始路径和必填项，空白笔记很容易漏字段。</div>
+      </section>
+
+      <section id="example">
+        <h2>5. 第一个项目 / 任务 / 领域</h2>
+        <h3>领域</h3>
+        <p>先建一个长期方向，例如「学习」。领域是容器，不是任务；不要给它设「完成日期」。</p>
+        <div class="code-block"><button class="copy-button" type="button">复制</button><pre><code>---
+type: area
+status: active
+目标: 把课程、英语和项目串成可复习的结构
+核心方向: 高数 / 英语 / 项目实践
+校准: 每月看一次是否偏题
+---
+# 学习</code></pre></div>
+        <h3>项目</h3>
+        <p>项目要有「完成定义」。没有完成定义，就会变成另一个领域。</p>
+        <div class="code-block"><button class="copy-button" type="button">复制</button><pre><code>---
+type: project
+status: active
+area: "[[02_Areas/学习/学习]]"
+目标: 跑通第一个 Q-Section 流程
+完成定义: 能新建、路由、复习一条笔记
+开始: 2026-11-29
+---
+# 第一个项目</code></pre></div>
+        <h3>任务</h3>
+        <p>任务要能勾掉。写「整理英语」不是任务，写「整理 10 个英语辨析卡」才是。</p>
+        <div class="code-block"><button class="copy-button" type="button">复制</button><pre><code>---
+type: task
+status: todo
+截止: 2026-12-01
+project: "[[01_Projects/Active/第一个项目]]"
+---
+# 整理 10 个英语辨析卡</code></pre></div>
+        <p class="small-note">路径只是示例。实际链接以你库里的文件名为准，最好用 Obsidian 的链接补全，不要手打错字。</p>
+      </section>
+
+      <section id="relation">
+        <h2>6. 关系怎么连</h2>
+        <p>关系有两种写法：正文里的双链，和属性里的链接。Q-Section 主要读属性，所以关键关系尽量写进属性。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>关系</th><th>写在哪</th><th>例子</th></tr></thead>
+            <tbody>
+              <tr><td>项目属于哪个领域</td><td>项目的 <code>area</code></td><td><code>area: "[[02_Areas/学习/学习]]"</code></td></tr>
+              <tr><td>任务属于哪个项目</td><td>任务的 <code>project</code></td><td><code>project: "[[01_Projects/Active/第一个项目]]"</code></td></tr>
+              <tr><td>任务服务哪个领域</td><td>任务的 <code>关联领域</code></td><td><code>关联领域: "[[02_Areas/学习/学习]]"</code></td></tr>
+              <tr><td>内容属于哪个项目</td><td>内容的 <code>project</code></td><td><code>project: "[[01_Projects/Active/第一个项目]]"</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn">关联领域时，要选领域本体那篇笔记，例如 <code>02_Areas/学习/学习</code>，不是文件夹 <code>02_Areas/学习/</code>。选文件夹不会形成有效双链。</div>
+        <p>不确定链接写对没有：打开 Q 操作台 → 关系与推进，看当前对象能不能识别到项目 / 领域；也可以点开链接，确认能跳到目标笔记。</p>
+      </section>
+
+      <section id="levels">
+        <h2>7. 什么时候再加一层</h2>
+        <p>不要一开始就建很深的层级。先让「领域 → 项目 → 任务」跑起来，出现下面情况再加：</p>
+        <ul>
+          <li>一个项目下面有多个同方向子项目，项目页开始变长。</li>
+          <li>一个任务需要拆成多个能独立排期的子任务。</li>
+          <li>同一主题的笔记散在多个文件夹，想在一页里集中看。</li>
+        </ul>
+        <p>这时用「插入关联 Base」：在项目 / 任务 / 笔记正文里插入一个 Base 视图，把相关对象聚在同一页。不是把所有东西搬到同一个文件夹。</p>
+        <p class="small-note">层级越多，维护成本越高。两层能解决，就不要做四层。</p>
+      </section>
+
+      <section id="mistakes">
+        <h2>8. 常见字段错误</h2>
+        <div class="faq-item">
+          <h3>Q 截面看不到刚建的笔记</h3>
+          <p>先看 <code>type</code> 有没有写、值是不是拼错、大小写是否一致。再看文件是不是还在 <code>06_System</code> 或其他被排除的目录。</p>
+        </div>
+        <div class="faq-item">
+          <h3>任务跑到「每日任务」而不是 Todo</h3>
+          <p>因为 <code>status: todo</code> 且没有 <code>截止</code>。补上截止日期，再路由一次，它会进 Todo。</p>
+        </div>
+        <div class="faq-item">
+          <h3>领域关联不上</h3>
+          <p>检查链接是不是指向领域主笔记，而不是领域文件夹；链接文字是否和真实文件名完全一致。</p>
+        </div>
+        <p class="done"><strong>完成标志：</strong>你有一个领域、一个项目、一个任务，三者通过属性连起来，Q 截面能识别它们。</p>
+      </section>
+
+      <nav class="chapter-nav" aria-label="章节翻页">
+        <a class="prev" href="03-interfaces.html"><span>上一章</span><strong>三个界面</strong></a>
+        <a class="next" href="05-routing.html"><span>下一章</span><strong>路由、模板与 Base</strong></a>
+      </nav>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js" defer></script>
+</body>
+</html>

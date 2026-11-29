@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>1. 安装、更新与卸载 · Q-Section 教程</title>
+  <meta name="description" content="Q-Section 安装教程：分发包内容、桌面和手机安装、启用插件、更新时保留 data.json、卸载与回退。" />
+  <meta name="theme-color" content="#111318" />
+  <link rel="icon" href="../assets/avatar.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+  <header class="guide-header">
+    <a class="brand" href="../index.html"><span class="brand-mark">Q</span><span>Q Section</span></a>
+    <nav class="guide-nav" aria-label="教程导航">
+      <a class="back" href="../guide.html">← 教程目录</a>
+      <a href="../index.html#buy">购买 / 授权</a>
+      <a href="../index.html#contact">联系</a>
+    </nav>
+  </header>
+
+  <main class="guide-wrap">
+    <aside class="guide-toc" aria-label="教程目录">
+      <p class="guide-toc-title">教程目录</p>
+      <a href="../guide.html">教程首页</a>
+      <p class="toc-group">开始使用</p>
+      <a href="01-install.html" class="is-current" aria-current="page">1. 安装、更新与卸载</a>
+      <a href="02-vault.html">2. 库、目录与备份</a>
+      <a href="03-interfaces.html">3. 三个界面</a>
+      <p class="toc-group">搭起来</p>
+      <a href="04-objects.html">4. 对象、字段与关系</a>
+      <a href="05-routing.html">5. 路由、模板与 Base</a>
+      <p class="toc-group">每天用</p>
+      <a href="06-daily.html">6. 每天怎么用</a>
+      <a href="07-learning.html">7. 学习与复习</a>
+      <a href="08-content.html">8. 内容与产出</a>
+      <p class="toc-group">维护</p>
+      <a href="09-sync-faq.html">9. 同步、手机与排错</a>
+      <p class="toc-group">进阶</p>
+      <a href="10-ai.html">10. 和 AI 一起用</a>
+    </aside>
+
+    <div class="guide-content">
+      <header class="chapter-head">
+        <p class="chapter-kicker">第 1 章 · 先把插件装起来</p>
+        <h1>安装、更新与卸载</h1>
+        <p class="chapter-lede">这一章只做一件事：让你的 Obsidian 里出现「Q 操作台」「Q 截面」「Q 日历」三个入口。更新时最容易出错，所以后面会单独讲清楚哪些文件要换、哪些必须留下。</p>
+        <div class="chapter-meta">约 8 分钟 · 需要：电脑、Obsidian、分发包</div>
+      </header>
+
+      <nav class="page-toc" aria-label="本页目录">
+        <p class="page-toc-title">本页内容</p>
+        <a href="#check">1. 先确认三件事</a>
+        <a href="#package">2. 分发包里有什么</a>
+        <a href="#install">3. 安装 Q-Section</a>
+        <a href="#enable">4. 第一次启用</a>
+        <a href="#update">5. 更新：只换三个文件</a>
+        <a href="#update-pet">6. 更新 Desktop Pet</a>
+        <a href="#uninstall">7. 卸载与回退</a>
+        <a href="#trouble">8. 装不上怎么查</a>
+      </nav>
+
+      <section id="check">
+        <h2>1. 先确认三件事</h2>
+        <ul class="checklist">
+          <li>你打开的是要长期使用的那个库，不是旧库、测试库或桌面上的空文件夹。</li>
+          <li>Obsidian 是当前稳定版。版本太旧时，Bases 可能打不开，Q 操作台里的总览也会缺失。</li>
+          <li>你拿到了分发包。Q-Section 是私人分发，不在社区插件市场里，安装靠手动放文件。</li>
+        </ul>
+        <div class="callout">安装前先把整个库复制一份，或至少备份 <code>.obsidian/plugins/qsection/data.json</code>。插件装坏了可以重装，库里的笔记不要拿来冒险。</div>
+      </section>
+
+      <section id="package">
+        <h2>2. 分发包里有什么</h2>
+        <p>解压后先看文件，不要急着把整个压缩包拖进 Obsidian。你至少应该看到下面这些文件：</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>插件</th><th>必须放进去的文件</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Q-Section</strong></td><td><code>manifest.json</code><br><code>main.js</code><br><code>styles.css</code></td><td><code>data.json</code> 是你用起来后自动生成的设置，不在分发包里。</td></tr>
+              <tr><td><strong>Desktop Pet</strong></td><td><code>manifest.json</code><br><code>main.js</code><br><code>styles.css</code><br><code>pet.png</code><br><code>pet-idle.gif</code><br><code>pet-walk.gif</code></td><td>桌宠是可选配件，不装也能用 Q-Section。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn">如果解压后是一个外层文件夹，先打开它，认准里面的文件。<strong>不要把外层文件夹整个拖进插件目录</strong>，除非这个文件夹本身就叫 <code>qsection</code> 或 <code>desktop-pet</code>。</div>
+      </section>
+
+      <section id="install">
+        <h2>3. 安装 Q-Section</h2>
+        <p>目标只有一个：把三个文件放进库里的 <code>.obsidian/plugins/qsection/</code>。</p>
+        <ol class="steps">
+          <li>先退出 Obsidian。这样不会出现文件被占用、替换到一半的情况。</li>
+          <li>打开你的库文件夹。Windows 在文件资源管理器里打开；macOS 在 Finder 里打开。看不到 <code>.obsidian</code> 时，先打开「显示隐藏文件」。</li>
+          <li>进入 <code>.obsidian/plugins/</code>。没有 <code>plugins</code> 文件夹就自己新建一个。</li>
+          <li>新建文件夹，名字必须是 <code>qsection</code>，全小写。</li>
+          <li>把 <code>manifest.json</code>、<code>main.js</code>、<code>styles.css</code> 复制进去。不要多套一层文件夹。</li>
+          <li>重新打开 Obsidian，进入设置 → 社区插件，关闭「受限模式」，找到 Q-Section 并启用。</li>
+        </ol>
+        <div class="code-block"><button class="copy-button" type="button">复制</button><pre><code>&lt;你的库&gt;/
+  .obsidian/
+    plugins/
+      qsection/
+        manifest.json
+        main.js
+        styles.css
+        data.json   ← 用起来后自动生成，更新时保留</code></pre></div>
+        <p class="small-note">目录名错了、文件多套了一层、<code>manifest.json</code> 不在 qsection 根目录，都会导致 Obsidian 看不到插件。</p>
+      </section>
+
+      <section id="enable">
+        <h2>4. 第一次启用</h2>
+        <p>启用后，左侧 ribbon 会出现三个图标；命令面板里也能搜到同名命令：</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>入口</th><th>图标 / 命令</th><th>用途</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Q 操作台</strong></td><td><code>diamond</code> · Open Q console</td><td>唯一通用写入入口：专注、打卡、速记、新建、关系、路由。</td></tr>
+              <tr><td><strong>Q 截面</strong></td><td><code>bar-chart-3</code> · Open Q view</td><td>只读数据视图，看六个模块。</td></tr>
+              <tr><td><strong>Q 日历</strong></td><td><code>calendar-range</code> · Open Q calendar</td><td>日程、倒数日、专注入口。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout"><strong>先把 Q 主题设为「跟随」：</strong>设置 → Q-Section → Q theme → <code>Auto / 跟随</code>。这样 Obsidian 切浅色 / 深色时，Q 操作台、Q 截面、Q 日历会一起变；固定浅色或深色在相反主题下会很难看。</div>
+        <p class="done"><strong>完成标志：</strong>三个入口都能打开，Q 截面 → 系统里能看到版本号，控制台没有红色报错。</p>
+      </section>
+
+      <section id="update">
+        <h2>5. 更新：只换三个文件</h2>
+        <p>先把这句话记住：<strong>更新不是重新安装。</strong>你不需要删掉整个 <code>qsection</code> 文件夹，只需要换掉三个代码文件，把 <code>data.json</code> 留下。</p>
+        <div class="callout"><strong>为什么不能删文件夹：</strong><code>data.json</code> 里是你的插件设置。删掉它，插件会恢复默认设置；笔记本身不会丢，但专注集、打卡项目、倒计时等设置要重做。</div>
+        <div class="callout"><strong>只记四步：</strong>备份整个 <code>qsection</code> 文件夹 → 退出 Obsidian → 只替换 <code>manifest.json</code> / <code>main.js</code> / <code>styles.css</code> → 重开并确认版本。<code>data.json</code> 从头到尾不要动。</div>
+
+        <h3>更新前：备份整个插件文件夹</h3>
+        <p>不要只复制 <code>data.json</code>。把整个 <code>qsection</code> 文件夹复制到桌面或备份盘，改名成 <code>qsection-backup-日期</code>。这样新版本有问题时，可以整个换回来。</p>
+
+        <h3>更新步骤</h3>
+        <ol class="steps">
+          <li>先看当前版本：设置 → 社区插件 → Q-Section，或 Q 截面 → 系统。记下版本号，更新后用来核对。</li>
+          <li>退出 Obsidian。</li>
+          <li>打开 <code>&lt;你的库&gt;/.obsidian/plugins/qsection/</code>。</li>
+          <li>把整个 <code>qsection</code> 文件夹复制一份到桌面，改名成 <code>qsection-backup-2026-11-29</code> 这样的名字。</li>
+          <li>解压新分发包，确认里面有 <code>manifest.json</code>、<code>main.js</code>、<code>styles.css</code>。</li>
+          <li>把这三个文件复制进原来的 <code>qsection</code> 文件夹，系统问是否替换时选「替换」。</li>
+          <li><strong>不要动 <code>data.json</code></strong>。也不要把新包里的 <code>data.json</code> 覆盖进来；分发包通常没有它，如果有，也不要覆盖你的设置。</li>
+          <li>重新打开 Obsidian。如果插件没有自动启用，去设置 → 社区插件启用 Q-Section；必要时执行一次「Reload app without saving」。</li>
+          <li>再打开 Q 截面 → 系统，确认版本号已经变成新版本；随手打开 Q 操作台和 Q 日历，确认没有报错。</li>
+        </ol>
+
+        <div class="code-block"><button class="copy-button" type="button">复制</button><pre><code>更新前：
+qsection/                 qsection-backup-2026-11-29/
+  manifest.json             manifest.json
+  main.js                   main.js
+  styles.css                styles.css
+  data.json                 data.json
+
+更新时只替换：
+  manifest.json
+  main.js
+  styles.css
+
+更新后仍然保留：
+  data.json</code></pre></div>
+
+        <h3>更新后怎么确认没出问题</h3>
+        <ul>
+          <li>Q 截面 → 系统里，显示的版本号是新的。</li>
+          <li>Q 操作台能打开，左侧 sections 还在，专注集 / 打卡项目没有消失。</li>
+          <li>Q 截面能刷新，Q 日历能打开，日程还在。</li>
+        </ul>
+        <p class="small-note">如果更新后插件消失，先检查文件夹是不是变成了 <code>qsection/qsection/main.js</code> 这种多套一层；再把备份文件夹换回来，重新按步骤更新。</p>
+      </section>
+
+      <section id="update-pet">
+        <h2>6. 更新 Desktop Pet</h2>
+        <p>桌宠的更新逻辑一样：备份整个 <code>desktop-pet</code> 文件夹，替换代码和图片文件，保留 <code>data.json</code>。</p>
+        <ol class="steps">
+          <li>退出 Obsidian，打开 <code>.obsidian/plugins/desktop-pet/</code>。</li>
+          <li>把整个 <code>desktop-pet</code> 文件夹复制一份，改名成 <code>desktop-pet-backup-日期</code>。</li>
+          <li>用新包里的 <code>manifest.json</code>、<code>main.js</code>、<code>styles.css</code>、<code>pet.png</code>、<code>pet-idle.gif</code>、<code>pet-walk.gif</code> 替换旧文件。</li>
+          <li>保留原来的 <code>data.json</code>，不要覆盖。</li>
+          <li>重新打开 Obsidian，确认桌宠还在、菜单能打开、待机动作能播放。</li>
+        </ol>
+        <div class="callout">桌宠的位置、菜单和设置也在本地的 <code>data.json</code> 里，不要提交到仓库，也不要在公开截图里露出完整设置。</div>
+      </section>
+
+      <section id="uninstall">
+        <h2>7. 卸载与回退</h2>
+        <h3>只想暂时不用</h3>
+        <p>去设置 → 社区插件，关闭 Q-Section。文件夹不用删，设置和笔记都还在；想用时再启用。</p>
+        <h3>确定要卸载</h3>
+        <ol class="steps">
+          <li>先备份整个 <code>qsection</code> 文件夹，尤其是 <code>data.json</code>。</li>
+          <li>关闭插件，退出 Obsidian。</li>
+          <li>把 <code>.obsidian/plugins/qsection/</code> 整个移到备份位置，或删除到回收站。</li>
+          <li>重新打开 Obsidian。笔记不会跟着消失；消失的只是插件入口和设置。</li>
+        </ol>
+        <p>以后想恢复，把备份文件夹放回 <code>.obsidian/plugins/qsection/</code>，重新启用即可。</p>
+      </section>
+
+      <section id="trouble">
+        <h2>8. 装不上怎么查</h2>
+        <div class="faq-item">
+          <h3>社区插件列表里没有 Q-Section</h3>
+          <p>先看目录名是不是 <code>qsection</code>，再看 <code>manifest.json</code> 是不是直接在 qsection 根目录。然后确认「受限模式」已关闭，最后重载 Obsidian。</p>
+        </div>
+        <div class="faq-item">
+          <h3>启用了，但左侧没有图标</h3>
+          <p>用命令面板搜 <code>Open Q console</code>。如果能打开，说明插件正常，只是 ribbon 图标被隐藏了；右键左侧 ribbon 检查是否被折叠。</p>
+        </div>
+        <div class="faq-item">
+          <h3>更新后设置全没了</h3>
+          <p>大概率是 <code>data.json</code> 被覆盖或删掉了。退出 Obsidian，把更新前的 <code>qsection-backup-日期</code> 文件夹里的 <code>data.json</code> 复制回来，再重开。</p>
+        </div>
+        <div class="faq-item">
+          <h3>手机怎么装</h3>
+          <p>最省事：先在电脑装好，再用整库同步把 <code>.obsidian/plugins/qsection/</code> 同步到手机；手机端关闭受限模式并启用插件。手机端不适合手动改文件，能电脑装就先电脑装。</p>
+        </div>
+        <p class="done"><strong>完成标志：</strong>你知道更新时只换三个代码文件、保留 <code>data.json</code>，并且有一个能整个换回来的插件文件夹备份。</p>
+      </section>
+
+      <nav class="chapter-nav" aria-label="章节翻页">
+        <a class="prev" href="../guide.html"><span>上一页</span><strong>教程首页</strong></a>
+        <a class="next" href="02-vault.html"><span>下一章</span><strong>库、目录与备份</strong></a>
+      </nav>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js" defer></script>
+</body>
+</html>

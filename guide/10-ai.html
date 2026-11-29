@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>10. 和 AI 一起用 · Q-Section 教程</title>
+  <meta name="description" content="Q-Section AI 联动教程：只读测试、安全提问公式、迁移 / 路由 / 复盘 / 内容场景、skills 边界和隐私。" />
+  <meta name="theme-color" content="#111318" />
+  <link rel="icon" href="../assets/avatar.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+  <header class="guide-header">
+    <a class="brand" href="../index.html"><span class="brand-mark">Q</span><span>Q Section</span></a>
+    <nav class="guide-nav" aria-label="教程导航">
+      <a class="back" href="../guide.html">← 教程目录</a>
+      <a href="../index.html#buy">购买 / 授权</a>
+      <a href="../index.html#contact">联系</a>
+    </nav>
+  </header>
+
+  <main class="guide-wrap">
+    <aside class="guide-toc" aria-label="教程目录">
+      <p class="guide-toc-title">教程目录</p>
+      <a href="../guide.html">教程首页</a>
+      <p class="toc-group">开始使用</p>
+      <a href="01-install.html">1. 安装、更新与卸载</a>
+      <a href="02-vault.html">2. 库、目录与备份</a>
+      <a href="03-interfaces.html">3. 三个界面</a>
+      <p class="toc-group">搭起来</p>
+      <a href="04-objects.html">4. 对象、字段与关系</a>
+      <a href="05-routing.html">5. 路由、模板与 Base</a>
+      <p class="toc-group">每天用</p>
+      <a href="06-daily.html">6. 每天怎么用</a>
+      <a href="07-learning.html">7. 学习与复习</a>
+      <a href="08-content.html">8. 内容与产出</a>
+      <p class="toc-group">维护</p>
+      <a href="09-sync-faq.html">9. 同步、手机与排错</a>
+      <p class="toc-group">进阶</p>
+      <a href="10-ai.html" class="is-current" aria-current="page">10. 和 AI 一起用</a>
+    </aside>
+
+    <div class="guide-content">
+      <header class="chapter-head">
+        <p class="chapter-kicker">第 10 章 · 让 AI 先读，再动手</p>
+        <h1>和 AI 一起用</h1>
+        <p class="chapter-lede">AI 可以帮你读库、写草稿、查路由、做迁移计划；但它不是 Q-Section 的一部分，也不应该一上来就改你的库。这一章讲怎么把话说清楚：先只读，先给计划，你确认后再执行。</p>
+        <div class="chapter-meta">约 10 分钟 · 需要：一个能读库的 AI 助手</div>
+      </header>
+
+      <nav class="page-toc" aria-label="本页目录">
+        <p class="page-toc-title">本页内容</p>
+        <a href="#can">1. AI 能做什么，不能做什么</a>
+        <a href="#test">2. 先做一次只读测试</a>
+        <a href="#formula">3. 安全提问公式</a>
+        <a href="#scenes">4. 五个常用场景</a>
+        <a href="#skills">5. skills 是什么</a>
+        <a href="#safety">6. 安全边界</a>
+        <a href="#done">7. 完成标志</a>
+      </nav>
+
+      <section id="can">
+        <h2>1. AI 能做什么，不能做什么</h2>
+        <p>先把 AI 当成一个「能读你库的助手」，不是「会自动整理库的按钮」。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>适合让 AI 做</th><th>不要让 AI 直接做</th></tr></thead>
+            <tbody>
+              <tr><td>读目录、字段、模板和路由规则</td><td>不备份就批量移动、删除、重命名</td></tr>
+              <tr><td>给迁移清单、检查冲突、找缺失字段</td><td>替你决定哪些笔记该留、哪些该删</td></tr>
+              <tr><td>起草项目、任务、笔记、内容大纲</td><td>直接把草稿发布出去</td></tr>
+              <tr><td>解释报错、对比 Base 和字段</td><td>把 API Key、密码、私人日志贴进对话</td></tr>
+              <tr><td>按你的确认，分批执行小改动</td><td>一次说「帮我整理整个库」</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">Q-Section 负责插件界面、路由、日历和复习；AI 负责读文件、解释和起草。两者可以配合，但 AI 不是插件的一部分，不装 AI 也能正常用 Q-Section。</div>
+      </section>
+
+      <section id="test">
+        <h2>2. 先做一次只读测试</h2>
+        <p>第一次把 AI 接进库，不要先让它写文件。先确认它能读到你的规则，并且能说清楚。</p>
+        <div class="code-block"><button class="copy-button" type="button">复制</button><pre><code>请只读下面这些文件，不要修改任何文件：
+- 06_System/README.md
+- 06_System/router-rules.json
+- 06_System/模板/ 目录
+
+读完后用三句话告诉我：
+1. 这个库有哪些对象类型
+2. 路由主要看哪些字段
+3. 哪些目录不会被自动路由
+
+先只回答，不要创建、移动或删除文件。</code></pre></div>
+        <p>如果它能说出 <code>type</code>、<code>status</code>、<code>content_stage</code> 这些字段，说明它读到了规则；如果它开始猜，先让它重新读文件，不要继续让它改库。</p>
+        <p class="done"><strong>完成标志：</strong>AI 给出了回答，但你的文件列表没有任何变化。</p>
+      </section>
+
+      <section id="formula">
+        <h2>3. 安全提问公式</h2>
+        <p>新手最容易踩的坑，是只说「帮我整理一下」。AI 不知道边界，就会做得太多。把一句话拆成五段：</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>段落</th><th>你要说清楚</th><th>例子</th></tr></thead>
+            <tbody>
+              <tr><td><strong>目标</strong></td><td>你要什么结果</td><td>「帮我做旧库迁移计划」</td></tr>
+              <tr><td><strong>范围</strong></td><td>只看哪些文件 / 目录</td><td>「只看旧库和新库的 Markdown，不看附件」</td></tr>
+              <tr><td><strong>限制</strong></td><td>先不要做什么</td><td>「先只读，不要移动、删除、重命名」</td></tr>
+              <tr><td><strong>输出</strong></td><td>先给什么</td><td>「先给清单和风险，不要直接执行」</td></tr>
+              <tr><td><strong>确认</strong></td><td>什么时候才动手</td><td>「等我回复『改』，再分批处理」</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="code-block"><button class="copy-button" type="button">复制</button><pre><code>目标：帮我做旧库迁移计划。
+范围：只看两个库的 Markdown 文件，不看图片和视频。
+限制：先只读，不要移动、删除、重命名任何文件。
+输出：先给迁移清单、冲突清单和风险，不要直接执行。
+确认：等我回复「改」，再按批次处理；每批处理完先回读路径。</code></pre></div>
+        <p class="small-note">这五段不只适用于迁移。新建对象、查路由、做复盘、写内容，都可以套。</p>
+      </section>
+
+      <section id="scenes">
+        <h2>4. 五个常用场景</h2>
+
+        <h3>场景一：旧库迁移</h3>
+        <p>先让它只读扫描，不要直接搬。详细步骤在第 2 章「旧库怎么迁进来」。</p>
+        <div class="code-block"><button class="copy-button" type="button">复制</button><pre><code>先不要移动、删除或重命名任何文件。
+请对比旧库和新库，给我一份迁移清单：
+1. 建议迁移的笔记和原因
+2. 重复、冲突、可能覆盖的文件
+3. 缺 type / topic / note_kind 的笔记
+4. 建议先放进 00_Inbox 的批次
+5. 需要我先确认的风险
+先只给清单，等我确认后再分批处理。</code></pre></div>
+
+        <h3>场景二：新建项目 / 任务</h3>
+        <div class="code-block"><button class="copy-button" type="button">复制</button><pre><code>请按 06_System/模板/项目.md 的字段，帮我起草一个项目：
+- 名称：第一个 Q-Section 流程
+- 目标：跑通新建、路由、复习
+- 完成定义：能新建一个对象并让它路由
+
+先只给 frontmatter 和标题，不要创建文件；我确认后你再建。</code></pre></div>
+
+        <h3>场景三：路由 / Base 诊断</h3>
+        <div class="code-block"><button class="copy-button" type="button">复制</button><pre><code>这篇笔记没有按预期移动。
+请只读它的 frontmatter、06_System/router-rules.json
+和 06_System/审计/router-log.jsonl，
+先列出可能原因和需要检查的字段。
+不要修改任何文件，也不要猜路径。</code></pre></div>
+
+        <h3>场景四：周复盘</h3>
+        <div class="code-block"><button class="copy-button" type="button">复制</button><pre><code>请只读本周日笔记、Q 截面相关的任务 / 项目 / 内容数据。
+给我三条下周建议：
+1. 最该推进的一个项目
+2. 最该清理或暂停的一件事
+3. 最该补的一条学习卡
+
+不要写文件，不要编没有出现的数据。</code></pre></div>
+
+        <h3>场景五：内容大纲</h3>
+        <div class="code-block"><button class="copy-button" type="button">复制</button><pre><code>请按 05_Content 的 content 字段结构，
+给一个「Q-Section 新手教程」的内容大纲：
+- 目标读者：刚装好插件的人
+- 平台：小红书 / B站
+- 先给 5 个开头和 3 段结构
+- 不要写全文，不要引用别人的文案</code></pre></div>
+      </section>
+
+      <section id="skills">
+        <h2>5. skills 是什么</h2>
+        <p>如果你拿到的是带 <strong>skills</strong> 的 AI 工作流包，先分清它和插件：</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th></th><th>Q-Section 插件</th><th>skills</th></tr></thead>
+            <tbody>
+              <tr><td>放在哪</td><td><code>.obsidian/plugins/qsection/</code></td><td>AI 客户端自己的技能目录</td></tr>
+              <tr><td>谁读它</td><td>Obsidian</td><td>AI 助手</td></tr>
+              <tr><td>作用</td><td>界面、路由、日历、复习</td><td>告诉 AI 先读什么、按什么步骤做</td></tr>
+              <tr><td>没有它会怎样</td><td>插件不能用</td><td>仍可用自然语言提示；只是步骤没那么固定</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn">不要把 skills 放进 <code>.obsidian/plugins/qsection/</code>。它不是插件文件，放错位置不会让 AI 自动学会，反而会让插件目录变乱。</div>
+        <p>没有 skills 也能用这一章的方法。skills 只是把「先只读、先给计划、等确认」这些步骤写得更固定，适合不想每次重新解释的人。</p>
+      </section>
+
+      <section id="safety">
+        <h2>6. 安全边界</h2>
+        <ul class="checklist">
+          <li>批量移动、删除、重命名前，先做完整备份。</li>
+          <li>一次只处理一个批次；每批做完回读路径和链接。</li>
+          <li>不要让 AI 直接删除文件；删除默认进回收站。</li>
+          <li>不要把 API Key、账号密码、私人日志、真实姓名贴进对话。</li>
+          <li>AI 说「已完成」不算完成；你要看到文件路径、字段或视图变化。</li>
+          <li>公开截图前检查侧边栏、最近打开、通知和聊天窗口。</li>
+        </ul>
+        <div class="callout warn">AI 可能会把文件名说得很确定，但其实没读到。遇到路径、字段、数量，先让它引用出处；引用不出来就自己回读。</div>
+      </section>
+
+      <section id="done">
+        <h2>7. 完成标志</h2>
+        <p>你完成一次只读测试，AI 给了计划但没有改文件；你知道 skills 不是插件文件，也不会把批量操作交给 AI 直接执行。</p>
+        <div class="callout">下一步：回到 <a href="../guide.html">教程首页</a>，或从第 2 章开始让 AI 帮你做一份旧库迁移清单。</div>
+      </section>
+
+      <nav class="chapter-nav" aria-label="章节翻页">
+        <a class="prev" href="09-sync-faq.html"><span>上一章</span><strong>同步、手机与排错</strong></a>
+        <a class="next" href="../guide.html"><span>回到</span><strong>教程首页</strong></a>
+      </nav>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js" defer></script>
+</body>
+</html>

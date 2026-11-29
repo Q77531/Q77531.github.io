@@ -29,7 +29,7 @@
     });
   });
 
-  const tocLinks = Array.from(document.querySelectorAll('.guide-toc a[href^="#"]'));
+  const tocLinks = Array.from(document.querySelectorAll('.page-toc a[href^="#"]'));
   const sections = tocLinks
     .map((link) => document.querySelector(link.getAttribute('href')))
     .filter(Boolean);
@@ -44,10 +44,12 @@
   };
 
   const syncToc = () => {
-    const marker = window.scrollY + 150;
+    if (!sections.length) return;
+    const marker = window.scrollY + 130;
     let current = sections[0];
     sections.forEach((section) => {
-      if (section.offsetTop <= marker) current = section;
+      const top = section.getBoundingClientRect().top + window.scrollY;
+      if (top <= marker) current = section;
     });
     if (current) setActive('#' + current.id);
   };

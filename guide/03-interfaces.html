@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>3. 三个界面 · Q-Section 教程</title>
+  <meta name="description" content="Q-Section 三个界面教程：Q 操作台、Q 截面、Q 日历分别做什么，按钮去哪找，哪些是只读。" />
+  <meta name="theme-color" content="#111318" />
+  <link rel="icon" href="../assets/avatar.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+  <header class="guide-header">
+    <a class="brand" href="../index.html"><span class="brand-mark">Q</span><span>Q Section</span></a>
+    <nav class="guide-nav" aria-label="教程导航">
+      <a class="back" href="../guide.html">← 教程目录</a>
+      <a href="../index.html#buy">购买 / 授权</a>
+      <a href="../index.html#contact">联系</a>
+    </nav>
+  </header>
+
+  <main class="guide-wrap">
+    <aside class="guide-toc" aria-label="教程目录">
+      <p class="guide-toc-title">教程目录</p>
+      <a href="../guide.html">教程首页</a>
+      <p class="toc-group">开始使用</p>
+      <a href="01-install.html">1. 安装、更新与卸载</a>
+      <a href="02-vault.html">2. 库、目录与备份</a>
+      <a href="03-interfaces.html" class="is-current" aria-current="page">3. 三个界面</a>
+      <p class="toc-group">搭起来</p>
+      <a href="04-objects.html">4. 对象、字段与关系</a>
+      <a href="05-routing.html">5. 路由、模板与 Base</a>
+      <p class="toc-group">每天用</p>
+      <a href="06-daily.html">6. 每天怎么用</a>
+      <a href="07-learning.html">7. 学习与复习</a>
+      <a href="08-content.html">8. 内容与产出</a>
+      <p class="toc-group">维护</p>
+      <a href="09-sync-faq.html">9. 同步、手机与排错</a>
+      <p class="toc-group">进阶</p>
+      <a href="10-ai.html">10. 和 AI 一起用</a>
+    </aside>
+
+    <div class="guide-content">
+      <header class="chapter-head">
+        <p class="chapter-kicker">第 3 章 · 知道去哪点</p>
+        <h1>三个界面</h1>
+        <p class="chapter-lede">Q-Section 把「写、看、排日程」拆成三个入口。先记住一句话：要改东西去 Q 操作台，Q 截面只看，日程去 Q 日历。它们不是 Markdown 文件，不要到文件树里找。</p>
+        <div class="chapter-meta">约 8 分钟 · 先打开三个入口，各点一遍</div>
+      </header>
+
+      <nav class="page-toc" aria-label="本页目录">
+        <p class="page-toc-title">本页内容</p>
+        <a href="#where">1. 三个入口在哪</a>
+        <a href="#console">2. Q 操作台：唯一写入入口</a>
+        <a href="#view">3. Q 截面：只看数据</a>
+        <a href="#calendar">4. Q 日历：日程和倒数日</a>
+        <a href="#boundary">5. 三个界面的边界</a>
+        <a href="#first-run">6. 第一次点一遍</a>
+      </nav>
+
+      <section id="where">
+        <h2>1. 三个入口在哪</h2>
+        <p>安装并启用后，左侧 ribbon 会出现三个图标。找不到图标时，用命令面板搜英文命令名。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>界面</th><th>怎么打开</th><th>一句话记住</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Q 操作台</strong></td><td>左侧 <code>diamond</code> 图标；命令 <code>Open Q console</code></td><td>所有「要动手」的动作都在这里。</td></tr>
+              <tr><td><strong>Q 截面</strong></td><td>左侧 <code>bar-chart-3</code> 图标；命令 <code>Open Q view</code></td><td>看数据，不在这里改。</td></tr>
+              <tr><td><strong>Q 日历</strong></td><td>左侧 <code>calendar-range</code> 图标；命令 <code>Open Q calendar</code></td><td>日程、倒数日、专注入口。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small-note">如果三个界面和 Obsidian 颜色不搭，先回设置 → Q-Section → Q theme，确认选的是 <code>Auto / 跟随</code>。</p>
+      </section>
+
+      <section id="console">
+        <h2>2. Q 操作台：唯一写入入口</h2>
+        <p>Q 操作台是一个长面板，按从上到下的顺序分成这些区块。第一次不用全用，先知道每个区块管什么：</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>区块</th><th>你在这里做什么</th></tr></thead>
+            <tbody>
+              <tr><td><strong>当前页</strong></td><td>按你当前打开的笔记类型，显示少量动作：完成任务、改截止、关联项目 / 领域、插入 Base 等。</td></tr>
+              <tr><td><strong>专注（番茄钟）</strong></td><td>设名称、倒计时 / 正计时、时长；开始、暂停、继续、结束并记录；保存专注集。</td></tr>
+              <tr><td><strong>打卡（项目）</strong></td><td>今天逐项勾选；添加打卡目标、关联双链、归档或恢复。</td></tr>
+              <tr><td><strong>速记</strong></td><td>写一条速记；最近速记可转笔记 / 任务 / 明日任务 / 项目，也可复制或删除。</td></tr>
+              <tr><td><strong>关系与推进</strong></td><td>关联领域 / 项目 / 任务 / 笔记；完成当前对象；领域体检。</td></tr>
+              <tr><td><strong>新建</strong></td><td>学习卡、项目、领域、资源、内容、任务、日 / 周 / 月 / 季 / 年日志、笔记。</td></tr>
+              <tr><td><strong>打开总览</strong></td><td>项目、领域、学习、文化、资源、内容、任务、日志 Base。</td></tr>
+              <tr><td><strong>路由</strong></td><td>预览路由、路由当前文件、路由全库、路由健康。</td></tr>
+              <tr><td><strong>Q 截面</strong></td><td>打开只读视图；跳到专注数据、打卡数据。</td></tr>
+              <tr><td><strong>插入关联 Base</strong></td><td>在当前项目正文里插入「当前项目的任务 / 内容」视图。</td></tr>
+              <tr><td><strong>系统</strong></td><td>重载路由规则、打开 README、文件地图、路由规则。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">Q 操作台会随当前笔记变化。「当前页」区块只显示适合当前类型的动作，所以换一篇笔记后，按钮变少是正常的。</div>
+      </section>
+
+      <section id="view">
+        <h2>3. Q 截面：只看数据</h2>
+        <p>Q 截面在右侧栏打开，实时读全库 frontmatter。它不写文件、不勾任务、不转化速记；看到想改的东西，回 Q 操作台。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>模块</th><th>它回答的问题</th></tr></thead>
+            <tbody>
+              <tr><td><strong>截面</strong></td><td>今天整体怎么样？任务、项目、内容、学习、文化、日笔记、源文件各有多少；最近有什么动态；收藏了哪些锚点。</td></tr>
+              <tr><td><strong>推进</strong></td><td>哪些任务进行中、待办、逾期？每个领域挂了多少项目？</td></tr>
+              <tr><td><strong>产出</strong></td><td>内容管线走到哪一步？草稿箱里有什么？写作目标完成了多少字？</td></tr>
+              <tr><td><strong>输入</strong></td><td>阅读 / 播客进度；速记收集月历；哪些学习卡今天到期。</td></tr>
+              <tr><td><strong>节奏</strong></td><td>今天专注了多少分钟？打卡完成率、连续天数、月度打卡。</td></tr>
+              <tr><td><strong>系统</strong></td><td>插件版本、Markdown / 附件数量；README、路由规则、交接文件入口。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small-note">「输入 → 阅读 → 待复习」会显示所有到期学习卡，不只前几条；英语和高数会交错出现，列表可滚动。</p>
+      </section>
+
+      <section id="calendar">
+        <h2>4. Q 日历：日程和倒数日</h2>
+        <p>Q 日历负责「时间」。它只写两处：日笔记的 <code>### 今日安排</code>，以及 <code>data.json</code> 里的 <code>countdowns</code>。任务、项目、打卡、速记仍然只读，点击会打开来源笔记。</p>
+        <h3>四种视图</h3>
+        <ul>
+          <li><strong>月</strong>：看整月分布，点日期进入日视图。</li>
+          <li><strong>周</strong>：默认视图，适合排这一周。</li>
+          <li><strong>3 天</strong>：看眼前三天，比周视图更细。</li>
+          <li><strong>日</strong>：单日时间轴 + 全天区，适合排具体时间。</li>
+        </ul>
+        <h3>常用动作</h3>
+        <ol class="steps">
+          <li>点时间轴空白格或顶部「+ 日程」，新建日程。</li>
+          <li>点已有日程，编辑标题、日期、全天、起止、地点，或删除。</li>
+          <li>在日程编辑弹窗点「打开日笔记」，跳到这一天；如果是今天，就是今日日笔记。</li>
+          <li>左侧 Mini Calendar 下面有 Up Next 和倒数日；倒数日支持每年重复（生日）和一次性。</li>
+          <li>顶部专注胶囊可以开始 / 暂停 / 继续；左侧「专注集」点预设直接开始。</li>
+        </ol>
+        <div class="callout">日程写回日笔记后，Q 截面和 Q 日历都会读同一份数据；不要同时在日笔记里手写一份、又在日历里建一份，否则会出现重复。</div>
+      </section>
+
+      <section id="boundary">
+        <h2>5. 三个界面的边界</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>你想做的事</th><th>去哪里</th></tr></thead>
+            <tbody>
+              <tr><td>新建项目 / 任务 / 笔记</td><td>Q 操作台 → 新建</td></tr>
+              <tr><td>改任务状态、截止、关联</td><td>Q 操作台 → 当前页 / 关系与推进</td></tr>
+              <tr><td>看今天有多少逾期、多少待复习</td><td>Q 截面 → 推进 / 输入</td></tr>
+              <tr><td>排今天的时间、加生日倒数</td><td>Q 日历</td></tr>
+              <tr><td>开始一次专注</td><td>Q 操作台 → 专注，或 Q 日历顶部胶囊</td></tr>
+              <tr><td>改插件设置、看版本</td><td>Obsidian 设置 → Q-Section；版本也可在 Q 截面 → 系统看</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="first-run">
+        <h2>6. 第一次点一遍</h2>
+        <ul class="checklist">
+          <li>打开 Q 操作台，从上到下滚一遍，不点危险按钮。</li>
+          <li>打开 Q 截面，切换六个模块，找到「输入 → 阅读 → 待复习」。</li>
+          <li>打开 Q 日历，切换月 / 周 / 3 天 / 日，点一个空白格再取消。</li>
+          <li>回到 Q 操作台，点「打开总览 → 项目」，确认 Base 能打开。</li>
+        </ul>
+        <p class="done"><strong>完成标志：</strong>你能在 10 秒内说出「写入去操作台、看数据去截面、排时间去日历」，并且三个入口都不报错。</p>
+      </section>
+
+      <nav class="chapter-nav" aria-label="章节翻页">
+        <a class="prev" href="02-vault.html"><span>上一章</span><strong>库、目录与备份</strong></a>
+        <a class="next" href="04-objects.html"><span>下一章</span><strong>对象、字段与关系</strong></a>
+      </nav>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js" defer></script>
+</body>
+</html>

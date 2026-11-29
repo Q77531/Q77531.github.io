@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>9. 同步、手机与排错 · Q-Section 教程</title>
+  <meta name="description" content="Q-Section 同步与排错教程：同步和备份的区别、整库同步、手机启用、插件更新顺序、冲突处理和常见问题。" />
+  <meta name="theme-color" content="#111318" />
+  <link rel="icon" href="../assets/avatar.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+  <header class="guide-header">
+    <a class="brand" href="../index.html"><span class="brand-mark">Q</span><span>Q Section</span></a>
+    <nav class="guide-nav" aria-label="教程导航">
+      <a class="back" href="../guide.html">← 教程目录</a>
+      <a href="../index.html#buy">购买 / 授权</a>
+      <a href="../index.html#contact">联系</a>
+    </nav>
+  </header>
+
+  <main class="guide-wrap">
+    <aside class="guide-toc" aria-label="教程目录">
+      <p class="guide-toc-title">教程目录</p>
+      <a href="../guide.html">教程首页</a>
+      <p class="toc-group">开始使用</p>
+      <a href="01-install.html">1. 安装、更新与卸载</a>
+      <a href="02-vault.html">2. 库、目录与备份</a>
+      <a href="03-interfaces.html">3. 三个界面</a>
+      <p class="toc-group">搭起来</p>
+      <a href="04-objects.html">4. 对象、字段与关系</a>
+      <a href="05-routing.html">5. 路由、模板与 Base</a>
+      <p class="toc-group">每天用</p>
+      <a href="06-daily.html">6. 每天怎么用</a>
+      <a href="07-learning.html">7. 学习与复习</a>
+      <a href="08-content.html">8. 内容与产出</a>
+      <p class="toc-group">维护</p>
+      <a href="09-sync-faq.html" class="is-current" aria-current="page">9. 同步、手机与排错</a>
+      <p class="toc-group">进阶</p>
+      <a href="10-ai.html">10. 和 AI 一起用</a>
+    </aside>
+
+    <div class="guide-content">
+      <header class="chapter-head">
+        <p class="chapter-kicker">第 9 章 · 出问题时先看这里</p>
+        <h1>同步、手机与排错</h1>
+        <p class="chapter-lede">这一章不要求你一次全懂。先记住两条：同步不是备份；插件更新先电脑、后手机。遇到问题先停手，别让错误版本继续同步。</p>
+        <div class="chapter-meta">约 12 分钟 · 建议先做一次完整备份</div>
+      </header>
+
+      <nav class="page-toc" aria-label="本页目录">
+        <p class="page-toc-title">本页内容</p>
+        <a href="#difference">1. 同步和备份的区别</a>
+        <a href="#choose">2. 选一种同步方式</a>
+        <a href="#whole">3. 整库同步要开什么</a>
+        <a href="#phone">4. 手机怎么用</a>
+        <a href="#conflict">5. 冲突怎么处理</a>
+        <a href="#update">6. 更新顺序</a>
+        <a href="#faq">7. 常见问题</a>
+        <a href="#privacy">8. 隐私边界</a>
+      </nav>
+
+      <section id="difference">
+        <h2>1. 同步和备份的区别</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th></th><th>同步</th><th>备份</th></tr></thead>
+            <tbody>
+              <tr><td>目的</td><td>两台设备看到同一份文件</td><td>文件坏了还能找回上一份</td></tr>
+              <tr><td>误删时</td><td>可能把删除也同步过去</td><td>另一份还在</td></tr>
+              <tr><td>频率</td><td>自动、频繁</td><td>手动、按日期留版本</td></tr>
+              <tr><td>能不能互相替代</td><td>不能</td><td>不能</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>最低要求：有同步，也要有一个不带同步的完整备份。备份做法见第 2 章。</p>
+      </section>
+
+      <section id="choose">
+        <h2>2. 选一种同步方式</h2>
+        <p>Obsidian 本身不提供免费云同步。你可以用 Obsidian 官方同步，也可以用你信任的同步工具；关键是<strong>一个库只选一种</strong>。</p>
+        <ul>
+          <li>两种方式同时开，容易出现重复文件、冲突副本、插件文件被覆盖。</li>
+          <li>不要用「按需下载 / 云端占位」的方式同步库；Obsidian 需要文件真实存在于本地。</li>
+          <li>不要把库放在会被其他软件自动整理的目录里。</li>
+        </ul>
+        <div class="callout warn">如果你已经在用一种方式，先把它跑稳，再考虑换。换之前做完整备份，关掉旧方式，确认没有残留同步再开新方式。</div>
+      </section>
+
+      <section id="whole">
+        <h2>3. 整库同步要开什么</h2>
+        <p>Q-Section 的插件文件、模板、Bases 和设置都在库里。只同步 Markdown 文件不够，至少要确认：</p>
+        <ul class="checklist">
+          <li>同步整个库文件夹，不是只同步某个子文件夹。</li>
+          <li>包含隐藏文件夹 <code>.obsidian</code>。</li>
+          <li>包含所有文件类型，不只 <code>.md</code>。</li>
+          <li>包含 <code>.obsidian/plugins/qsection/</code> 和 <code>desktop-pet/</code>。</li>
+          <li>包含插件的 <code>data.json</code>，否则另一台设备没有你的设置。</li>
+          <li>排除库外的大素材目录；它本来就不在库里。</li>
+        </ul>
+        <p>第一次同步后，在另一台设备打开库，确认左侧三个入口都在。如果插件没出现，先检查 `.obsidian/plugins/qsection/` 是否同步过去。</p>
+      </section>
+
+      <section id="phone">
+        <h2>4. 手机怎么用</h2>
+        <ol class="steps">
+          <li>先在电脑上装好 Q-Section，确认能用。</li>
+          <li>用你选的同步方式，把整个库同步到手机；等同步完成，不要中途打开库。</li>
+          <li>手机 Obsidian 打开同一个库，进入设置 → 社区插件，关闭受限模式。</li>
+          <li>确认 Q-Section 已启用；如果没有，检查插件文件夹是否在手机上。</li>
+          <li>打开 Q 操作台 / Q 截面 / Q 日历，确认能读数据。</li>
+        </ol>
+        <div class="callout">手机端不适合手动替换插件文件。更新时先在电脑更新，再让同步把新文件带到手机；手机端重启 Obsidian 后确认版本。</div>
+      </section>
+
+      <section id="conflict">
+        <h2>5. 冲突怎么处理</h2>
+        <p>两台设备同时改同一篇笔记，或者一台离线改了、另一台也改了，就可能出现「冲突副本」。</p>
+        <ol class="steps">
+          <li>先停止同步，避免冲突继续扩大。</li>
+          <li>找到冲突文件，比较两边的正文和修改时间。</li>
+          <li>保留你要的版本，把另一半的内容手动合并；不要直接删除冲突文件。</li>
+          <li>合并后先备份，再重新开启同步。</li>
+        </ol>
+        <p class="small-note">插件文件冲突比笔记冲突更麻烦。更新插件时尽量只在一台设备操作，等同步完成后再开另一台。</p>
+      </section>
+
+      <section id="update">
+        <h2>6. 更新顺序</h2>
+        <ol class="steps">
+          <li>电脑上先做完整备份，尤其是整个 <code>qsection</code> 文件夹。</li>
+          <li>按第 1 章更新插件，保留 <code>data.json</code>。</li>
+          <li>打开 Q 截面 → 系统，确认版本号和新包一致。</li>
+          <li>等电脑同步完成，再打开手机；手机重启 Obsidian，确认版本和入口正常。</li>
+          <li>如果手机端不对，先不要在手机上改文件；回电脑检查同步是否把插件文件夹带过去。</li>
+        </ol>
+      </section>
+
+      <section id="faq">
+        <h2>7. 常见问题</h2>
+        <div class="faq-item">
+          <h3>插件列表里没有 Q-Section</h3>
+          <p>检查目录名 <code>qsection</code>、<code>manifest.json</code> 是否在根目录、受限模式是否关闭。改完重载 Obsidian。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q 截面空白</h3>
+          <p>先看开发者工具的第一个红色报错，不看后面的连锁报错。确认源文件和安装版一致，备份 <code>data.json</code> 后再排查数据。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q 日历打不开</h3>
+          <p>先重载插件；再看日笔记是否存在、格式是否被改坏。还不行，恢复上一版插件文件夹，确认是不是新版本问题。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Base 看不到内容</h3>
+          <p>检查对象的 <code>type</code>、字段名、文件夹范围和 Base 筛选条件。字段名改过，Base 就会空。</p>
+        </div>
+        <div class="faq-item">
+          <h3>路由不移动</h3>
+          <p>看 <code>type</code> 和状态值是否拼错、目标目录是否已有同名文件、文件是否在排除目录。再看路由健康或 <code>06_System/审计/router-log.jsonl</code>。</p>
+        </div>
+        <div class="faq-item">
+          <h3>待复习数量不对</h3>
+          <p>检查 <code>review_status</code> 是否终态、<code>next_review</code> 是否为空或 ≤ 今天、<code>note_kind</code> 是否在允许列表。再看 Base 是否只筛了英语或高数。</p>
+        </div>
+        <div class="faq-item">
+          <h3>笔记丢了 / 改坏了</h3>
+          <p>先停同步、停编辑。用 Obsidian 文件恢复找快照，或从完整备份恢复。不要在两份库之间反复同步。</p>
+        </div>
+        <div class="faq-item">
+          <h3>更新后设置没了</h3>
+          <p>把更新前备份的 <code>data.json</code> 放回插件目录，重启 Obsidian。以后更新前备份整个插件文件夹，不只备份一个文件。</p>
+        </div>
+      </section>
+
+      <section id="privacy">
+        <h2>8. 隐私边界</h2>
+        <ul>
+          <li>公开教程、截图、仓库里不要放 API Key、账号密码、私人日志、真实姓名、学校 / 城市。</li>
+          <li><code>data.json</code> 可能包含专注集、打卡项目、倒计时、情绪日志路径；不要提交到公开仓库。</li>
+          <li>插件源码默认 private；没有明确批准，不要公开源码、安装包或购买者名单。</li>
+          <li>发截图前先检查侧边栏文件名、最近打开、通知和聊天窗口。</li>
+        </ul>
+        <p class="done"><strong>完成标志：</strong>你有一份不带同步的完整备份；手机能看到三个入口；遇到问题时知道先停同步、再看第一个报错。</p>
+      </section>
+
+      <nav class="chapter-nav" aria-label="章节翻页">
+        <a class="prev" href="08-content.html"><span>上一章</span><strong>内容与产出</strong></a>
+        <a class="next" href="10-ai.html"><span>下一章</span><strong>和 AI 一起用</strong></a>
+      </nav>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js" defer></script>
+</body>
+</html>

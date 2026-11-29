@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>2. 库、目录与备份 · Q-Section 教程</title>
+  <meta name="description" content="Q-Section 库结构与备份教程：目录怎么分、哪些文件不要动、外部素材、完整备份、单篇恢复和旧库迁入。" />
+  <meta name="theme-color" content="#111318" />
+  <link rel="icon" href="../assets/avatar.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+  <header class="guide-header">
+    <a class="brand" href="../index.html"><span class="brand-mark">Q</span><span>Q Section</span></a>
+    <nav class="guide-nav" aria-label="教程导航">
+      <a class="back" href="../guide.html">← 教程目录</a>
+      <a href="../index.html#buy">购买 / 授权</a>
+      <a href="../index.html#contact">联系</a>
+    </nav>
+  </header>
+
+  <main class="guide-wrap">
+    <aside class="guide-toc" aria-label="教程目录">
+      <p class="guide-toc-title">教程目录</p>
+      <a href="../guide.html">教程首页</a>
+      <p class="toc-group">开始使用</p>
+      <a href="01-install.html">1. 安装、更新与卸载</a>
+      <a href="02-vault.html" class="is-current" aria-current="page">2. 库、目录与备份</a>
+      <a href="03-interfaces.html">3. 三个界面</a>
+      <p class="toc-group">搭起来</p>
+      <a href="04-objects.html">4. 对象、字段与关系</a>
+      <a href="05-routing.html">5. 路由、模板与 Base</a>
+      <p class="toc-group">每天用</p>
+      <a href="06-daily.html">6. 每天怎么用</a>
+      <a href="07-learning.html">7. 学习与复习</a>
+      <a href="08-content.html">8. 内容与产出</a>
+      <p class="toc-group">维护</p>
+      <a href="09-sync-faq.html">9. 同步、手机与排错</a>
+      <p class="toc-group">进阶</p>
+      <a href="10-ai.html">10. 和 AI 一起用</a>
+    </aside>
+
+    <div class="guide-content">
+      <header class="chapter-head">
+        <p class="chapter-kicker">第 2 章 · 先认识你的库</p>
+        <h1>库、目录与备份</h1>
+        <p class="chapter-lede">Q-Section 不是飘在空中的面板，它读的是你库里的 Markdown 文件。知道文件放在哪、哪些能改、怎么备份，后面才不会越用越乱。</p>
+        <div class="chapter-meta">约 10 分钟 · 需要：文件管理器、一个外部备份位置</div>
+      </header>
+
+      <nav class="page-toc" aria-label="本页目录">
+        <p class="page-toc-title">本页内容</p>
+        <a href="#vault">1. 库就是一个文件夹</a>
+        <a href="#folders">2. 00–09 目录地图</a>
+        <a href="#keep">3. 哪些能改，哪些别动</a>
+        <a href="#keyfiles">4. 关键文件在哪</a>
+        <a href="#assets">5. 大素材放库外</a>
+        <a href="#backup">6. 备份：同步不等于备份</a>
+        <a href="#restore">7. 恢复整个库 / 单篇笔记</a>
+        <a href="#migrate">8. 旧库怎么迁进来</a>
+      </nav>
+
+      <section id="vault">
+        <h2>1. 库就是一个文件夹</h2>
+        <p>Obsidian 的「库」（Vault）不是数据库，就是你电脑上的一个普通文件夹。里面的 Markdown 文件是正文，<code>.obsidian</code> 里是插件、主题和设置。</p>
+        <ul>
+          <li>一个库只能有一个根目录；不要把新库放进另一个库里。</li>
+          <li>Q-Section 要从库根目录找到 <code>06_System</code>、模板和路由规则，所以库根目录不要随便改名、搬家。</li>
+          <li>换电脑时，复制整个库文件夹，而不是只复制 Markdown 文件。</li>
+        </ul>
+        <div class="callout">如果你在 Obsidian 里打开的是某个子文件夹，Q 操作台可能找不到模板和 Base。先确认左上角显示的库名是你以为的那个库。</div>
+      </section>
+
+      <section id="folders">
+        <h2>2. 00–09 目录地图</h2>
+        <p>不用一次记住，先知道每个区负责什么：</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>目录</th><th>放什么</th><th>你可以怎么用</th></tr></thead>
+            <tbody>
+              <tr><td><strong>00_Inbox</strong></td><td>临时捕捉、还没分类的内容</td><td>先丢进来，之后再转化；不要长期堆。</td></tr>
+              <tr><td><strong>01_Projects</strong></td><td>有期限、有完成定义的项目</td><td>Active / Paused；完成后归档。</td></tr>
+              <tr><td><strong>02_Areas</strong></td><td>长期方向：学习、内容、成长等</td><td>每个领域一个文件夹；主笔记是领域本体。</td></tr>
+              <tr><td><strong>03_Resources</strong></td><td>主题资料和笔记</td><td>按 topic 和 note_kind 分；英语 / 高数有独立 Base。</td></tr>
+              <tr><td><strong>04_Archive</strong></td><td>完成或暂停的项目、领域、内容</td><td>归档不是删除；需要时还能查。</td></tr>
+              <tr><td><strong>05_Content</strong></td><td>内容生产：选题、脚本、素材、发布、复盘</td><td>不写内容可以不用。</td></tr>
+              <tr><td><strong>06_System</strong></td><td>模板、Bases、路由规则、插件、审计</td><td>只改你理解的文件；不要随手重命名。</td></tr>
+              <tr><td><strong>07_Journal</strong></td><td>日 / 周 / 月 / 季 / 年日志</td><td>日历会读日笔记的「今日安排」。</td></tr>
+              <tr><td><strong>08_Tasks</strong></td><td>Todo / 每日任务 / Doing / Done</td><td>任务状态变了会自动移动。</td></tr>
+              <tr><td><strong>09_Sources</strong></td><td>书籍、字幕等私有源文件</td><td>不进公开仓库，不同步大文件时注意排除。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="keep">
+        <h2>3. 哪些能改，哪些别动</h2>
+        <h3>可以按自己的习惯改</h3>
+        <ul>
+          <li>项目、领域、任务、笔记、内容的正文和属性值。</li>
+          <li><code>05_Content/</code> 里的选题、脚本、复盘写法。</li>
+          <li>模板的正文措辞，只要不删掉 Q-Section 依赖的字段。</li>
+          <li>你新增的普通文件夹；不要让它们和自动路由的目标目录重名。</li>
+        </ul>
+        <h3>改之前先确认</h3>
+        <ul>
+          <li><code>06_System/router-rules.json</code>：改错会让文件不移动，先备份再预览。</li>
+          <li><code>06_System/Bases/</code>：改名或改字段会让总览空白。</li>
+          <li><code>.obsidian/plugins/qsection/</code>：更新时只换代码文件，保留 <code>data.json</code>。</li>
+          <li><code>.obsidian/</code> 里的其他设置：同步和主题都靠它，不要随手删。</li>
+        </ul>
+        <div class="callout warn">不要为了「整理干净」把 <code>06_System</code> 里的模板、Base、路由规则移走或改名。Q 操作台按固定路径找它们。</div>
+      </section>
+
+      <section id="keyfiles">
+        <h2>4. 关键文件在哪</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>你要找的</th><th>位置</th></tr></thead>
+            <tbody>
+              <tr><td>新建对象用的模板</td><td><code>06_System/模板/</code></td></tr>
+              <tr><td>项目 / 领域 / 学习 / 内容等总览</td><td><code>06_System/Bases/</code></td></tr>
+              <tr><td>英语 / 高数复习</td><td><code>02_Areas/学习/英语/英语.base</code><br><code>02_Areas/学习/高数/高数.base</code></td></tr>
+              <tr><td>自动路由规则</td><td><code>06_System/router-rules.json</code></td></tr>
+              <tr><td>路由日志</td><td><code>06_System/审计/router-log.jsonl</code></td></tr>
+              <tr><td>Q-Section 设置</td><td><code>.obsidian/plugins/qsection/data.json</code></td></tr>
+              <tr><td>桌宠设置</td><td><code>.obsidian/plugins/desktop-pet/data.json</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small-note">在 Obsidian 里可以用命令面板或文件搜索打开；不要用记事本直接改 <code>data.json</code>，除非你明确知道改的是哪个键。</p>
+      </section>
+
+      <section id="assets">
+        <h2>5. 大素材放库外</h2>
+        <p>图片、视频、录音、HTML 演示页会让库变得很大，也会拖慢同步。建议把大文件放在库外的素材目录，库里只留一条索引笔记。</p>
+        <div class="code-block"><button class="copy-button" type="button">复制</button><pre><code>库内：
+05_Content/02 素材/
+  某个视频的素材索引.md   ← 只写路径、版本、用途
+
+库外：
+&lt;你的素材目录&gt;/
+  封面.png
+  录屏.mp4
+  演示页.html</code></pre></div>
+        <ul>
+          <li>素材目录不要放进库文件夹里，否则还是会被同步。</li>
+          <li>换电脑时，素材目录要单独备份；它不在库的备份里。</li>
+          <li>公开教程和截图里不要写自己的真实绝对路径。</li>
+        </ul>
+      </section>
+
+      <section id="backup">
+        <h2>6. 备份：同步不等于备份</h2>
+        <p>同步是「让两台设备看到同一份文件」；备份是「这份文件坏了，我还有另一份」。同步会把误删和损坏也同步过去，所以不能拿同步代替备份。</p>
+        <h3>最低成本的备份</h3>
+        <ol class="steps">
+          <li>退出 Obsidian，至少停止编辑。</li>
+          <li>把整个库文件夹复制到另一块硬盘、移动硬盘或你信任的备份位置。</li>
+          <li>文件名带上日期，例如 <code>Q-Obsidian-backup-2026-11-29</code>。</li>
+          <li>一个月至少做一次；大改模板、路由、插件前额外做一次。</li>
+          <li>插件设置单独再复制一份 <code>qsection/data.json</code>，放在同一个备份目录。</li>
+        </ol>
+        <div class="callout">不要只备份 Markdown 文件。模板、Bases、<code>.obsidian</code> 里的插件和设置，都是系统的一部分。</div>
+      </section>
+
+      <section id="restore">
+        <h2>7. 恢复整个库 / 单篇笔记</h2>
+        <h3>整个库坏了</h3>
+        <ol class="steps">
+          <li>先退出 Obsidian，不要在两份库之间来回切换。</li>
+          <li>把现在的库文件夹改名，例如 <code>Q-Obsidian-broken-2026-11-29</code>，先不要删。</li>
+          <li>把备份文件夹复制回原位置，确认 Obsidian 能打开。</li>
+          <li>确认没问题后，再处理旧的问题库。</li>
+        </ol>
+        <h3>只改坏了一篇笔记</h3>
+        <p>Obsidian 自带「文件恢复」（File recovery）。在设置 → 文件恢复里查看快照，找到改动前的版本，复制回来。它适合刚改错、还没被同步覆盖的情况；时间久了还是靠完整备份。</p>
+        <div class="callout warn">发现数据不对时，先停止同步、停止编辑，再恢复。继续同步可能把错误版本覆盖到备份端。</div>
+      </section>
+
+      <section id="migrate">
+        <h2>8. 旧库怎么迁进来</h2>
+        <p>不要一次性把旧库所有文件倒进新库。分三个阶段，出问题还能退：</p>
+        <ol class="steps">
+          <li><strong>两个库并行：</strong>旧库继续用，新库先跑通安装、对象和路由。确认新库稳定后再搬内容。</li>
+          <li><strong>把旧内容放进新库：</strong>先放 <code>00_Inbox</code> 或一个临时文件夹，不要直接塞进 <code>06_System</code>，也不要覆盖模板和 Base。</li>
+          <li><strong>逐篇整理：</strong>给要留下的笔记补 <code>type</code>、<code>topic</code> 等字段，让它自己路由；不要的再归档或删除。</li>
+        </ol>
+        <div class="callout"><strong>想让 AI 帮忙迁移：</strong>先让它只读扫描，不要直接搬。把下面这段话发给装在 Obsidian 里的 AI 助手，让它先给清单，你确认后再分批处理。</div>
+        <div class="code-block"><button class="copy-button" type="button">复制</button><pre><code>先不要移动、删除或重命名任何文件。
+请对比旧库和新库，给我一份迁移清单：
+1. 建议迁移的笔记和原因
+2. 重复、冲突、可能覆盖的文件
+3. 缺 type / topic / note_kind 的笔记
+4. 建议先放进 00_Inbox 的批次
+5. 需要我先确认的风险
+先只给清单，等我确认后再分批处理。</code></pre></div>
+        <p>旧库先留着，至少保留到新库稳定使用一两周。迁移不是比赛，慢一点比丢文件好。</p>
+        <p class="done"><strong>完成标志：</strong>你知道库根目录在哪、知道 <code>06_System</code> 不要乱动，并且有一份带日期的完整库备份。</p>
+      </section>
+
+      <nav class="chapter-nav" aria-label="章节翻页">
+        <a class="prev" href="01-install.html"><span>上一章</span><strong>安装、更新与卸载</strong></a>
+        <a class="next" href="03-interfaces.html"><span>下一章</span><strong>三个界面</strong></a>
+      </nav>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js" defer></script>
+</body>
+</html>

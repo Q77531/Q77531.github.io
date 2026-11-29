@@ -11,11 +11,30 @@
 - 内容：个人介绍、Q-Section 插件介绍、Desktop Pet 介绍、更新记录、获取方式
 - 不包含：`main.js`、`styles.css`、`manifest.json`、`data.json`、私有笔记或密钥
 
+## 教程结构
+
+```text
+guide.html              教程首页 / 最小路线
+guide/
+  01-install.html       安装、更新与卸载
+  02-vault.html         库、目录与备份
+  03-interfaces.html    三个界面
+  04-objects.html       对象、字段与关系
+  05-routing.html       路由、模板与 Base
+  06-daily.html         每天怎么用
+  07-learning.html      学习与复习
+  08-content.html       内容与产出
+  09-sync-faq.html      同步、手机与排错
+  10-ai.html            和 AI 一起用
+```
+
 ## 结构
 
 ```text
 index.html   公开介绍页
-assets/      封面、头像、桌宠图
+guide.html   教程首页
+guide/       教程章节页
+assets/      封面、头像、桌宠图、教程样式与脚本
 .nojekyll    GitHub Pages 配置
 ```
 

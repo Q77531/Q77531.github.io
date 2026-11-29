@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>7. 学习与复习 · Q-Section 教程</title>
+  <meta name="description" content="Q-Section 学习卡教程：四个复习字段、到期规则、Q 截面待复习、英语 / 高数 Base 和 Desktop Pet 复习。" />
+  <meta name="theme-color" content="#111318" />
+  <link rel="icon" href="../assets/avatar.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+  <header class="guide-header">
+    <a class="brand" href="../index.html"><span class="brand-mark">Q</span><span>Q Section</span></a>
+    <nav class="guide-nav" aria-label="教程导航">
+      <a class="back" href="../guide.html">← 教程目录</a>
+      <a href="../index.html#buy">购买 / 授权</a>
+      <a href="../index.html#contact">联系</a>
+    </nav>
+  </header>
+
+  <main class="guide-wrap">
+    <aside class="guide-toc" aria-label="教程目录">
+      <p class="guide-toc-title">教程目录</p>
+      <a href="../guide.html">教程首页</a>
+      <p class="toc-group">开始使用</p>
+      <a href="01-install.html">1. 安装、更新与卸载</a>
+      <a href="02-vault.html">2. 库、目录与备份</a>
+      <a href="03-interfaces.html">3. 三个界面</a>
+      <p class="toc-group">搭起来</p>
+      <a href="04-objects.html">4. 对象、字段与关系</a>
+      <a href="05-routing.html">5. 路由、模板与 Base</a>
+      <p class="toc-group">每天用</p>
+      <a href="06-daily.html">6. 每天怎么用</a>
+      <a href="07-learning.html" class="is-current" aria-current="page">7. 学习与复习</a>
+      <a href="08-content.html">8. 内容与产出</a>
+      <p class="toc-group">维护</p>
+      <a href="09-sync-faq.html">9. 同步、手机与排错</a>
+      <p class="toc-group">进阶</p>
+      <a href="10-ai.html">10. 和 AI 一起用</a>
+    </aside>
+
+    <div class="guide-content">
+      <header class="chapter-head">
+        <p class="chapter-kicker">第 7 章 · 到期才出现</p>
+        <h1>学习与复习</h1>
+        <p class="chapter-lede">Q-Section 的复习不是「今天想复习什么」，而是「哪些卡到期了」。一张卡复习完不会消失，它会按间隔再回来；真正结束的是「已掌握 / 已解决 / 已译」。</p>
+        <div class="chapter-meta">约 10 分钟 · 先建一张学习卡</div>
+      </header>
+
+      <nav class="page-toc" aria-label="本页目录">
+        <p class="page-toc-title">本页内容</p>
+        <a href="#fields">1. 学习卡四字段</a>
+        <a href="#create">2. 新建学习卡</a>
+        <a href="#due">3. 什么算到期</a>
+        <a href="#review">4. 在 Q 截面复习</a>
+        <a href="#bases">5. 英语 / 高数 Base</a>
+        <a href="#pet">6. Desktop Pet 复习</a>
+        <a href="#mistakes">7. 常见错误</a>
+      </nav>
+
+      <section id="fields">
+        <h2>1. 学习卡四字段</h2>
+        <p>学习卡统一用四个英文字段，不要再用中文旧字段。旧字段会被桌宠迁移，但新卡不要再写。</p>
+        <div class="code-block"><button class="copy-button" type="button">复制</button><pre><code>---
+type: note
+topic: english
+note_kind: 辨析
+review_status: 未复习
+review_round: 0
+last_review:
+next_review:
+---</code></pre></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>字段</th><th>意思</th><th>怎么写</th></tr></thead>
+            <tbody>
+              <tr><td><code>review_status</code></td><td>这张卡现在是什么状态</td><td>未复习 / 已复习 / 已掌握 / 未译 / 未解决 / 已解决 / 已译</td></tr>
+              <tr><td><code>review_round</code></td><td>复习到第几轮</td><td>从 0 开始；每复习一次加 1</td></tr>
+              <tr><td><code>last_review</code></td><td>上次复习日期</td><td><code>YYYY-MM-DD</code>；没复习过可以留空</td></tr>
+              <tr><td><code>next_review</code></td><td>下次到期日期</td><td><code>YYYY-MM-DD</code>；为空也算到期</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><code>note_kind</code> 决定这张卡属于哪类：<code>概念 / 问题 / 题型 / 方法 / 搭配 / 翻译 / 译法 / 辨析</code>。不在这个列表里的类型，不会进 Q 截面待复习。</p>
+      </section>
+
+      <section id="create">
+        <h2>2. 新建学习卡</h2>
+        <p>不要手写四字段。用 Q 操作台 → 新建 → 学习卡：</p>
+        <ol class="steps">
+          <li>打开 Q 操作台，点「新建」里的「学习卡」。</li>
+          <li>填标题，例如「辨析 - rise · raise」。</li>
+          <li>选 topic：英语或数学。</li>
+          <li>选 note_kind：英语可选搭配 / 译法 / 辨析 / 翻译；数学可选概念 / 问题 / 题型 / 方法。</li>
+          <li>保存后，它会写入四个复习字段，并直接进入 Q 截面 → 输入 → 阅读 → 待复习。</li>
+        </ol>
+        <div class="callout">新卡的 <code>next_review</code> 为空，所以会立刻出现在待复习里。这是正常的；不是 bug。</div>
+      </section>
+
+      <section id="due">
+        <h2>3. 什么算到期</h2>
+        <p>一张卡同时满足下面条件，才会出现在待复习：</p>
+        <ul>
+          <li>它是学习卡（<code>note_kind</code> 在允许列表里）；</li>
+          <li>它的状态不是终态（不是「已掌握 / 已解决 / 已译」）；</li>
+          <li><code>next_review</code> 为空，或者 <code>next_review</code> ≤ 今天。</li>
+        </ul>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>状态</th><th>会不会再出现</th></tr></thead>
+            <tbody>
+              <tr><td><strong>未复习</strong></td><td>会。新卡或还没开始复习。</td></tr>
+              <tr><td><strong>已复习</strong></td><td>会。只是这一轮结束，到期后还会回来。</td></tr>
+              <tr><td><strong>未译 / 未解决</strong></td><td>会。还没处理完。</td></tr>
+              <tr><td><strong>已掌握 / 已解决 / 已译</strong></td><td>不会。终态，不再排下次。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small-note">不要把「已复习」当完成。它只是「这一轮复习过了」，不是「以后不用看了」。</p>
+      </section>
+
+      <section id="review">
+        <h2>4. 在 Q 截面复习</h2>
+        <ol class="steps">
+          <li>打开 Q 截面 → 输入 → 阅读 → 待复习。</li>
+          <li>列表会显示所有到期卡，不只前几条；英语和高数会交错，方便换脑子。</li>
+          <li>点一张卡打开笔记，回忆或做一遍，再回到列表。</li>
+          <li>用桌宠「复习这条」，或手动更新四个字段；推荐用桌宠，避免手写日期出错。</li>
+          <li>刷新 Q 截面，确认这张卡的 <code>review_round</code> 和 <code>next_review</code> 已更新。</li>
+        </ol>
+        <p>桌宠的间隔是 <strong>1 / 2 / 4 / 7 / 15 / 30 天</strong>：前 6 次复习分别排到下个间隔，第 7 次标记「已掌握」，不再排下次。</p>
+      </section>
+
+      <section id="bases">
+        <h2>5. 英语 / 高数 Base</h2>
+        <p>除了 Q 截面的混合列表，英语和数学各有一个独立 Base：</p>
+        <ul>
+          <li><code>02_Areas/学习/英语/英语.base</code></li>
+          <li><code>02_Areas/学习/高数/高数.base</code></li>
+        </ul>
+        <p>它们和 Q 截面用同一套到期判断：看 <code>review_status</code>、<code>next_review</code> 和终态。不要在一个 Base 里用中文旧字段筛选，否则数量会对不上。</p>
+        <div class="callout">如果你看到 Q 截面有 35 张到期卡，而某个 Base 只显示 12 张，先检查 Base 的筛选条件、文件夹范围和字段名，不要先怀疑插件。</div>
+      </section>
+
+      <section id="pet">
+        <h2>6. Desktop Pet 复习</h2>
+        <p>桌宠是可选配件，不装也能用 Q-Section。它的价值是：不用切到 Q 截面，打开卡后右键桌宠就能推进一轮。</p>
+        <h3>第一次设置</h3>
+        <ol class="steps">
+          <li>安装 Desktop Pet，确认 <code>pet.png</code>、<code>pet-idle.gif</code>、<code>pet-walk.gif</code> 都在插件目录。</li>
+          <li>设置 → Desktop Pet → 情绪日志路径：默认 <code>Mood Log.md</code>，可以换成你的路径。</li>
+          <li>四个工作区名：默认 <code>Daily / English / Math / Reading</code>；按你的 Workspaces 名称改。</li>
+          <li>点桌宠打开菜单；点小人播放待机动作；走动时使用走路 GIF。</li>
+        </ol>
+        <h3>复习和情绪</h3>
+        <ul>
+          <li>打开一张学习卡，点桌宠菜单里的「复习这条」。它会写回四个字段，并提示下一轮日期。</li>
+          <li>菜单里的「情绪时间轴」可以看日 / 月视图；「记一条」写进情绪日志。</li>
+          <li>四个工作区快捷键在菜单里，点一下切换布局；工作区名和你的 Workspaces 不一致时，先在设置里改。</li>
+        </ul>
+        <div class="callout">桌宠位置、菜单和设置在本地的 <code>data.json</code>；不要提交到仓库，也不要在公开截图里露出完整设置。</div>
+      </section>
+
+      <section id="mistakes">
+        <h2>7. 常见错误</h2>
+        <div class="faq-item">
+          <h3>新卡不出现</h3>
+          <p>检查 <code>note_kind</code> 是不是允许的八种之一，<code>review_status</code> 是不是终态，<code>next_review</code> 是不是未来日期。三个都没问题，再刷新 Q 截面。</p>
+        </div>
+        <div class="faq-item">
+          <h3>复习后数量没变</h3>
+          <p>看 <code>next_review</code> 是不是已经变成未来日期；如果还是空，说明写回失败。检查文件是否只读、是否被同步冲突覆盖。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Base 和 Q 截面数量对不上</h3>
+          <p>先对齐筛选字段和文件夹范围；再看 Base 是否只筛了英语或高数，而 Q 截面是混合列表。</p>
+        </div>
+        <p class="done"><strong>完成标志：</strong>你建了一张学习卡，它在待复习里出现；复习一次后，<code>review_round</code> 加 1，<code>next_review</code> 变成未来日期。</p>
+      </section>
+
+      <nav class="chapter-nav" aria-label="章节翻页">
+        <a class="prev" href="06-daily.html"><span>上一章</span><strong>每天怎么用</strong></a>
+        <a class="next" href="08-content.html"><span>下一章</span><strong>内容与产出</strong></a>
+      </nav>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>8. 内容与产出 · Q-Section 教程</title>
+  <meta name="description" content="Q-Section 内容生产教程：选题、脚本、素材、发布、复盘、产出模块和外部素材管理。" />
+  <meta name="theme-color" content="#111318" />
+  <link rel="icon" href="../assets/avatar.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+  <header class="guide-header">
+    <a class="brand" href="../index.html"><span class="brand-mark">Q</span><span>Q Section</span></a>
+    <nav class="guide-nav" aria-label="教程导航">
+      <a class="back" href="../guide.html">← 教程目录</a>
+      <a href="../index.html#buy">购买 / 授权</a>
+      <a href="../index.html#contact">联系</a>
+    </nav>
+  </header>
+
+  <main class="guide-wrap">
+    <aside class="guide-toc" aria-label="教程目录">
+      <p class="guide-toc-title">教程目录</p>
+      <a href="../guide.html">教程首页</a>
+      <p class="toc-group">开始使用</p>
+      <a href="01-install.html">1. 安装、更新与卸载</a>
+      <a href="02-vault.html">2. 库、目录与备份</a>
+      <a href="03-interfaces.html">3. 三个界面</a>
+      <p class="toc-group">搭起来</p>
+      <a href="04-objects.html">4. 对象、字段与关系</a>
+      <a href="05-routing.html">5. 路由、模板与 Base</a>
+      <p class="toc-group">每天用</p>
+      <a href="06-daily.html">6. 每天怎么用</a>
+      <a href="07-learning.html">7. 学习与复习</a>
+      <a href="08-content.html" class="is-current" aria-current="page">8. 内容与产出</a>
+      <p class="toc-group">维护</p>
+      <a href="09-sync-faq.html">9. 同步、手机与排错</a>
+      <p class="toc-group">进阶</p>
+      <a href="10-ai.html">10. 和 AI 一起用</a>
+    </aside>
+
+    <div class="guide-content">
+      <header class="chapter-head">
+        <p class="chapter-kicker">第 8 章 · 可选</p>
+        <h1>内容与产出</h1>
+        <p class="chapter-lede">如果你不对外写东西，这一章可以跳过。Q-Section 的内容模块只是把「选题 → 脚本 → 素材 → 发布 → 复盘」串成一条管线，不替你写内容，也不替你发布。</p>
+        <div class="chapter-meta">可选 · 约 8 分钟 · 先建一条内容</div>
+      </header>
+
+      <nav class="page-toc" aria-label="本页目录">
+        <p class="page-toc-title">本页内容</p>
+        <a href="#pipeline">1. 内容管线</a>
+        <a href="#create">2. 新建内容</a>
+        <a href="#script">3. 写脚本</a>
+        <a href="#assets">4. 素材放哪</a>
+        <a href="#publish">5. 发布与回填</a>
+        <a href="#review">6. 复盘与归档</a>
+        <a href="#view">7. 产出模块</a>
+      </nav>
+
+      <section id="pipeline">
+        <h2>1. 内容管线</h2>
+        <p>内容对象用 <code>content_stage</code> 表示阶段。改阶段时，文件会自动进入 <code>05_Content</code> 下对应目录：</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>阶段</th><th>目录</th><th>这时候该有什么</th></tr></thead>
+            <tbody>
+              <tr><td><code>idea</code></td><td><code>00 选题</code></td><td>一句话选题、目标读者、为什么现在写。</td></tr>
+              <tr><td><code>draft</code></td><td><code>01 脚本</code></td><td>口播稿、文章结构、分镜或提纲。</td></tr>
+              <tr><td><code>asset</code></td><td><code>02 素材</code></td><td>截图、录屏、封面、引用来源的索引。</td></tr>
+              <tr><td><code>published</code></td><td><code>03 发布</code></td><td>发布链接、发布日期、平台。</td></tr>
+              <tr><td><code>review</code></td><td><code>04 复盘</code></td><td>数据、评论反馈、下一轮改进。</td></tr>
+              <tr><td><code>archived</code></td><td><code>05 归档</code></td><td>不再维护的旧内容。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">阶段是「这篇内容走到哪」，不是「写得多好」。不要为了好看提前改成 published；发布后再回填链接和日期。</div>
+      </section>
+
+      <section id="create">
+        <h2>2. 新建内容</h2>
+        <ol class="steps">
+          <li>Q 操作台 → 新建 → 内容。</li>
+          <li>写标题，补 <code>platform</code>、<code>topic</code>；有对应项目就补 <code>project</code>。</li>
+          <li>阶段先写 <code>idea</code>，文件会进 <code>05_Content/00 选题</code>。</li>
+          <li>决定要做了，改成 <code>draft</code>，开始写脚本。</li>
+        </ol>
+        <div class="code-block"><button class="copy-button" type="button">复制</button><pre><code>---
+type: content
+content_stage: idea
+platform: xiaohongshu
+topic: obsidian
+project: "[[01_Projects/Active/第一个项目]]"
+发布日期:
+链接:
+---
+# 选题：为什么我的库越用越轻</code></pre></div>
+        <p class="small-note"><code>platform</code> 可用：xiaohongshu / bilibili / wechat / github / obsidian。没有对应平台就留空，不要硬编一个值。</p>
+      </section>
+
+      <section id="script">
+        <h2>3. 写脚本</h2>
+        <p>脚本阶段只做一件事：把「对谁、说什么、看完做什么」写清楚。不要一边写稿一边找素材，容易越写越散。</p>
+        <ul>
+          <li>开头三行：具体冲突或结果，不写「今天给大家分享」。</li>
+          <li>主体三到五点：每点一个动作或判断，最好有一个真实例子。</li>
+          <li>结尾：下一步、评论区问题或入口。</li>
+          <li>把需要截图 / 录屏的位置标出来，素材阶段再补。</li>
+        </ul>
+        <p>写到一半卡住，把段落丢进 Q 操作台 → 速记 → 草稿，不要留在正文里反复改；草稿会出现在 Q 截面 → 产出 → 草稿。</p>
+      </section>
+
+      <section id="assets">
+        <h2>4. 素材放哪</h2>
+        <p>大文件不要塞进库。库里只放「素材索引」，真实文件放库外目录：</p>
+        <div class="code-block"><button class="copy-button" type="button">复制</button><pre><code>库内：
+05_Content/02 素材/
+  这篇内容的素材.md
+
+库外：
+&lt;你的素材目录&gt;/
+  封面.png
+  录屏.mp4
+  截图-01.png</code></pre></div>
+        <ul>
+          <li>素材索引里写清楚：文件名、用途、版本、是否需要打码。</li>
+          <li>公开内容不出现别人的 logo、头像、模板、课程、账号或劳动成果。</li>
+          <li>截图前先检查：API Key、真实姓名、私人聊天、学校 / 城市信息。</li>
+          <li>素材目录单独备份；它不在库的备份里。</li>
+        </ul>
+      </section>
+
+      <section id="publish">
+        <h2>5. 发布与回填</h2>
+        <ol class="steps">
+          <li>发布前把阶段改成 <code>asset</code>，确认素材索引和脚本对得上。</li>
+          <li>发布后把阶段改成 <code>published</code>，文件进 <code>03 发布</code>。</li>
+          <li>回填 <code>发布日期</code> 和 <code>链接</code>；平台和标题也核对一遍。</li>
+          <li>Q 截面 → 产出 → 内容 会按阶段显示管线计数和列表。</li>
+        </ol>
+        <div class="callout">不要在发布前就把链接填成占位符；空着比假链接好。发布后再补，避免以后分不清哪条是真的。</div>
+      </section>
+
+      <section id="review">
+        <h2>6. 复盘与归档</h2>
+        <p>发布后过一段时间，把阶段改成 <code>review</code>，在正文里补：</p>
+        <ul>
+          <li>实际数据：阅读、播放、收藏、评论里最有用的反馈。</li>
+          <li>哪一段被问得最多，哪一段没人看。</li>
+          <li>下一轮只改一个点，不要一次改十个。</li>
+        </ul>
+        <p>不再维护的旧内容改成 <code>archived</code>，进 <code>05 归档</code>。归档不是删除，之后还能查。</p>
+      </section>
+
+      <section id="view">
+        <h2>7. 产出模块</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>子页</th><th>看什么</th></tr></thead>
+            <tbody>
+              <tr><td><strong>内容</strong></td><td>选题 → 脚本 → 素材 → 发布 → 复盘 → 归档的计数和列表。</td></tr>
+              <tr><td><strong>草稿</strong></td><td>暂存段落、关联笔记和正文；写入 / 复制 / 删除去 Q 操作台。</td></tr>
+              <tr><td><strong>写作</strong></td><td>当前字数、目标、进度、截止和全部写作目标。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="done"><strong>完成标志：</strong>你有一条内容从 <code>idea</code> 走到 <code>draft</code>，并在 Q 截面 → 产出 → 内容里看到它。</p>
+      </section>
+
+      <nav class="chapter-nav" aria-label="章节翻页">
+        <a class="prev" href="07-learning.html"><span>上一章</span><strong>学习与复习</strong></a>
+        <a class="next" href="09-sync-faq.html"><span>下一章</span><strong>同步、手机与排错</strong></a>
+      </nav>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js" defer></script>
+</body>
+</html>
