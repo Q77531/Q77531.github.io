@@ -4,6 +4,7 @@
 
 - 网站：https://q77531.github.io/
 - 插件介绍：https://q77531.github.io/#plugin
+- 新手教程：https://q77531.github.io/guide.html
 - 购买 / 授权：https://q77531.github.io/#buy
 - 打赏 / 联系：https://q77531.github.io/#support
 - 更新记录：https://github.com/Q77531/Q77531
