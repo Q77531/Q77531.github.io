@@ -94,3 +94,25 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* 新手路线与完成标志 */
+.quick-start {
+  margin: 28px 0 6px;
+  padding: 22px;
+  border: 1px solid rgba(90, 200, 250, .28);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(90, 200, 250, .08), rgba(17, 19, 24, .55));
+}
+.quick-start h2 { margin: 0 0 6px; font-size: 21px; }
+.quick-start > p { margin: 0 0 16px; color: var(--muted); font-size: 13px; }
+.quick-start ol { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: quick; }
+.quick-start li { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 9px 12px 9px 36px; border: 1px solid var(--line); border-radius: 8px; background: rgba(17,19,24,.42); color: var(--soft); font-size: 13px; counter-increment: quick; }
+.quick-start li::before { content: counter(quick); position: absolute; left: 11px; top: 10px; width: 18px; height: 18px; border: 1px solid var(--line-strong); border-radius: 50%; display: grid; place-items: center; color: var(--accent); font-family: var(--mono); font-size: 9px; }
+.quick-start li a { text-decoration: none; }
+.quick-start li span { color: var(--muted); font-size: 12px; }
+.done { margin: 20px 0 0 !important; padding: 10px 12px; border-left: 2px solid var(--accent); background: rgba(90,200,250,.05); color: var(--soft) !important; font-size: 13px !important; }
+.guide-toc a.is-active { color: var(--accent); }
+.guide-toc a.is-active::before { content: "•"; margin-right: 6px; }
+@media (max-width: 560px) {
+  .quick-start li { align-items: flex-start; flex-direction: column; gap: 2px; }
+}

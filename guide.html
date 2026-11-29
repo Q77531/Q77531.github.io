@@ -41,6 +41,17 @@
         <div class="badges"><span class="badge">Obsidian</span><span class="badge">新手向</span><span class="badge">约 20 分钟</span></div>
       </header>
 
+      <div class="quick-start">
+        <h2>先跑通这条最小路线</h2>
+        <p>第一次用不要从第 0 章读到第 8 章。先做这 4 步，剩下的当查手册。</p>
+        <ol>
+          <li><a href="#install">装好 Q-Section</a><span>能打开三个界面</span></li>
+          <li><a href="#objects">建一个项目 / 任务</a><span>字段能被识别</span></li>
+          <li><a href="#routing">让它自己路由</a><span>看文件移动到目标目录</span></li>
+          <li><a href="#review">复习一次</a><span>确认到期字段会更新</span></li>
+        </ol>
+      </div>
+
       <section id="before">
         <h2>0. 安装前</h2>
         <p>先确认三件事，避免装完才发现库不对。</p>
@@ -70,6 +81,7 @@
       data.json   ← 你的设置，更新时保留</code></pre></div>
         <h3>启用后先看三个入口</h3>
         <p>左侧 ribbon 会出现「Q 操作台」「Q 截面」「Q 日历」三个图标。命令面板里也能搜到 <code>Open Q console</code>、<code>Open Q view</code>、<code>Open Q calendar</code>。</p>
+        <p class="done"><strong>完成标志：</strong>三个界面都能打开，插件没有报错。</p>
       </section>
 
       <section id="interfaces">
@@ -111,6 +123,7 @@ project: "[[01_Projects/Active/第一个项目]]"
 ---
 # 写下第一步</code></pre></div>
         <div class="callout">对象用什么字段，查看模板：<code>06_System/模板/项目.md</code>、<code>领域.md</code>、<code>任务.md</code>。不要自己发明一套字段。</div>
+        <p class="done"><strong>完成标志：</strong>三个对象能被 Q 截面识别，字段没有拼错。</p>
       </section>
 
       <section id="routing">
@@ -135,6 +148,7 @@ project: "[[01_Projects/Active/第一个项目]]"
           <li>目标目录里有没有同名文件。</li>
           <li>文件是不是在 <code>06_System/</code> 或附件目录，这些不会路由。</li>
           <li>看 Q 操作台的路由健康，或 <code>06_System/审计/router-log.jsonl</code>。</li>
+        <p class="done"><strong>完成标志：</strong>改一个字段，文件进了预期目录，双链没有断。</p>
         </ul>
       </section>
 
@@ -171,6 +185,7 @@ next_review:
         </ul>
         <p>桌宠「复习这条」会按 1 / 2 / 4 / 7 / 15 / 30 天推进；Q 截面「输入 → 阅读 → 待复习」、学习总览、英语 / 高数 Base 都按同一套到期判断。</p>
         <div class="callout">不要把「已复习」当成完成。它只是这一轮结束；到期后还会回来。真正不再出现的是「已掌握 / 已解决 / 已译」。</div>
+        <p class="done"><strong>完成标志：</strong>一条卡复习后 round / next_review 更新，到期后回到 Q 截面。</p>
       </section>
 
       <section id="pet">
@@ -199,6 +214,15 @@ next_review:
           <li>确认源文件和安装版一致；改源码后同步到 <code>.obsidian/plugins/qsection/</code>。</li>
           <li>备份 <code>data.json</code> 后再排查数据。</li>
         </ul>
+        <h3>购买后怎么更新</h3>
+        <ol class="steps">
+          <li>收到新分发包后，先备份 <code>.obsidian/plugins/qsection/data.json</code>。</li>
+          <li>替换 <code>main.js</code>、<code>styles.css</code>、<code>manifest.json</code>；不要删除或覆盖 <code>data.json</code>。</li>
+          <li>重启 Obsidian，或 Reload app without saving。</li>
+          <li>打开 Q 操作台确认版本；新版本说明看 Q77531 更新记录。</li>
+        </ol>
+        <p>Q-Section 不做自动更新。购买后加入更新名单；每个版本通过 QQ / 微信发分发包。</p>
+
         <h3>备份</h3>
         <div class="code-block"><button class="copy-button" type="button">复制</button><pre><code>.obsidian/plugins/qsection/
   data.json
