@@ -28,22 +28,34 @@
       }, 1400);
     });
   });
-})();
-
 
   const tocLinks = Array.from(document.querySelectorAll('.guide-toc a[href^="#"]'));
-  const sections = tocLinks.map((link) => document.querySelector(link.getAttribute('href'))).filter(Boolean);
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        tocLinks.forEach((link) => {
-          const active = link.getAttribute('href') === '#' + entry.target.id;
-          link.classList.toggle('is-active', active);
-          if (active) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
-        });
-      });
-    }, { rootMargin: '-18% 0px -68% 0px', threshold: 0 });
-    sections.forEach((section) => observer.observe(section));
-  }
+  const sections = tocLinks
+    .map((link) => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  const setActive = (href) => {
+    tocLinks.forEach((link) => {
+      const active = link.getAttribute('href') === href;
+      link.classList.toggle('is-active', active);
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+
+  const syncToc = () => {
+    const marker = window.scrollY + 150;
+    let current = sections[0];
+    sections.forEach((section) => {
+      if (section.offsetTop <= marker) current = section;
+    });
+    if (current) setActive('#' + current.id);
+  };
+
+  tocLinks.forEach((link) => {
+    link.addEventListener('click', () => setActive(link.getAttribute('href')));
+  });
+  window.addEventListener('scroll', syncToc, { passive: true });
+  window.addEventListener('resize', syncToc);
+  syncToc();
+})();
