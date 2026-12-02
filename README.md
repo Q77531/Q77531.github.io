@@ -18,7 +18,7 @@ guide.html              教程首页 / 最小路线
 guide/
   01-install.html       安装、更新与卸载
   02-vault.html         库、目录与备份
-  03-interfaces.html    三个界面
+  03-interfaces.html    四个界面
   04-objects.html       对象、字段与关系
   05-routing.html       路由、模板与 Base
   06-daily.html         每天怎么用
