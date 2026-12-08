@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>3. 四个界面 · Q-Section 教程</title>
-  <meta name="description" content="Q-Section 四个界面教程：Q 操作台、Q 截面、Q 日历、Q 阅读分别做什么，按钮去哪找，哪些是只读。" />
+  <title>3. 五个界面 · Q-Section 教程</title>
+  <meta name="description" content="Q-Section 五个界面教程：Q 操作台、Q 截面、Q 日历、Q 复盘、Q 阅读分别做什么，按钮去哪找，哪些是只读。" />
   <meta name="theme-color" content="#111318" />
   <link rel="icon" href="../assets/avatar.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../assets/guide.css" />
@@ -26,7 +26,7 @@
       <p class="toc-group">开始使用</p>
       <a href="01-install.html">1. 安装、更新与卸载</a>
       <a href="02-vault.html">2. 库、目录与备份</a>
-      <a href="03-interfaces.html" class="is-current" aria-current="page">3. 四个界面</a>
+      <a href="03-interfaces.html" class="is-current" aria-current="page">3. 五个界面</a>
       <p class="toc-group">搭起来</p>
       <a href="04-objects.html">4. 对象、字段与关系</a>
       <a href="05-routing.html">5. 路由、模板与 Base</a>
@@ -45,25 +45,26 @@
         <nav class="chapter-breadcrumb" aria-label="面包屑">
           <a href="../guide.html">教程</a><span>/</span><span>第 3 章 · 知道去哪点</span>
         </nav>
-        <h1>四个界面</h1>
-        <p class="chapter-lede">Q-Section 把「写、看、排日程、读书」拆成四个入口。先记住一句话：要改东西去 Q 操作台，Q 截面只看，日程去 Q 日历，书去 Q 阅读。它们不是 Markdown 文件，不要到文件树里找。</p>
-        <div class="chapter-meta">约 8 分钟 · 先打开四个入口，各点一遍</div>
+        <h1>五个界面</h1>
+        <p class="chapter-lede">Q-Section 把「写、看、排日程、复盘、读书」拆成五个入口。先记住一句话：要改东西去 Q 操作台，Q 截面只看，日程去 Q 日历，复盘去 Q 复盘，书去 Q 阅读。它们不是 Markdown 文件，不要到文件树里找。</p>
+        <div class="chapter-meta">约 8 分钟 · 先打开五个入口，各点一遍</div>
       </header>
 
       <nav class="page-toc" aria-label="本页目录">
         <p class="page-toc-title">本页内容</p>
-        <a href="#where">1. 四个入口在哪</a>
+        <a href="#where">1. 五个入口在哪</a>
         <a href="#console">2. Q 操作台：唯一写入入口</a>
         <a href="#view">3. Q 截面：只看数据</a>
         <a href="#calendar">4. Q 日历：日程和倒数日</a>
-        <a href="#reader">5. Q 阅读：书和划线</a>
-        <a href="#boundary">6. 四个界面的边界</a>
-        <a href="#first-run">7. 第一次点一遍</a>
+        <a href="#review">5. Q 复盘：日 / 周 / 月 / 季 / 年</a>
+        <a href="#reader">6. Q 阅读：书和划线</a>
+        <a href="#boundary">7. 五个界面的边界</a>
+        <a href="#first-run">8. 第一次点一遍</a>
       </nav>
 
       <section id="where">
-        <h2>1. 四个入口在哪</h2>
-        <p>安装并启用后，左侧 ribbon 会出现四个图标。找不到图标时，用命令面板搜英文命令名。</p>
+        <h2>1. 五个入口在哪</h2>
+        <p>安装并启用后，左侧 ribbon 会出现五个图标。找不到图标时，用命令面板搜英文命令名。</p>
         <div class="table-wrap">
           <table>
             <thead><tr><th>界面</th><th>怎么打开</th><th>一句话记住</th></tr></thead>
@@ -71,12 +72,13 @@
               <tr><td><strong>Q 操作台</strong></td><td>左侧 <code>diamond</code> 图标；命令 <code>Open Q console</code></td><td>所有「要动手」的动作都在这里。</td></tr>
               <tr><td><strong>Q 截面</strong></td><td>左侧 <code>bar-chart-3</code> 图标；命令 <code>Open Q view</code></td><td>看数据，不在这里改。</td></tr>
               <tr><td><strong>Q 日历</strong></td><td>左侧 <code>calendar-range</code> 图标；命令 <code>Open Q calendar</code></td><td>日程、倒数日、专注入口。</td></tr>
+              <tr><td><strong>Q 复盘</strong></td><td>左侧 <code>notebook-pen</code> 图标；命令 <code>Open Q review</code></td><td>日 / 周 / 月 / 季 / 年复盘；只写复盘段。</td></tr>
               <tr><td><strong>Q 阅读</strong></td><td>左侧 <code>book-open</code> 图标；命令 <code>Open Q reader</code></td><td>EPUB 阅读、划线、读后感。</td></tr>
             </tbody>
           </table>
         </div>
         <p class="small-note">如果你用的是 Starter Vault，打开后 Q 截面已经有示例项目 / 任务 / 学习卡，不是空白。</p>
-        <p class="small-note">如果四个界面和 Obsidian 颜色不搭，先回设置 → Q-Section → Q theme，确认选的是 <code>Auto / 跟随</code>。</p>
+        <p class="small-note">如果五个界面和 Obsidian 颜色不搭，先回设置 → Q-Section → Q theme，确认选的是 <code>Auto / 跟随</code>。</p>
       </section>
 
       <section id="console">
@@ -149,8 +151,19 @@
         <div class="callout">日程写回日笔记后，Q 截面和 Q 日历都会读同一份数据；不要同时在日笔记里手写一份、又在日历里建一份，否则会出现重复。</div>
       </section>
 
+      <section id="review">
+        <h2>5. Q 复盘：日 / 周 / 月 / 季 / 年</h2>
+        <p>Q 复盘负责「回看」。它在主标签页打开，有日 / 周 / 月 / 季 / 年五个页签；前后翻页，回到今天/本期，或打开本期笔记。</p>
+        <ul>
+          <li><strong>日复盘</strong>：今日经过（上午 / 中午 / 下午 / 晚上）+ 做成了什么 / 卡在哪里 / 明天最重要的一件事 + 状态（精力 / 情绪，可选）。</li>
+          <li><strong>周 / 月 / 季 / 年</strong>：三项判断字段；下方列出本期子复盘卡片，显示已写 / 部分 / 未写，点击跳到子周期。</li>
+          <li><strong>今日现场</strong>：只读日程、专注、打卡、速记、待办；日程读 <code>### 今日安排</code>，显示全部条目。</li>
+        </ul>
+        <div class="callout">Q 复盘只写 <code>07_Journal</code> 的复盘段，不碰速记、日程、打卡、任务状态。整合由人和 AI 完成；插件不自动写周 / 月 / 季 / 年总结。</div>
+      </section>
+
       <section id="reader">
-        <h2>5. Q 阅读：书和划线</h2>
+        <h2>6. Q 阅读：书和划线</h2>
         <p>Q 阅读负责「书」。它有自己的 EPUB 书架，不把书塞进 Markdown 文件树；左侧 <code>book-open</code> 图标或命令 <code>Open Q reader</code> 打开。</p>
         <ul>
           <li><strong>书架</strong>：扫描库里的 EPUB，显示书名、路径和阅读进度；点一本打开。</li>
@@ -162,7 +175,7 @@
       </section>
 
       <section id="boundary">
-        <h2>6. 四个界面的边界</h2>
+        <h2>7. 五个界面的边界</h2>
         <div class="table-wrap">
           <table>
             <thead><tr><th>你想做的事</th><th>去哪里</th></tr></thead>
@@ -171,6 +184,7 @@
               <tr><td>改任务状态、截止、关联</td><td>Q 操作台 → 当前页 / 关系与推进</td></tr>
               <tr><td>看今天有多少逾期、多少待复习</td><td>Q 截面 → 推进 / 输入</td></tr>
               <tr><td>排今天的时间、加生日倒数</td><td>Q 日历</td></tr>
+              <tr><td>写日 / 周 / 月 / 季 / 年复盘</td><td>Q 复盘</td></tr>
               <tr><td>读书、划线、写读后感</td><td>Q 阅读</td></tr>
               <tr><td>开始一次专注</td><td>Q 操作台 → 专注，或 Q 日历顶部胶囊</td></tr>
               <tr><td>改插件设置、看版本</td><td>Obsidian 设置 → Q-Section；版本也可在 Q 截面 → 系统看</td></tr>
@@ -180,15 +194,16 @@
       </section>
 
       <section id="first-run">
-        <h2>7. 第一次点一遍</h2>
+        <h2>8. 第一次点一遍</h2>
         <ul class="checklist">
           <li>打开 Q 操作台，从上到下滚一遍，不点危险按钮。</li>
           <li>打开 Q 截面，切换六个模块，找到「输入 → 阅读 → 待复习」。</li>
           <li>打开 Q 日历，切换月 / 周 / 3 天 / 日，点一个空白格再取消。</li>
+          <li>打开 Q 复盘，写一句今日复盘，保存。</li>
           <li>打开 Q 阅读，选一本书，翻一章，划一句。</li>
           <li>回到 Q 操作台，点「打开总览 → 项目」，确认 Base 能打开。</li>
         </ul>
-        <p class="done"><strong>完成标志：</strong>你能在 10 秒内说出「写入去操作台、看数据去截面、排时间去日历」，并且四个入口都不报错。</p>
+        <p class="done"><strong>完成标志：</strong>你能在 10 秒内说出「写入去操作台、看数据去截面、排时间去日历、复盘去 Q 复盘」，并且五个入口都不报错。</p>
       </section>
 
       <nav class="chapter-nav" aria-label="章节翻页">

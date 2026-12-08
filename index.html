@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Q-Section · 把 Obsidian 笔记库变成一套能跑的系统</title>
-  <meta name="description" content="Q-Section：Q 截面、Q 操作台、Q 日历、手机日历导出、自动路由、复习闭环、Starter Vault 和 Desktop Pet（查词 / 生词本）。私有开发，公开介绍与获取方式。" />
+  <meta name="description" content="Q-Section：Q 截面、Q 操作台、Q 日历、Q 复盘、手机日历导出、自动路由、复习闭环、Starter Vault 和 Desktop Pet（查词 / 生词本）。私有开发，公开介绍与获取方式。" />
   <meta name="theme-color" content="#111318" />
   <meta property="og:title" content="Q-Section · 把 Obsidian 笔记库变成一套能跑的系统" />
   <meta property="og:description" content="不是再收藏一套模板，而是把新建、字段、路由、日历、复习和复盘接到一条流程里。" />
@@ -213,7 +213,7 @@
         <div>
           <h1 id="hero-title">把 Obsidian 笔记库<br />变成<em>一套能跑的系统</em>。</h1>
           <p class="lede">不是再收藏一套模板。Q-Section 把「新建 → 字段 → 路由 → 日历 → 复习 → 复盘」接到一条流程里，让你的笔记库自己知道下一步该去哪。</p>
-          <p class="hero-meta">Q-Section 0.18.7 · Starter Vault 2026-12-08 · Desktop Pet 1.1.12（可选）</p>
+          <p class="hero-meta">Q-Section 0.19.0 · Starter Vault 2026-12-08 · Desktop Pet 1.1.12（可选）</p>
           <div class="actions"><a class="button primary" href="#buy">获取 / 授权</a><a class="button" href="guide.html">新手教程</a><a class="button" href="#contact">先聊聊</a></div>
         </div>
         <div class="hero-art" aria-label="Q-Section 界面示意">
@@ -263,6 +263,7 @@
           <article class="card"><h3>Q 截面</h3><p>只读六模块：截面 / 推进 / 产出 / 输入 / 节奏 / 系统。项目、领域、内容、任务、复习状态一眼看完。</p></article>
           <article class="card"><h3>Q 操作台</h3><p>专注、打卡、速记、写作目标、关系、新建、路由和体检。Q 的唯一通用写入入口；最近专注记录可改开始 / 结束时间（支持跨天）/ 删除单条，新建里可批量建日志、铺固定时间块。</p></article>
           <article class="card"><h3>Q 日历</h3><p>月 / 周 / 3 天 / 日视图；日程写回日笔记，倒数日和生日进入 data.json，专注计时联动时间轴；一键导出 <code>.ics</code> 到手机日历。</p></article>
+          <article class="card"><h3>Q 复盘</h3><p>日 / 周 / 月 / 季 / 年复盘；日复盘写今日经过（上午 / 中午 / 下午 / 晚上）+ 做成 / 卡点 / 明天 + 状态；周 / 月 / 季 / 年写三项判断并列出子复盘卡片。只写复盘段，不碰速记、日程、打卡。</p></article>
           <article class="card"><h3>Q 阅读</h3><p>EPUB 书架、目录、章节阅读、进度；四色划线 / 读后感自动写入 <code>03_Resources/阅读/</code>，不参与自动路由。</p></article>
           <article class="card"><h3>自动路由</h3><p>读 frontmatter 的 type / status / topic / content_stage，用 Obsidian FileManager 移动文件，链接自动更新。</p></article>
           <article class="card"><h3>复习闭环</h3><p>统一 review 字段；Q 截面、学习总览、英语 / 高数 Base 用同一套到期判断，不再“各算各的”。</p></article>
@@ -290,6 +291,7 @@
       <section id="updates" aria-labelledby="updates-title">
         <div class="section-head"><div><h2 id="updates-title">更新记录</h2></div><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank" rel="me">在 Q77531 看完整更新记录 ↗</a></div>
         <div class="update-grid">
+          <article class="update-card"><span class="version">Q-SECTION / 0.19.0</span><h3>Q 复盘：日 / 周 / 月 / 季 / 年</h3><p>新增 Q 复盘视图：日复盘写今日经过（上午 / 中午 / 下午 / 晚上）+ 做成 / 卡点 / 明天 + 状态；周 / 月 / 季 / 年写三项判断并列出子复盘卡片。今日现场显示全部日程、专注、打卡、速记和待办；只写复盘段，不碰速记、日程、打卡、任务状态。修复启动恢复视图时的重渲染卡死；周笔记路径统一 ISO 周年。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.18.7</span><h3>速记「已转xx」只读显示</h3><p>速记的「已转任务 / 已转笔记 / 已转项目」徽标改为只读显示。任务或笔记移动后旧转化路径失效时，不会再误建只有标题的空文件；转化 / 复制 / 删除按钮不变。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.18.6</span><h3>批量日志 + 固定时间块</h3><p>Q 操作台新建里一次铺好整个学期的日 / 周 / 月 / 季空模板；再把课表或固定作息按星期几写成固定时间块，批量落进每天日笔记的今日安排。已有文件跳过，重复块不重复写。同版本更新：专注记录编辑改为直接改开始 / 结束时间，支持跨天。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.18.5</span><h3>专注记录：改时长、删单条</h3><p>Q 操作台新增「最近专注记录」：忘停表或记多记少时，直接改单条时长（1–720 分钟）或删除整条。只改 Q 截面统计，日笔记不动；保存后 Q 截面专注页自动刷新。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
