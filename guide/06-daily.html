@@ -54,7 +54,7 @@
         <p class="page-toc-title">本页内容</p>
         <a href="#loop">1. 一天的最小循环</a>
         <a href="#capture">2. 速记：先接住</a>
-        <a href="#task">3. 任务：能勾掉的一步</a>
+        <a href="#task">3. 任务：0.19.3 任务系统更新</a>
         <a href="#project">4. 项目：持续推进</a>
         <a href="#checkin">5. 打卡：每天勾一下</a>
         <a href="#focus">6. 专注：把时间记下来</a>
@@ -83,8 +83,8 @@
           <table>
             <thead><tr><th>你写的内容</th><th>建议转化</th></tr></thead>
             <tbody>
-              <tr><td>一个明确的下一步</td><td>转任务；没有截止日期会进「每日任务」。</td></tr>
-              <tr><td>明天才做的一件事</td><td>转「明日任务」，写入明天的日笔记。</td></tr>
+              <tr><td>一个明确的下一步</td><td>转任务；没有截止日期会进「每日任务/Todo」，标题为「每日任务 YYYY-MM-DD」。</td></tr>
+              <tr><td>明天才做的一件事</td><td>转「明日任务」，写入明天的日笔记，标题用明天日期。</td></tr>
               <tr><td>一个值得展开的方向</td><td>转项目，补目标和完成定义。</td></tr>
               <tr><td>一个概念、方法、错题</td><td>转笔记或学习卡，补 <code>topic</code> / <code>note_kind</code>。</td></tr>
               <tr><td>暂时不处理的资料</td><td>留在 Inbox，或转资源笔记；不要长期堆。</td></tr>
@@ -92,11 +92,49 @@
           </table>
         </div>
         <p>最近速记可以直接转化、复制、删除；转化后原速记还在时间线里，方便回看。统计和月历在 Q 截面 → 输入 → 收集。</p>
+        <p>转任务弹窗现在会直接提示：不设置截止日期会留空，留空后自动转为每日任务。</p>
       </section>
 
       <section id="task">
-        <h2>3. 任务：能勾掉的一步</h2>
+        <h2>3. 任务：0.19.3 任务系统更新</h2>
         <p>任务要小到能勾掉。写「整理英语」不是任务；写「整理 10 个英语辨析卡」才是。</p>
+        <div class="callout"><strong>这次更新只改任务系统：</strong>每日任务有了自己的 Todo / Done；速记和 task 正文双向同步；今日待办会把一个 task 的多项小任务拆成多条；全部勾选后 task 自动完成。</div>
+
+        <h3>3.1 速记转任务：留空就是每日任务</h3>
+        <p>转化任务时，弹窗会问要不要设置截止日期：</p>
+        <ul>
+          <li>选日期 → 普通任务，进 <code>08_Tasks/Todo</code>；</li>
+          <li>留空 / 点「不设置」→ 自动转为每日任务，进 <code>08_Tasks/每日任务/Todo</code>。</li>
+        </ul>
+
+        <h3>3.2 每日任务放在哪</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>状态</th><th>位置</th></tr></thead>
+            <tbody>
+              <tr><td>无截止、todo</td><td><code>08_Tasks/每日任务/Todo</code></td></tr>
+              <tr><td>无截止、done</td><td><code>08_Tasks/每日任务/Done</code></td></tr>
+              <tr><td>有截止、todo / doing / done</td><td><code>08_Tasks/Todo</code> / <code>Doing</code> / <code>Done</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3.3 今日待办：一个 task 的多项小任务各占一条</h3>
+        <p>task 正文里有多项小任务时，日笔记 <code>### 今日待办</code> 会为每一项生成一条顶层待办，都链回同一个 task。在日笔记里勾选只改日笔记，不回写 task。</p>
+        <div class="code-block"><pre><code>- [ ] [[08_Tasks/每日任务/Todo/每日任务 2026-12-09.md|1. 拍高数书四个定义]]
+- [ ] [[08_Tasks/每日任务/Todo/每日任务 2026-12-09.md|2. 英译汉一段政府报告]]
+- [ ] [[08_Tasks/每日任务/Todo/每日任务 2026-12-09.md|3. 给 AI 解疑两个证明]]</code></pre></div>
+
+        <h3>3.4 全部勾选后 task 自动完成</h3>
+        <p>某个 task 在今日待办里的所有条目都勾选后，task 自动改 <code>status: done</code>，并按截止日期移动到 <code>08_Tasks/每日任务/Done</code> 或 <code>08_Tasks/Done</code>。只勾一部分不会触发。</p>
+
+        <h3>3.5 速记和 task 正文双向同步</h3>
+        <p>转化后的 task 和原速记保持正文同步：改速记 → task 更新；改 task → 速记更新。task 改名 / 移动后，转化记录会跟着更新路径。</p>
+
+        <h3>3.6 每日任务标题</h3>
+        <p>无截止任务标题使用 <code>每日任务 YYYY-MM-DD</code>，明日任务用明天日期；同一天多个自动加序号。</p>
+
+        <h3>3.7 原来的基础规则</h3>
         <ol class="steps">
           <li>Q 操作台 → 新建 → 任务，或把速记转任务。</li>
           <li>写清楚下一步；需要时补 <code>截止</code> 和 <code>project</code>。</li>
