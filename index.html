@@ -215,7 +215,7 @@
         <div>
           <h1 id="hero-title">把 Obsidian 笔记库<br />变成<em>一套能跑的系统</em>。</h1>
           <p class="lede">不是再收藏一套模板。Q-Section 把「新建 → 字段 → 路由 → 日历 → 复习 → 复盘」接到一条流程里，让你的笔记库自己知道下一步该去哪。</p>
-          <p class="hero-meta">Q-Section 0.21.0 · Starter Vault 2026-12-13 · Desktop Pet 1.1.12（可选）</p>
+          <p class="hero-meta">Q-Section 0.21.1 · Starter Vault 2026-12-13 · Desktop Pet 1.1.12（可选）</p>
           <div class="actions"><a class="button primary" href="#buy">获取 / 授权</a><a class="button" href="guide.html">新手教程</a><a class="button" href="#contact">先聊聊</a></div>
         </div>
         <div class="hero-art" aria-label="Q-Section 界面示意">
@@ -304,6 +304,7 @@
       <section id="updates" aria-labelledby="updates-title">
         <div class="section-head"><div><h2 id="updates-title">更新记录</h2></div><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank" rel="me">在 Q77531 看完整更新记录 ↗</a></div>
         <div class="update-grid">
+          <article class="update-card"><span class="version">Q-SECTION / 0.21.1</span><h3>抖音收藏翻页 + 默认 deepseek-flash</h3><p>抖音收藏不再只抓第一页 30 条：脚本按接口返回的 <code>Cursor</code> / <code>HasMore</code> 继续翻页，<code>max_pages</code> 默认 20。Q Digest 默认模型改为 <code>deepseek-flash</code>。教程第 11 章重写为小白路线：Python / yt-dlp 安装、<code>.cmd</code> 在 Obsidian 里为什么看不到、第一次只跑一条视频、常见报错表。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.21.0</span><h3>Q Digest 工具包：收件箱 + 深度编译</h3><p>Starter 自带可选的本地收件箱工具：把 B站收藏夹 / 抖音收藏变成待编译队列，在 Q 操作台里深度编译成笔记。运行 <code>06_System\工具\收件箱\setup.cmd</code> 检查 Python / yt-dlp / ffmpeg / Claude CLI；填 <code>feeds.json</code> 后跑 <code>run_fetch.cmd</code>；插件设置可改 Q Digest 脚本 / Python / 输出目录 / Whisper。深档产物是 <code>type: note</code>，落 <code>03_Resources/&lt;Topic&gt;/Notes/</code>。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.20.2</span><h3>总页自动清单：索引按 topic，MOC 按 related</h3><p>在 MOC / 索引笔记里执行「Insert MOC auto list / 插入总页自动清单」：索引按 <code>topic</code> 列出同主题笔记并排除当前页；MOC 按 <code>related</code> 列出关联笔记，兼容单条链接和列表。已有标题时原地更新，不再追加到文末；插入一次后随属性自动更新。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.19.4</span><h3>Checkbox 汇总：纳入日笔记，全部文件列出</h3><p>Checkbox 汇总默认扫描所有用户内容，日笔记只统计 <code>### 今日待办</code>；「Checkbox 汇总」标题右侧新增「包含系统 / 日志」胶囊开关，打开后扫描全库（仍排除 <code>.trash/</code> / <code>.obsidian/</code>）。不再限制 12 个文件，所有有未完成复选框的文件全部列出。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
