@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>11. Q Digest：收件箱与深度编译 · Q-Section 教程</title>
+  <meta name="description" content="Q-Section Q Digest 教程：收件箱、B站收藏夹、抖音收藏、队列、深度编译预览与确认、ASR、插件设置和隐私边界。" />
+  <meta name="theme-color" content="#111318" />
+  <link rel="icon" href="../assets/avatar.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+  <header class="guide-header">
+    <a class="brand" href="../index.html"><span class="brand-mark">Q</span><span>Q Section</span></a>
+    <nav class="guide-nav" aria-label="教程导航">
+      <a class="back" href="../guide.html">← 教程目录</a>
+      <a href="../index.html#buy">购买 / 授权</a>
+      <a href="../index.html#contact">联系</a>
+    </nav>
+  </header>
+
+  <main class="guide-wrap">
+    <aside class="guide-toc" aria-label="教程目录">
+      <p class="guide-toc-title">教程目录</p>
+      <a href="../guide.html">教程首页</a>
+      <p class="toc-group">开始使用</p>
+      <a href="01-install.html">1. 安装、更新与卸载</a>
+      <a href="02-vault.html">2. 库、目录与备份</a>
+      <a href="03-interfaces.html">3. 四个界面</a>
+      <p class="toc-group">搭起来</p>
+      <a href="04-objects.html">4. 对象、字段与关系</a>
+      <a href="05-routing.html">5. 路由、模板与 Base</a>
+      <p class="toc-group">每天用</p>
+      <a href="06-daily.html">6. 每天怎么用</a>
+      <a href="07-learning.html">7. 学习与复习</a>
+      <a href="08-content.html">8. 内容与产出</a>
+      <p class="toc-group">维护</p>
+      <a href="09-sync-faq.html">9. 同步、手机与排错</a>
+      <p class="toc-group">进阶</p>
+      <a href="10-ai.html">10. 和 AI 一起用</a>
+      <a href="11-qdigest.html" class="is-current" aria-current="page">11. Q Digest：收件箱与深度编译</a>
+    </aside>
+
+    <div class="guide-content">
+      <header class="chapter-head">
+        <nav class="chapter-breadcrumb" aria-label="面包屑">
+          <a href="../guide.html">教程</a><span>/</span><span>第 11 章 · 把收藏变成笔记</span>
+        </nav>
+        <h1>Q Digest：收件箱与深度编译</h1>
+        <p class="chapter-lede">这不是基础版的必装项。它是给「收藏了很多，但一直没看」的人准备的可选工作流：B站收藏夹 / 抖音收藏 → 收件箱队列 → 深度编译 → 一篇带来源和复习字段的笔记。不配也能用 Q-Section 的基础功能。</p>
+        <div class="chapter-meta">约 15 分钟 · 需要：Python 3、yt-dlp、ffmpeg；ASR 另需 Whisper</div>
+      </header>
+
+      <nav class="page-toc" aria-label="本页目录">
+        <p class="page-toc-title">本页内容</p>
+        <a href="#what">1. 这是什么，适合谁</a>
+        <a href="#deps">2. 准备工作</a>
+        <a href="#setup">3. 第一次配置</a>
+        <a href="#fetch">4. 第一次抓取</a>
+        <a href="#inbox">5. 在 Q 操作台处理</a>
+        <a href="#digest">6. 深度编译预览与确认</a>
+        <a href="#settings">7. 插件设置</a>
+        <a href="#asr">8. 无字幕视频：ASR</a>
+        <a href="#opus">9. B站图文与抖音</a>
+        <a href="#privacy">10. 隐私与边界</a>
+        <a href="#faq">11. 常见问题</a>
+      </nav>
+
+      <section id="what">
+        <h2>1. 这是什么，适合谁</h2>
+        <p>Q Digest 是一条本地工作流，不是云服务：</p>
+        <div class="code-block"><pre><code>B站收藏夹 / 抖音收藏
+        ↓  run_fetch.cmd
+  收件箱队列 queue.json + 周报
+        ↓  Q 操作台 → 收件箱
+合并 / 只建卡 / 跳过 / 建索引 / 选讲
+        ↓  深度编译 + 预览 + 确认
+03_Resources/&lt;Topic&gt;/Notes/&lt;note_kind&gt;/ 的一篇笔记</code></pre></div>
+        <p>适合你，如果你：</p>
+        <ul class="checklist">
+          <li>收藏夹里堆了很多视频 / 图文，想先变成可检索的笔记。</li>
+          <li>愿意在电脑上装 Python、yt-dlp、ffmpeg，偶尔跑一条命令。</li>
+          <li>希望 AI 先出计划，你确认后才写进库，而不是直接改文件。</li>
+        </ul>
+        <p>不适合你，如果你：</p>
+        <ul class="checklist">
+          <li>只想用 Q 截面、Q 日历、Q 复盘和自动路由；这些不需要 Q Digest。</li>
+          <li>不想在电脑上装任何开发工具；那就继续用基础版，手动建笔记。</li>
+          <li>希望它像网页服务一样「登录即用」；Q Digest 目前是本地工具包。</li>
+        </ul>
+        <div class="callout">基础版和 Q Digest 是分开的：不配 Q Digest，Q-Section 的其余功能不受影响。</div>
+      </section>
+
+      <section id="deps">
+        <h2>2. 准备工作</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>依赖</th><th>用途</th><th>检查方式</th></tr></thead>
+            <tbody>
+              <tr><td>Python 3</td><td>运行收件箱 / Q Digest 脚本</td><td><code>python --version</code></td></tr>
+              <tr><td>yt-dlp</td><td>B站字幕 / 视频信息</td><td><code>yt-dlp --version</code></td></tr>
+              <tr><td>ffmpeg</td><td>关键画面、ASR 抽音频</td><td><code>ffmpeg -version</code></td></tr>
+              <tr><td>Claude Code CLI</td><td>旧版 <code>run_compile.cmd</code> 的轻编译；只用深度编译可不配</td><td><code>claude --version</code></td></tr>
+              <tr><td>Whisper（可选）</td><td>无字幕视频的 ASR 回退</td><td>设置里的 Whisper 脚本路径能打开</td></tr>
+              <tr><td>火狐</td><td>读取 B站 <code>ai-zh</code> 字幕的登录态</td><td>火狐里已登录 B站</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Windows 上最省事的顺序：先装 Python 3（勾选 Add to PATH），再 <code>pip install yt-dlp</code>，ffmpeg 解压后把 <code>bin</code> 加进 PATH。装完重开终端，再跑下一步。</p>
+      </section>
+
+      <section id="setup">
+        <h2>3. 第一次配置</h2>
+        <p>在库根目录运行：</p>
+        <div class="code-block"><button class="copy-button" type="button">复制</button><pre><code>06_System\工具\收件箱\setup.cmd</code></pre></div>
+        <p>它会检查 Python / yt-dlp / ffmpeg / claude；如果还没有 <code>feeds.json</code>，会从 <code>feeds.example.json</code> 复制一份。</p>
+        <p>然后编辑 <code>06_System\工具\收件箱\feeds.json</code>：</p>
+        <div class="code-block"><pre><code>{
+  "bilibili": {
+    "enabled": true,
+    "mid": "你的 B站 UID",
+    "folders": [
+      { "fid": "收藏夹 ID", "name": "专业英语" }
+    ],
+    "cookie_browser": "firefox"
+  }
+}</code></pre></div>
+        <ul class="checklist">
+          <li><code>mid</code> 是你自己的 B站 UID；<code>fid</code> 是收藏夹 ID。</li>
+          <li>公开收藏夹不需要登录；私有收藏夹需要火狐已登录 B站。</li>
+          <li>抖音先运行 <code>douyin-open-cli auth login</code> 扫码；<code>feeds.json</code> 里的 <code>cli</code> 默认读 <code>%LOCALAPPDATA%</code>。</li>
+          <li><code>feeds.json</code> 含账号 / 收藏夹标识，不要公开、不要提交。</li>
+        </ul>
+        <div class="callout warn">不要直接把示例里的 <code>YOUR_BILI_MID</code> 留着跑；先把 mid / fid 换成自己的，否则抓不到内容。</div>
+      </section>
+
+      <section id="fetch">
+        <h2>4. 第一次抓取</h2>
+        <div class="code-block"><button class="copy-button" type="button">复制</button><pre><code>06_System\工具\收件箱\run_fetch.cmd</code></pre></div>
+        <p>它会做两件事：抓取收藏 → 生成 <code>queue.json</code> 和周报。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>结果</th><th>位置</th></tr></thead>
+            <tbody>
+              <tr><td>原料（元数据 / 字幕）</td><td><code>00_Inbox/WorkBuddy/</code></td></tr>
+              <tr><td>队列</td><td><code>06_System/审计/收件箱/queue.json</code></td></tr>
+              <tr><td>周报提案</td><td><code>06_System/审计/收件箱/提案/YYYY-MM-DD.md</code></td></tr>
+              <tr><td>运行日志</td><td><code>%LOCALAPPDATA%\Q\收件箱\run.log</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>第一次抓取可能需要几分钟；B站多 P 视频只记「系列 + 集数」，不会一次抓完所有讲次。</p>
+      </section>
+
+      <section id="inbox">
+        <h2>5. 在 Q 操作台处理</h2>
+        <p>抓取完成后，打开 Q 操作台 → 收件箱。你会看到待处理单条和系列：</p>
+        <figure class="guide-figure">
+          <img src="../assets/qdigest-inbox.png" alt="Q 操作台收件箱：待处理视频卡片，含来源、选讲、建索引、跳过按钮" />
+          <figcaption>Q 操作台 → 收件箱。单条可以直接深度编译；系列先「选讲」或「建索引」。</figcaption>
+        </figure>
+        <p>每条卡片的动作：</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>动作</th><th>作用</th></tr></thead>
+            <tbody>
+              <tr><td>来源</td><td>打开原始链接 / 原料，先判断值不值得编译。</td></tr>
+              <tr><td>选讲</td><td>系列视频选一讲做深度编译；不会把整门课一次性跑完。</td></tr>
+              <tr><td>建索引</td><td>只建课程索引页，不逐讲生成笔记。</td></tr>
+              <tr><td>跳过</td><td>把 raw + SRT 移入库内 <code>.trash</code>，队列标 skipped。</td></tr>
+              <tr><td>合并 / 只建卡</td><td>旧版轻编译动作；需要 Claude CLI。深度编译不依赖它。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">Q 操作台是写入面；Q 截面只读。收件箱里的「跳过」会移动文件，操作前先确认。</div>
+      </section>
+
+      <section id="digest">
+        <h2>6. 深度编译预览与确认</h2>
+        <p>点单条的「深度编译」（或系列的「选讲」）后，Q Digest 会先跑字幕 / 转写 / 摘要 / 关键画面，然后生成一个计划。它<strong>不会直接写入</strong>库。</p>
+        <figure class="guide-figure">
+          <img src="../assets/qdigest-preview.png" alt="Q Digest 计划预览弹窗：新建 1 篇笔记、笔记路径、关联项目、确认落库" />
+          <figcaption>计划预览：确认后才写进 <code>03_Resources</code>；取消只清旁路，不改 <code>queue.json</code>。</figcaption>
+        </figure>
+        <ul class="checklist">
+          <li>预览会显示新建几篇、目标路径、关键画面数量、关联项目。</li>
+          <li>点「确认落库」才写入；点「取消」只清计划，不动库。</li>
+          <li>产物是 <code>type: note</code>，落 <code>03_Resources/&lt;Topic&gt;/Notes/&lt;note_kind&gt;/</code>，带来源元数据和复习字段。</li>
+          <li>关键画面放在同目录的 <code>_images/&lt;标题&gt;/</code>，正文用相对链接引用。</li>
+          <li>同一个条目重复编译时，先看预览里的目标路径，避免覆盖或重复。</li>
+        </ul>
+        <div class="callout warn">深度编译只处理你点的那一条；不要在没有预览的情况下批量跑整门课。</div>
+      </section>
+
+      <section id="settings">
+        <h2>7. 插件设置</h2>
+        <p>打开 设置 → Q-Section，滚到「Q Digest（可选）」：</p>
+        <figure class="guide-figure">
+          <img src="../assets/qdigest-settings.png" alt="Q-Section 设置里的 Q Digest 分区：脚本、Python、输出目录、Whisper、Cookie 浏览器" />
+          <figcaption>设置 → Q-Section → Q Digest。脚本默认在库内；输出默认在 <code>%LOCALAPPDATA%</code>。</figcaption>
+        </figure>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>设置</th><th>默认 / 说明</th></tr></thead>
+            <tbody>
+              <tr><td>Q Digest script / 脚本</td><td>空 = <code>&lt;vault&gt;/06_System/工具/Q-Digest/q_digest.py</code></td></tr>
+              <tr><td>Python / Python 路径</td><td>空 = PATH 里的 <code>python</code>；也可以填绝对路径</td></tr>
+              <tr><td>Q Digest output / 输出目录</td><td>空 = <code>%LOCALAPPDATA%\Q-Section\QDigest\out</code></td></tr>
+              <tr><td>Whisper script / Whisper 脚本</td><td>可选；空 = ASR 关闭。填你的 <code>podcast.ps1</code> 路径</td></tr>
+              <tr><td>Cookies browser / Cookie 浏览器</td><td>默认 <code>firefox</code>；B站字幕读取这个浏览器的登录态</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>改完不需要重启 Obsidian；下一次深度编译会读新设置。若插件提示「未找到 Q Digest」，先确认脚本路径存在，再确认 Python 能运行它。</p>
+      </section>
+
+      <section id="asr">
+        <h2>8. 无字幕视频：ASR</h2>
+        <p>B站没有可用字幕时，Q Digest 可以走本地 Whisper：</p>
+        <div class="code-block"><pre><code>B站无字幕
+  → 下载 480p
+  → ffmpeg 抽 16k 单声道音频
+  → Whisper（默认 large-v3-turbo / cuda）
+  → SRT
+  → 摘要 + 关键画面 + 计划</code></pre></div>
+        <ul class="checklist">
+          <li>在 Q Digest 运行弹窗里打开「允许 ASR」。</li>
+          <li>设置里填 Whisper 脚本路径；不填时 ASR 会直接报错。</li>
+          <li>没有 GPU 时把 <code>--asr-device</code> 改成 <code>cpu</code>，速度会慢很多。</li>
+          <li>ASR 是可选回退；能选有字幕的源时优先有字幕。</li>
+        </ul>
+        <div class="callout warn">ASR 会下载视频并跑本地模型，耗时和磁盘占用都高于字幕路径；先在一条短视频上验证。</div>
+      </section>
+
+      <section id="opus">
+        <h2>9. B站图文与抖音</h2>
+        <h3>B站图文 / opus</h3>
+        <p>B站图文收藏夹会以 <code>opus</code> 条目进队列；卡片只显示「编译图文 / 跳过」。确认后会生成一篇 <code>note_kind: 文章</code> 的笔记，图片放在 <code>_images/&lt;标题&gt;/</code>。</p>
+        <h3>抖音</h3>
+        <p>抖音默认走轻档：只取收藏元数据，不拿别人的口播文本。要全文时再单独下载音频 + ASR；<code>feeds.json</code> 里的 <code>douyin.cli</code> 指向官方 CLI，先 <code>auth login</code> 扫码。</p>
+        <div class="callout">不同平台的可用性不一样：B站字幕最稳；抖音轻档只有元数据；opus 是图文，不跑 ASR。</div>
+      </section>
+
+      <section id="privacy">
+        <h2>10. 隐私与边界</h2>
+        <ul class="checklist">
+          <li><code>feeds.json</code> 含 B站 mid / 收藏夹 fid，不公开、不提交、不截图。</li>
+          <li>Cookie 只在 yt-dlp 运行时从火狐读取，不落库、不上传。</li>
+          <li>API Key 只放在启动器环境变量，不写进笔记、插件设置或脚本。</li>
+          <li>原文 / 字幕只进 <code>00_Inbox/WorkBuddy/</code>；<code>03_Resources</code> 只放摘要、短引用、出处。</li>
+          <li>深度编译先预览再确认；取消不改库，也不改 <code>queue.json</code>。</li>
+          <li>公开截图前检查收件箱标题、路径、账号信息和最近打开。</li>
+        </ul>
+      </section>
+
+      <section id="faq">
+        <h2>11. 常见问题</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>现象</th><th>处理</th></tr></thead>
+            <tbody>
+              <tr><td>找不到 python</td><td>装 Python 3 并勾选 Add to PATH；重开终端 / Obsidian。</td></tr>
+              <tr><td>B站字幕下载失败</td><td>火狐登录 B站；先手动跑 <code>yt-dlp --cookies-from-browser firefox &lt;url&gt;</code> 验证 Cookie。</td></tr>
+              <tr><td>队列为空</td><td>检查 <code>feeds.json</code> 的 mid / fid；看 <code>%LOCALAPPDATA%\Q\收件箱\run.log</code>。</td></tr>
+              <tr><td>深度编译提示未找到 Q Digest</td><td>设置里的脚本路径是否存在；或确认库内有 <code>06_System/工具/Q-Digest/q_digest.py</code>。</td></tr>
+              <tr><td>ASR 报错</td><td>设置里填 Whisper 脚本；打开「允许 ASR」；确认 ffmpeg 在 PATH。</td></tr>
+              <tr><td>确认落库失败</td><td>看目标路径是否已存在；先处理同名笔记，再重新生成计划。</td></tr>
+              <tr><td>抖音没有全文</td><td>轻档只有元数据；要全文需单独 ASR，且受平台限制。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">完成标志：你从收藏夹跑出队列，在 Q 操作台预览一条深度编译，确认后得到一篇 <code>type: note</code> 的笔记；你知道 ASR、抖音和 opus 的可用性不同。</div>
+      </section>
+
+      <nav class="chapter-nav" aria-label="章节翻页">
+        <a class="prev" href="10-ai.html"><span>上一章</span><strong>和 AI 一起用</strong></a>
+        <a class="next" href="../guide.html"><span>回到</span><strong>教程首页</strong></a>
+      </nav>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js" defer></script>
+</body>
+</html>

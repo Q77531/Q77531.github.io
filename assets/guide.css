@@ -441,3 +441,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     content: none;
   }
 }
+
+.guide-figure { margin: 26px 0; }
+.guide-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.guide-figure figcaption { margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.6; }
