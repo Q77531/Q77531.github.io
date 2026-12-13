@@ -215,7 +215,7 @@
         <div>
           <h1 id="hero-title">把 Obsidian 笔记库<br />变成<em>一套能跑的系统</em>。</h1>
           <p class="lede">不是再收藏一套模板。Q-Section 把「新建 → 字段 → 路由 → 日历 → 复习 → 复盘」接到一条流程里，让你的笔记库自己知道下一步该去哪。</p>
-          <p class="hero-meta">Q-Section 0.21.5 · Starter Vault 2026-12-13 · Desktop Pet 1.1.12（可选）</p>
+          <p class="hero-meta">Q-Section 0.21.6 · Starter Vault 2026-12-13 · Desktop Pet 1.1.12（可选）</p>
           <div class="actions"><a class="button primary" href="#buy">获取 / 授权</a><a class="button" href="guide.html">新手教程</a><a class="button" href="#contact">先聊聊</a></div>
         </div>
         <div class="hero-art" aria-label="Q-Section 界面示意">
@@ -304,6 +304,7 @@
       <section id="updates" aria-labelledby="updates-title">
         <div class="section-head"><div><h2 id="updates-title">更新记录</h2></div><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank" rel="me">在 Q77531 看完整更新记录 ↗</a></div>
         <div class="update-grid">
+          <article class="update-card"><span class="version">Q-SECTION / 0.21.6</span><h3>文化视频深编译：自动生成读后感想入口</h3><p>Q Digest 生成的 Info 页自动加「我的读后感想」嵌入；确认落库时自动在「视频读后感想」补对应小节（对应 Info + MOC，可行动项 / 回看问题从摘要 seed，我的判断待补），已有标题跳过。文化视频的 related 自动指向视频 MOC。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.21.5</span><h3>总页自动清单：预设与附加过滤</h3><p>插入总页自动清单现在先弹窗：通用保持原行为，课程 / 播客待看 / 视频清单可一键加过滤，也可自定义每行条件。仍然只插内联 <code>base</code>，不新建 <code>.base</code> 文件；命令和 Q 操作台按钮共用弹窗，重复执行原地更新。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.21.4</span><h3>Q Digest 关键帧模式：图片不再整段错位</h3><p>幻灯片视频默认 <code>settle</code>：取下一节开始前 3 秒，最后一节自动避开黑屏；talking-head 保留 <code>keyword</code>。设置 → Q Digest 新增「关键帧模式」auto / settle / keyword；幻灯片密集的视频可每节多截一张。旧的 0.21.3 笔记不会自动重截。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.21.3</span><h3>抖音登录脚本 + B站收藏夹排查</h3><p>新增 <code>06_System\工具\收件箱\douyin-login.cmd</code>：双击扫码登录抖音 CLI，不用记命令。<code>setup.cmd</code> 已检查 douyin-open-cli。B站新收藏没进收件箱时，先看它所在的收藏夹是否写进 <code>feeds.json</code> 的 <code>bilibili.folders</code>。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
