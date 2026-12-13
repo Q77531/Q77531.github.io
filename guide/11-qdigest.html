@@ -170,7 +170,7 @@
         <ul class="checklist">
           <li><code>mid</code> 是你自己的 B站 UID；<code>fid</code> 是收藏夹 ID。</li>
           <li>公开收藏夹不需要登录；私有收藏夹需要火狐已登录 B站。</li>
-          <li>抖音先运行 <code>douyin-open-cli auth login</code> 扫码；<code>feeds.json</code> 里的 <code>cli</code> 默认读 <code>%LOCALAPPDATA%</code>。</li>
+          <li>抖音先双击 <code>06_System\工具\收件箱\douyin-login.cmd</code> 扫码；<code>feeds.json</code> 里的 <code>cli</code> 默认读 <code>%LOCALAPPDATA%</code>。</li>
           <li><code>feeds.json</code> 含账号 / 收藏夹标识，不要公开、不要提交。</li>
         </ul>
         <div class="callout warn">不要直接把示例里的 <code>YOUR_BILI_MID</code> 留着跑；先把 mid / fid 换成自己的，否则抓不到内容。</div>
@@ -285,7 +285,7 @@
         <h3>B站图文 / opus</h3>
         <p>B站图文收藏夹会以 <code>opus</code> 条目进队列；卡片只显示「编译图文 / 跳过」。确认后会生成一篇 <code>note_kind: 文章</code> 的笔记，图片放在 <code>_images/&lt;标题&gt;/</code>。</p>
         <h3>抖音</h3>
-        <p>抖音默认走轻档：只取收藏元数据，不拿别人的口播文本。要全文时再单独下载音频 + ASR；<code>feeds.json</code> 里的 <code>douyin.cli</code> 指向官方 CLI，先 <code>auth login</code> 扫码。</p>
+        <p>抖音默认走轻档：只取收藏元数据，不拿别人的口播文本。要全文时再单独下载音频 + ASR；<code>feeds.json</code> 里的 <code>douyin.cli</code> 指向官方 CLI，先双击 <code>06_System\工具\收件箱\douyin-login.cmd</code> 扫码登录。</p>
         <div class="callout">不同平台的可用性不一样：B站字幕最稳；抖音轻档只有元数据；opus 是图文，不跑 ASR。</div>
       </section>
 
@@ -321,6 +321,8 @@
               <tr><td>ASR 报错</td><td>设置里填 Whisper 脚本；打开「允许 ASR」；确认 ffmpeg 在 PATH。</td></tr>
               <tr><td>确认落库失败</td><td>看目标路径是否已存在；先处理同名笔记，再重新生成计划。</td></tr>
               <tr><td>抖音没有全文</td><td>轻档只有元数据；要全文需单独 ASR，且受平台限制。</td></tr>
+              <tr><td>抖音未登录 / 收藏抓不到</td><td>双击 <code>06_System\工具\收件箱\douyin-login.cmd</code> 扫码登录，再跑 <code>run_fetch.cmd</code>。</td></tr>
+              <tr><td>新收藏的 B站视频没进来</td><td>检查它所在的收藏夹是否写进了 <code>feeds.json</code> 的 <code>bilibili.folders</code>；加 <code>fid</code> / <code>name</code> 再跑。</td></tr>
             </tbody>
           </table>
         </div>

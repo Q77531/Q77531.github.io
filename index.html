@@ -215,7 +215,7 @@
         <div>
           <h1 id="hero-title">把 Obsidian 笔记库<br />变成<em>一套能跑的系统</em>。</h1>
           <p class="lede">不是再收藏一套模板。Q-Section 把「新建 → 字段 → 路由 → 日历 → 复习 → 复盘」接到一条流程里，让你的笔记库自己知道下一步该去哪。</p>
-          <p class="hero-meta">Q-Section 0.21.2 · Starter Vault 2026-12-13 · Desktop Pet 1.1.12（可选）</p>
+          <p class="hero-meta">Q-Section 0.21.3 · Starter Vault 2026-12-13 · Desktop Pet 1.1.12（可选）</p>
           <div class="actions"><a class="button primary" href="#buy">获取 / 授权</a><a class="button" href="guide.html">新手教程</a><a class="button" href="#contact">先聊聊</a></div>
         </div>
         <div class="hero-art" aria-label="Q-Section 界面示意">
@@ -304,6 +304,7 @@
       <section id="updates" aria-labelledby="updates-title">
         <div class="section-head"><div><h2 id="updates-title">更新记录</h2></div><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank" rel="me">在 Q77531 看完整更新记录 ↗</a></div>
         <div class="update-grid">
+          <article class="update-card"><span class="version">Q-SECTION / 0.21.3</span><h3>抖音登录脚本 + B站收藏夹排查</h3><p>新增 <code>06_System\工具\收件箱\douyin-login.cmd</code>：双击扫码登录抖音 CLI，不用记命令。<code>setup.cmd</code> 已检查 douyin-open-cli。B站新收藏没进收件箱时，先看它所在的收藏夹是否写进 <code>feeds.json</code> 的 <code>bilibili.folders</code>。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.21.2</span><h3>Q Digest API 设置：没有 Claudian 也能深度编译</h3><p>设置 → Q Digest 新增 API Base URL / API Key / Model（默认 <code>deepseek-flash</code>）。客户不需要 Claudian，也不需要 Claude Code CLI 就能深度编译。轻编译（合并 / 只建卡 / 建索引）才需要 <code>claude</code>；没装时这三个按钮会自动隐藏。第 11 章教程已同步更新。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.21.1</span><h3>抖音收藏翻页 + 默认 deepseek-flash</h3><p>抖音收藏不再只抓第一页 30 条：脚本按接口返回的 <code>Cursor</code> / <code>HasMore</code> 继续翻页，<code>max_pages</code> 默认 20。Q Digest 默认模型改为 <code>deepseek-flash</code>。教程第 11 章重写为小白路线：Python / yt-dlp 安装、<code>.cmd</code> 在 Obsidian 里为什么看不到、第一次只跑一条视频、常见报错表。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.21.0</span><h3>Q Digest 工具包：收件箱 + 深度编译</h3><p>Starter 自带可选的本地收件箱工具：把 B站收藏夹 / 抖音收藏变成待编译队列，在 Q 操作台里深度编译成笔记。运行 <code>06_System\工具\收件箱\setup.cmd</code> 检查 Python / yt-dlp / ffmpeg / Claude CLI；填 <code>feeds.json</code> 后跑 <code>run_fetch.cmd</code>；插件设置可改 Q Digest 脚本 / Python / 输出目录 / Whisper。深档产物是 <code>type: note</code>，落 <code>03_Resources/&lt;Topic&gt;/Notes/</code>。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
