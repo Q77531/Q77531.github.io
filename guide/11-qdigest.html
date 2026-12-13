@@ -287,7 +287,9 @@
         <p>B站图文收藏夹会以 <code>opus</code> 条目进队列；卡片只显示「编译图文 / 跳过」。确认后会生成一篇 <code>note_kind: 文章</code> 的笔记，图片放在 <code>_images/&lt;标题&gt;/</code>。</p>
         <h3>抖音</h3>
         <p>抖音默认走轻档：只取收藏元数据，不拿别人的口播文本。要全文时再单独下载音频 + ASR；<code>feeds.json</code> 里的 <code>douyin.cli</code> 指向官方 CLI，先双击 <code>06_System\工具\收件箱\douyin-login.cmd</code> 扫码登录。</p>
-        <div class="callout">不同平台的可用性不一样：B站字幕最稳；抖音轻档只有元数据；opus 是图文，不跑 ASR。</div>
+        <h3>0.21.7：文字稿 / 抖音图文</h3>
+        <p>已有文字稿的条目会显示「编译文字稿」：Q Digest 直接读文字稿，带 <code>[HH:MM:SS]</code> 时按时间码分段，不抓字幕、不跑 ASR。抖音图文 / 幻灯片会显示「编译图文」：只保存简介和全部图片，不跑 ASR；首图是视频时只存封面，视频文件回原帖看。</p>
+        <div class="callout">不同平台的可用性不一样：B站字幕最稳；抖音轻档只有元数据；opus / 抖音图文是图文，不跑 ASR；首图视频的网页接口只给封面。</div>
       </section>
 
       <section id="privacy">
