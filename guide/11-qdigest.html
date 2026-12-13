@@ -114,7 +114,7 @@
               <tr><td>Python 3</td><td>运行收件箱 / Q Digest 脚本</td><td><code>python --version</code></td></tr>
               <tr><td>yt-dlp</td><td>B站字幕 / 视频信息</td><td><code>yt-dlp --version</code></td></tr>
               <tr><td>ffmpeg</td><td>关键画面、ASR 抽音频</td><td><code>ffmpeg -version</code></td></tr>
-              <tr><td>Claude Code CLI</td><td>旧版 <code>run_compile.cmd</code> 的轻编译；只用深度编译可不配</td><td><code>claude --version</code></td></tr>
+              <tr><td>Claude Code CLI</td><td>只给轻编译（合并 / 只建卡 / 建索引）；只用深度编译可不配，没装时这些按钮会自动隐藏</td><td><code>claude --version</code></td></tr>
               <tr><td>Whisper（可选）</td><td>无字幕视频的 ASR 回退</td><td>设置里的 Whisper 脚本路径能打开</td></tr>
               <tr><td>火狐</td><td>读取 B站 <code>ai-zh</code> 字幕的登录态</td><td>火狐里已登录 B站</td></tr>
             </tbody>
@@ -149,6 +149,7 @@
         <ol>
           <li>资源管理器打开 <code>06_System\工具\收件箱</code>，双击 <code>setup.cmd</code>。它会把缺的 <code>feeds.json</code> 复制出来。</li>
           <li>用记事本打开 <code>feeds.json</code>，先只填 B站：<code>mid</code>（你的 B站 UID）和一个收藏夹 <code>fid</code>。抖音先留 <code>enabled: false</code>，以后再加。</li>
+          <li>打开 设置 → Q-Section → Q Digest，填 <strong>API Base URL / API Key / Model</strong>。没有 Claudian、没有 Claude Code 也可以，深度编译只需要这三项。</li>
           <li>双击 <code>run_fetch.cmd</code>，等窗口跑完。第一次可能几十秒到几分钟。</li>
           <li>打开 Q 操作台 → 收件箱，找一条有字幕的 B站视频，点「深度编译」。</li>
           <li>在预览里点「确认落库」，去 <code>03_Resources/&lt;Topic&gt;/Notes/</code> 看笔记。</li>
@@ -239,13 +240,16 @@
         <h2>7. 插件设置</h2>
         <p>打开 设置 → Q-Section，滚到「Q Digest（可选）」：</p>
         <figure class="guide-figure">
-          <img src="../assets/qdigest-settings.png" alt="Q-Section 设置里的 Q Digest 分区：脚本、Python、输出目录、Whisper、Cookie 浏览器" />
-          <figcaption>设置 → Q-Section → Q Digest。脚本默认在库内；输出默认在 <code>%LOCALAPPDATA%</code>。</figcaption>
+          <img src="../assets/qdigest-settings.png" alt="Q-Section 设置里的 Q Digest 分区：API Base URL、API Key、Model、脚本、Python、输出目录、Whisper、Cookie 浏览器" />
+          <figcaption>设置 → Q-Section → Q Digest。API 三项填完就能深度编译；脚本 / Python 默认在库内和 PATH。</figcaption>
         </figure>
         <div class="table-wrap">
           <table>
             <thead><tr><th>设置</th><th>默认 / 说明</th></tr></thead>
             <tbody>
+              <tr><td>API Base URL</td><td>Anthropic 兼容接口；DeepSeek 填 <code>https://api.deepseek.com/anthropic</code></td></tr>
+              <tr><td>API Key</td><td>你自己的 key；只存本机 <code>data.json</code>，不进交付包</td></tr>
+              <tr><td>Model</td><td>默认 <code>deepseek-flash</code>；可改</td></tr>
               <tr><td>Q Digest script / 脚本</td><td>空 = <code>&lt;vault&gt;/06_System/工具/Q-Digest/q_digest.py</code></td></tr>
               <tr><td>Python / Python 路径</td><td>空 = PATH 里的 <code>python</code>；也可以填绝对路径</td></tr>
               <tr><td>Q Digest output / 输出目录</td><td>空 = <code>%LOCALAPPDATA%\Q-Section\QDigest\out</code></td></tr>
@@ -254,6 +258,7 @@
             </tbody>
           </table>
         </div>
+        <div class="callout"><strong>没有 Claudian / Claude Code 也能深度编译。</strong>只填 API Base URL / API Key / Model 就行。轻编译（合并 / 只建卡 / 建索引）才需要 Claude Code CLI；没装时这三个按钮会自动隐藏。</div>
         <p>改完不需要重启 Obsidian；下一次深度编译会读新设置。若插件提示「未找到 Q Digest」，先确认脚本路径存在，再确认 Python 能运行它。</p>
       </section>
 
@@ -310,6 +315,8 @@
               <tr><td>队列为空</td><td>检查 <code>feeds.json</code> 的 mid / fid；看 <code>%LOCALAPPDATA%\Q\收件箱\run.log</code>。</td></tr>
               <tr><td>收件箱几百条，太多了</td><td>正常。第一次只挑一条有字幕的短视频跑通；其余留在队列，不会自动编译。</td></tr>
               <tr><td>深度编译很久 / 没反应</td><td>可能在下载视频或跑 ASR；看运行弹窗日志。第一次先用 3–10 分钟视频。</td></tr>
+              <tr><td>合并 / 只建卡 / 建索引按钮不见了</td><td>说明没检测到 Claude Code CLI。这是轻编译，只有装了 <code>claude</code> 才显示；深度编译 / 跳过不受影响。</td></tr>
+              <tr><td>没有 Claudian / Claude Code 能用吗</td><td>深度编译可以，只要在设置 → Q Digest 填 API Base URL / API Key / Model；轻编译才需要 Claude Code CLI。</td></tr>
               <tr><td>深度编译提示未找到 Q Digest</td><td>设置里的脚本路径是否存在；或确认库内有 <code>06_System/工具/Q-Digest/q_digest.py</code>。</td></tr>
               <tr><td>ASR 报错</td><td>设置里填 Whisper 脚本；打开「允许 ASR」；确认 ffmpeg 在 PATH。</td></tr>
               <tr><td>确认落库失败</td><td>看目标路径是否已存在；先处理同名笔记，再重新生成计划。</td></tr>
