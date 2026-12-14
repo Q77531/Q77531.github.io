@@ -45,10 +45,11 @@
       <header class="guide-hero">
         <h1>Q-Section 教程</h1>
         <p>从安装到第一次复盘。你不需要先读完所有章节，只要按顺序跑通一条最小流程：装好 → 建一个对象 → 让它自己移动 → 用一次日历和复习。</p>
-        <div class="guide-meta">Q-Section 0.21.9 · Starter Vault 2026-12-14 · Desktop Pet 1.1.12（可选）</div>
+        <div class="guide-meta">Q-Section 0.22.0 · Starter Vault 2026-12-14 · Desktop Pet 1.1.12（可选）</div>
         <div class="badges"><span class="badge">Obsidian</span><span class="badge">新手向</span><span class="badge">可当手册查</span></div>
       </header>
 
+      <div class="callout"><strong>0.22.0 新增：内容分类 categories。</strong> <code>note_kind</code> 继续表示媒体形态（视频 / 播客 / 文章 / 课程 / 图文 / 书籍）；多值 <code>categories</code> 写内容类型（方法 / 教程 / 工具 / 访谈 / 演讲 / 观点 / 评测 / 案例 / 复盘 / 科普 / 资讯 / 辩论）和文化主题。自动清单显示 categories 列并提供「按内容类型」「按形态」两个分组视图；深度编译弹窗新增「内容类型」输入，透传 Q-Digest <code>--categories</code>。</div>
       <div class="callout"><strong>0.21.9 修复：收件箱轻编译。</strong> 修复 Windows 下完整 prompt、UTF-8 和失败检查；客户版先在终端运行 <code>claude</code> 完成登录，批准后双击 <code>06_System\工具\收件箱\run_compile.cmd</code> 生成卡片。客户版 prompt 改为自包含，视频 / 播客 / 文章卡统一 <code>type: note</code>。</div>
       <div class="callout"><strong>0.21.8 新增：移动端保护 + 收件箱空状态。</strong> 自动日笔记 / 任务同步只在桌面端运行，手机端不再在后台自动改写日笔记；收件箱入口在队列文件尚未同步到本机时保留并显示说明。客户库没有收件箱目录时，入口保持隐藏。</div>
       <div class="callout"><strong>0.21.7 新增：已有文字稿 + 抖音图文编译。</strong> 收件箱里已有文字稿的条目显示「编译文字稿」，不抓字幕、不跑 ASR；抖音图文 / 幻灯片显示「编译图文」，保存简介和全部图片，不跑 ASR；首图是视频时只存封面并注明回原帖看。Q Digest 对应 <code>--transcript-file</code> / <code>--douyin-note</code>。</div>
@@ -176,7 +177,7 @@
       <section>
         <h2>版本和边界</h2>
         <ul>
-          <li>教程按 <strong>Q-Section 0.21.9</strong>、<strong>Desktop Pet 1.1.12</strong> 写；版本不同，以插件内「Q 截面 → 系统」显示的版本为准。</li>
+          <li>教程按 <strong>Q-Section 0.22.0</strong>、<strong>Desktop Pet 1.1.12</strong> 写；版本不同，以插件内「Q 截面 → 系统」显示的版本为准。</li>
           <li>Q-Section 目前是私人分发包，不在 Obsidian 社区插件目录里；安装和更新都是手动替换文件。</li>
           <li>插件不做自动更新。购买后加入更新名单，每个版本通过 QQ / 微信发分发包。</li>
           <li><code>data.json</code> 是你的插件设置，只保存在本地；笔记正文在你的库文件夹里，不会因为卸载插件消失。</li>
@@ -186,7 +187,7 @@
 
       <div class="guide-footer">
         <span>下一步：从 <a href="guide/01-install.html">第 1 章 · 安装、更新与卸载</a> 开始。</span>
-        <span>Q-Section 0.21.9 · Desktop Pet 1.1.12</span>
+        <span>Q-Section 0.22.0 · Desktop Pet 1.1.12</span>
       </div>
     </div>
   </main>
