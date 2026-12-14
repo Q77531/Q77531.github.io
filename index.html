@@ -215,7 +215,7 @@
         <div>
           <h1 id="hero-title">把 Obsidian 笔记库<br />变成<em>一套能跑的系统</em>。</h1>
           <p class="lede">不是再收藏一套模板。Q-Section 把「新建 → 字段 → 路由 → 日历 → 复习 → 复盘」接到一条流程里，让你的笔记库自己知道下一步该去哪。</p>
-          <p class="hero-meta">Q-Section 0.21.8 · Starter Vault 2026-12-14 · Desktop Pet 1.1.12（可选）</p>
+          <p class="hero-meta">Q-Section 0.21.9 · Starter Vault 2026-12-14 · Desktop Pet 1.1.12（可选）</p>
           <div class="actions"><a class="button primary" href="#buy">获取 / 授权</a><a class="button" href="guide.html">新手教程</a><a class="button" href="#contact">先聊聊</a></div>
         </div>
         <div class="hero-art" aria-label="Q-Section 界面示意">
@@ -304,6 +304,7 @@
       <section id="updates" aria-labelledby="updates-title">
         <div class="section-head"><div><h2 id="updates-title">更新记录</h2></div><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank" rel="me">在 Q77531 看完整更新记录 ↗</a></div>
         <div class="update-grid">
+          <article class="update-card"><span class="version">Q-SECTION / 0.21.9</span><h3>收件箱轻编译修复</h3><p>修复 Windows 下收件箱轻编译：完整 prompt、UTF-8、失败检查；Q 本机走 <code>claude-q</code>，客户机走 <code>claude</code>，首次使用先登录 Claude Code CLI。客户版 prompt 改为自包含，视频 / 播客 / 文章卡统一 <code>type: note</code>。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.21.8</span><h3>移动端保护 + 收件箱空状态</h3><p>自动日笔记 / 任务内容同步改为只在桌面端运行，手机端不再在后台自动改写日笔记，避免双端同步时反复产生冲突副本。收件箱入口在队列文件尚未同步到本机时保留并显示说明，不再静默消失；客户库没有收件箱目录时，入口保持隐藏。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.21.7</span><h3>已有文字稿 + 抖音图文编译</h3><p>Q Digest 新增「编译文字稿」：已有中 / 英文字稿直接生成笔记，不抓字幕、不跑 ASR；带时间码时按时间码分段。新增「编译图文」：抖音图文 / 幻灯片保存简介和全部图片，不跑 ASR；首图是视频时只存封面并注明回原帖看。收件箱按钮按条目显示「编译文字稿 / 编译图文 / 深度编译」。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.21.6</span><h3>文化视频深编译：自动生成读后感想入口</h3><p>Q Digest 生成的 Info 页自动加「我的读后感想」嵌入；确认落库时自动在「视频读后感想」补对应小节（对应 Info + MOC，可行动项 / 回看问题从摘要 seed，我的判断待补），已有标题跳过。文化视频的 related 自动指向视频 MOC。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
