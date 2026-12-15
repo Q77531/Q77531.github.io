@@ -16,6 +16,8 @@
       <a class="back" href="../guide.html">← 教程目录</a>
       <a href="../index.html#buy">购买 / 授权</a>
       <a href="../index.html#contact">联系</a>
+      <a href="../terms.html">用户协议</a>
+      <a href="../privacy.html">隐私说明</a>
     </nav>
   </header>
 
@@ -193,17 +195,19 @@
           </table>
         </div>
         <p>第一次抓取可能需要几分钟；B站多 P 视频只记「系列 + 集数」，不会一次抓完所有讲次。</p>
+        <div class="callout"><strong>客户版默认不读取浏览器 Cookie。</strong>只抓公开收藏夹和抖音官方 CLI 不需要额外设置。确需读取火狐登录态时，先在终端设置 <code>QSECTION_ALLOW_BROWSER_COOKIES=1</code>，并自行确认遵守来源平台条款与版权规则；只处理你本人有权访问的内容，用于个人学习 / 研究。</div>
         <div class="callout"><strong>周报：</strong><code>run_fetch.cmd</code> 每次都会重生成当天周报；只想更新周报时双击 <code>06_System\工具\收件箱\run_proposal.cmd</code>（或运行 <code>queue.py --proposal</code>）。在 Q 操作台合并 / 跳过 / 建索引后，插件只改队列，不会自动重生成周报，需要再跑一次。</div>
       </section>
 
       <section id="inbox">
         <h2>5. 在 Q 操作台处理</h2>
-        <p>抓取完成后，打开 Q 操作台 → 收件箱。你会看到待处理单条和系列：</p>
-        <figure class="guide-figure">
-          <img src="../assets/qdigest-inbox.png" alt="Q 操作台收件箱：待处理视频卡片，含来源、选讲、建索引、跳过按钮" />
-          <figcaption>Q 操作台 → 收件箱。单条可以直接深度编译；系列先「选讲」或「建索引」。</figcaption>
-        </figure>
-        <p>列表可能很长（内部滚动）。第一次不要全编译，先挑一条<strong>有字幕、时长 3–10 分钟</strong>的 B站视频，确认整条链路能跑通。</p>
+        <p>抓取完成后，打开 Q 操作台 → 收件箱。你会看到待处理单条和系列（下面是示例数据，不是真实截图）：</p>
+        <div class="code-block"><pre><code>收件箱 · 待处理
+- 示例视频《示例标题》 · 示例作者 · 08:12 · B站 · 系列 12 讲
+  来源 / 选讲 / 建索引 / 跳过
+- 示例图文《示例笔记》 · 示例作者 · 2026-01-01 · 抖音 · 图文
+  来源 / 编译图文 / 跳过</code></pre></div>
+        <p>实际界面里每条卡片显示来源、作者、时长和动作按钮：单条可以直接深度编译；系列先「选讲」或「建索引」。列表可能很长（内部滚动）。第一次不要全编译，先挑一条<strong>有字幕、时长 3–10 分钟</strong>的 B站视频，确认整条链路能跑通。</p>
         <p>每条卡片的动作：</p>
         <div class="table-wrap">
           <table>
@@ -255,7 +259,7 @@
               <tr><td>Python / Python 路径</td><td>空 = PATH 里的 <code>python</code>；也可以填绝对路径</td></tr>
               <tr><td>Q Digest output / 输出目录</td><td>空 = <code>%LOCALAPPDATA%\Q-Section\QDigest\out</code></td></tr>
               <tr><td>Whisper script / Whisper 脚本</td><td>可选；空 = ASR 关闭。填你的 <code>podcast.ps1</code> 路径</td></tr>
-              <tr><td>Cookies browser / Cookie 浏览器</td><td>默认 <code>firefox</code>；B站字幕读取这个浏览器的登录态</td></tr>
+              <tr><td>Cookies browser / Cookie 浏览器</td><td>默认 <code>firefox</code>；客户版默认不读取浏览器 Cookie，需在终端设置 <code>QSECTION_ALLOW_BROWSER_COOKIES=1</code> 才会用于 yt-dlp 读取登录态</td></tr>
             </tbody>
           </table>
         </div>
@@ -296,12 +300,14 @@
         <h2>10. 隐私与边界</h2>
         <ul class="checklist">
           <li><code>feeds.json</code> 含 B站 mid / 收藏夹 fid，不公开、不提交、不截图。</li>
-          <li>Cookie 只在 yt-dlp 运行时从火狐读取，不落库、不上传。</li>
-          <li>API Key 只放在启动器环境变量，不写进笔记、插件设置或脚本。</li>
+          <li>客户版默认不读取浏览器 Cookie；确需读取时在终端设置 <code>QSECTION_ALLOW_BROWSER_COOKIES=1</code>，Cookie 只在 yt-dlp 运行时从火狐读取，不落库、不上传。</li>
+          <li>API Key 只保存在本机插件设置 <code>data.json</code>（或你启动器里的环境变量），不写进笔记或交付包；不要分享 <code>data.json</code>。</li>
           <li>原文 / 字幕只进 <code>00_Inbox/WorkBuddy/</code>；<code>03_Resources</code> 只放摘要、短引用、出处。</li>
           <li>深度编译先预览再确认；取消不改库，也不改 <code>queue.json</code>。</li>
+          <li>合规：仅处理你本人有权访问的内容，用于个人学习 / 研究；遵守来源平台服务条款与版权规则；不批量搬运、不公开转载、不再分发或销售第三方内容。</li>
           <li>公开截图前检查收件箱标题、路径、账号信息和最近打开。</li>
         </ul>
+        <p>完整说明见 <a href="../terms.html">《用户授权协议》与《售后与退款说明》</a>、<a href="../privacy.html">《隐私说明》</a>。</p>
       </section>
 
       <section id="faq">

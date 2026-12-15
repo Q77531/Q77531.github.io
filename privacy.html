@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>隐私说明 · Q-Section</title>
+  <meta name="description" content="Q-Section 与 Desktop Pet 隐私说明：本地运行、不收集遥测、第三方请求清单、API Key 与买家编号的存储方式。" />
+  <meta name="theme-color" content="#111318" />
+  <link rel="icon" href="assets/avatar.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/guide.css" />
+</head>
+<body>
+  <header class="guide-header">
+    <a class="brand" href="index.html"><span class="brand-mark">Q</span><span>Q Section</span></a>
+    <nav class="guide-nav" aria-label="页面导航">
+      <a class="back" href="index.html">← 返回介绍</a>
+      <a href="terms.html">用户协议</a>
+      <a href="index.html#buy">购买 / 授权</a>
+      <a href="index.html#contact">联系</a>
+    </nav>
+  </header>
+
+  <main class="guide-wrap" style="grid-template-columns: minmax(0, 1fr); max-width: 920px;">
+    <div class="guide-content">
+      <header class="chapter-head">
+        <nav class="chapter-breadcrumb" aria-label="面包屑">
+          <a href="index.html">首页</a><span>/</span><span>隐私说明</span>
+        </nav>
+        <h1>Q-Section 隐私说明</h1>
+        <p class="chapter-lede">尽量少收集，能本地完成就本地完成。这份说明适用于 Q-Section 插件、Desktop Pet 插件、Starter Vault 与公开站点。</p>
+        <div class="chapter-meta">版本：2026-12-15</div>
+      </header>
+
+      <section id="collect">
+        <h2>1. 我们收集什么</h2>
+        <ul>
+          <li><strong>不收集遥测 / 不联网上报</strong>：Q-Section 与 Desktop Pet 不包含统计、埋点或远程上传代码。</li>
+          <li><strong>你的库内容</strong>：插件只在你自己的 Obsidian 库里读写文件，不会把笔记上传到授权方服务器。</li>
+          <li><strong>插件设置</strong>：保存在你本机的 <code>.obsidian/plugins/qsection/data.json</code>（以及 <code>desktop-pet/data.json</code>）。可能包含表单、打卡、专注记录、路径、API Key（你填写时）等；请勿把 <code>data.json</code> 发给别人或提交到公开仓库。</li>
+          <li><strong>授权信息</strong>：买家包的 <code>.obsidian/plugins/qsection/license.json</code> 只含买家编号、产品、版本、签发日期，不含姓名、手机号、微信号；<code>main.js</code> 中可能含一行买家编号注释用于溯源。</li>
+          <li><strong>购买 / 咨询联系信息</strong>：你通过 QQ、微信或站点联系时主动提供的联系方式和订单信息，仅用于交付、更新、售后与退款处理，不对外出售或提供给无关第三方；你可要求删除。</li>
+        </ul>
+      </section>
+
+      <section id="network">
+        <h2>2. 会发起网络请求的地方（均由你主动触发或配置）</h2>
+        <ul>
+          <li><strong>Q-Section 深度编译（Q Digest）</strong>：当你配置并点击深度编译时，笔记 / 字幕 / 文本与提示词会发送到你在设置中填写的 API Base URL、API Key 和 Model（默认 <code>https://api.deepseek.com/anthropic</code>）。该请求由你选择的模型服务商按其隐私政策处理，请自行确认合规与保密。API Key 保存在本机 <code>data.json</code>，不进交付包。</li>
+          <li><strong>轻编译</strong>：使用你本机的 <code>claude</code>（Claude Code CLI）或你安装的命令行工具时，由该工具及其服务商按其条款处理。</li>
+          <li><strong>收件箱 / Q Digest 抓取</strong>：<code>yt-dlp</code>、<code>douyin-open-cli</code>、<code>ffmpeg</code> 等由你自行安装并在本机运行；Cookie 只在工具运行时从你本机浏览器读取，不上传给我们。客户版默认不读取浏览器 Cookie；确需读取时须在终端显式设置 <code>QSECTION_ALLOW_BROWSER_COOKIES=1</code>，并自行确认遵守来源平台条款。</li>
+          <li><strong>Desktop Pet</strong>：<br />
+            · 「用欧路查」调用欧路官方 URL Scheme <code>eudic://dict/&lt;word&gt;</code>，由欧路 App 处理，不需要 token。<br />
+            · 只有你主动保存欧路 token 并使用欧路生词本时，单词 / 例句会发送到 <code>https://api.frdic.com</code>（欧路官方 OpenAPI）；token 只保存在本机 Obsidian 安全存储（Secret Storage），不写入 <code>data.json</code>。<br />
+            · 1.1.13 起已移除有道非官方词典接口与 MyMemory 免费翻译请求，不再内置任何第三方在线词典或翻译请求。</li>
+          <li><strong>Obsidian Sync / 其他插件</strong>：由你启用，按 Obsidian 与相应服务的条款处理。</li>
+          <li><strong>公开站点</strong>：托管在 GitHub Pages，访问日志（如 IP、User-Agent）由 GitHub 按其隐私政策处理；站点的微信 / 支付宝 / QQ 二维码会跳转到对应第三方服务。</li>
+        </ul>
+      </section>
+
+      <section id="retention">
+        <h2>3. 保存期限与安全</h2>
+        <ul>
+          <li>插件数据保存在你的本机；删除插件目录或相应文件即可清除。</li>
+          <li>购买与售后联系记录仅在处理交付、更新、售后所需期限内保存；买家交付包不包含你的联系方式。</li>
+          <li>请自行做好库与 <code>data.json</code> 的备份；若把库分享给他人，请先移除 <code>data.json</code>、<code>license.json</code>、<code>feeds.json</code>、API Key 与私人资料。</li>
+        </ul>
+      </section>
+
+      <section id="contact">
+        <h2>4. 未成年人、变更与联系</h2>
+        <ul>
+          <li>如你未满 18 周岁，请在监护人同意与指导下购买和使用，并避免向任何第三方提交个人敏感信息。</li>
+          <li>本说明更新会发布在 <a href="https://q77531.github.io/privacy.html">https://q77531.github.io/privacy.html</a>；重大变化会在站点提示。</li>
+          <li>联系方式：QQ 3605153474；站点 <a href="https://q77531.github.io/">q77531.github.io</a>。</li>
+        </ul>
+        <p>相关文件：<a href="terms.html">《用户授权协议》与《售后与退款说明》</a>。</p>
+      </section>
+    </div>
+  </main>
+  <script src="assets/guide.js" defer></script>
+</body>
+</html>

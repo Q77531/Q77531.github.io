@@ -8,7 +8,9 @@
 - 购买 / 授权：https://q77531.github.io/#buy
 - 打赏 / 联系：https://q77531.github.io/#support
 - 更新记录：https://github.com/Q77531/Q77531
-- 内容：个人介绍、Q-Section 插件介绍、Desktop Pet 介绍、更新记录、获取方式
+- 用户授权协议 / 售后：https://q77531.github.io/terms.html
+- 隐私说明：https://q77531.github.io/privacy.html
+- 内容：个人介绍、Q-Section 插件介绍、Desktop Pet 介绍、更新记录、获取方式、用户协议与隐私说明
 - 不包含：`main.js`、`styles.css`、`manifest.json`、`data.json`、私有笔记或密钥
 
 ## 教程结构
@@ -26,16 +28,19 @@ guide/
   08-content.html       内容与产出
   09-sync-faq.html      同步、手机与排错
   10-ai.html            和 AI 一起用
+  11-qdigest.html       Q Digest：收件箱与深度编译
 ```
 
 ## 结构
 
 ```text
-index.html   公开介绍页
-guide.html   教程首页
-guide/       教程章节页
-assets/      封面、头像、桌宠图、教程样式与脚本
-.nojekyll    GitHub Pages 配置
+index.html    公开介绍页
+terms.html    用户授权协议与售后说明
+privacy.html  隐私说明
+guide.html    教程首页
+guide/        教程章节页
+assets/       封面、头像、桌宠图、教程样式与脚本
+.nojekyll     GitHub Pages 配置
 ```
 
 ## 部署
