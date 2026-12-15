@@ -158,14 +158,14 @@ qsection/                 qsection-backup-2026-11-29/
         <ol class="steps">
           <li>退出 Obsidian，打开 <code>.obsidian/plugins/desktop-pet/</code>。</li>
           <li>把整个 <code>desktop-pet</code> 文件夹复制一份，改名成 <code>desktop-pet-backup-日期</code>。</li>
-          <li>用新包里的 <code>manifest.json</code>、<code>main.js</code>、<code>styles.css</code>、<code>pet.png</code>、<code>pet-idle.gif</code>、<code>pet-walk.gif</code> 替换旧文件；旧版本留下的 <code>pet.gif</code> 可以删除。</li>
+          <li>用新包里的 <code>manifest.json</code>、<code>main.js</code>、<code>styles.css</code>、<code>pet.png</code>、<code>pet-idle.gif</code>、<code>pet-walk.gif</code> 替换旧文件；如果你有自己的 <code>pet.gif</code> 或自定义形象图片，一并保留。</li>
           <li>保留原来的 <code>data.json</code>，不要覆盖。</li>
           <li>重新打开 Obsidian，确认桌宠还在、菜单能打开（悬挂模式挂在顶部 / 悬浮模式可走动）。</li>
         </ol>
         <div class="callout">桌宠的位置、菜单和设置也在本地的 <code>data.json</code> 里，不要提交到仓库，也不要在公开截图里露出完整设置。</div>
-        <h3>1.1.13 的查词 / 生词本</h3>
-        <p>桌宠菜单里的「查词 / 打开欧路」只处理选中内容：单词弹窗可以「用欧路查」打开欧路词典，也可以存入 Markdown 生词本；配置欧路 token 后，还可以选择加入欧路的哪个生词本分组。插件不内置第三方在线词典或机翻；句子可复制后到欧路或其他工具处理。</p>
-        <p>在设置 → Desktop Pet → 查词 / 生词本里保存 token、刷新分组、选择默认分组或新建分组。token 只保存在本机 Obsidian 安全存储，不写入 <code>data.json</code>；分组设置保存在 <code>data.json</code>，更新时保留它即可。</p>
+        <h3>1.1.16 的查词 / 翻译与自定义形象</h3>
+        <p>桌宠菜单里的「查词 / 翻译选中内容」处理选中内容：单词弹窗可「用欧路查」、存入 Markdown 生词本，或在配置欧路 token 后加入欧路生词本；句子可复制译文。在线查词 / 翻译接口由你在 设置 → Desktop Pet → 查词 / 生词本 里自己填写「单词词典接口 URL」与「句子翻译接口 URL」（用 <code>{q}</code> 占位；默认留空，不发起请求）；请只填你有权使用或已获授权的接口。</p>
+        <p>悬浮模式可切换形象：<code>Q · 年轮切片师</code>、插件目录有 <code>pet.gif</code> 时的 <code>彩虹猫</code>，或在「自定义形象图片路径」填插件目录 / 库内的 GIF / PNG 路径。欧路 token 只保存在本机 Obsidian 安全存储，不写入 <code>data.json</code>；分组设置保存在 <code>data.json</code>，更新时保留它即可。</p>
         <h3>1.1.15 的显示模式与挂饰</h3>
         <p>默认是「悬挂在顶部」：像素挂饰挂在 Obsidian 窗口顶部，点挂饰弹出原来的菜单；拖挂饰上下改绳子长度、左右改位置。设置 → Desktop Pet 可切换显示模式（悬挂 / 悬浮桌宠）、悬挂图案（一盆花 / 星星和月亮 / 太阳 / 灯笼）、悬挂长度和水平位置；手机端也可用。</p>
       </section>

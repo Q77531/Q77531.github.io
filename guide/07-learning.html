@@ -154,8 +154,8 @@ next_review:
         <p>桌宠是可选配件，不装也能用 Q-Section。它的价值是：不用切到 Q 截面，打开卡后右键桌宠就能推进一轮。</p>
         <h3>第一次设置</h3>
         <ol class="steps">
-          <li>安装 Desktop Pet，确认 <code>pet.png</code>、<code>pet-idle.gif</code>、<code>pet-walk.gif</code> 都在插件目录；旧版的 <code>pet.gif</code> 可以删除。</li>
-          <li>桌宠形象固定为 <code>Q · 年轮切片师</code>（原创形象）；1.1.13 起不再包含第三方彩虹猫形象。</li>
+          <li>安装 Desktop Pet，确认 <code>pet.png</code>、<code>pet-idle.gif</code>、<code>pet-walk.gif</code> 都在插件目录；如需「彩虹猫」形象可放自己的 <code>pet.gif</code>，或在设置里填自定义形象图片。</li>
+          <li>悬浮模式形象可选 <code>Q · 年轮切片师</code>、<code>彩虹猫</code>（插件目录有 <code>pet.gif</code> 时）或「自定义形象」；在设置 → Desktop Pet → 自定义形象图片路径填插件目录或库内 GIF / PNG 路径。</li>
           <li>1.1.15 起默认显示为顶部悬挂像素挂饰；设置 → Desktop Pet → 显示模式可切回悬浮桌宠，悬挂图案可选一盆花 / 星星和月亮 / 太阳 / 灯笼，拖挂饰可调长度与位置。</li>
           <li>设置 → Desktop Pet → 情绪日志路径：默认 <code>Mood Log.md</code>，可以换成你的路径。</li>
           <li>四个工作区名：默认 <code>Daily / English / Math / Reading</code>；按你的 Workspaces 名称改。</li>
@@ -168,10 +168,11 @@ next_review:
           <li>四个工作区快捷键在菜单里，点一下切换布局；工作区名和你的 Workspaces 不一致时，先在设置里改。</li>
         </ul>
         <h3>查词 / 生词本</h3>
-        <p>选中英文单词或句子，命令面板执行「Desktop Pet: 查词 / 打开欧路（选中内容）」。</p>
+        <p>选中英文单词或句子，命令面板执行「Desktop Pet: 查词 / 翻译选中内容」。</p>
         <ul>
-          <li>单词：可以「用欧路查」打开欧路词典、「存入生词本」（Markdown，默认 <code>Vocabulary.md</code>）、「复制单词」；配置欧路 token 后可以「加入欧路」。弹窗不再请求第三方在线词典。</li>
-          <li>句子：不内置在线翻译；可「复制选中内容」后到欧路或其他工具处理。</li>
+          <li>单词：可以在设置填好的单词词典接口取释义；也可「用欧路查」打开欧路词典、「存入生词本」（Markdown，默认 <code>Vocabulary.md</code>）、「复制释义」；配置欧路 token 后可以「加入欧路」。</li>
+          <li>句子：用设置里填好的句子翻译接口取译文；没有配置接口时提示去设置。</li>
+          <li>接口设置：设置 → Desktop Pet → 查词 / 生词本 → 单词词典接口 URL / 句子翻译接口 URL（支持 <code>{q}</code> 占位，默认留空不请求；只填你有权使用或已获授权的接口）。</li>
           <li>欧路分组：设置 → Desktop Pet → 查词 / 生词本 → 刷新分组 / 选择默认分组 / 新建分组；查词弹窗里可以按次选择。</li>
           <li>token 只保存在本机 Obsidian 安全存储，不写入 <code>data.json</code>。</li>
         </ul>

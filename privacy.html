@@ -51,7 +51,8 @@
           <li><strong>Desktop Pet</strong>：<br />
             · 「用欧路查」调用欧路官方 URL Scheme <code>eudic://dict/&lt;word&gt;</code>，由欧路 App 处理，不需要 token。<br />
             · 只有你主动保存欧路 token 并使用欧路生词本时，单词 / 例句会发送到 <code>https://api.frdic.com</code>（欧路官方 OpenAPI）；token 只保存在本机 Obsidian 安全存储（Secret Storage），不写入 <code>data.json</code>。<br />
-            · 1.1.13 起已移除有道非官方词典接口与 MyMemory 免费翻译请求，不再内置任何第三方在线词典或翻译请求。</li>
+            · 查词 / 翻译接口由你在 设置 → Desktop Pet → 查词 / 生词本 自行填写 URL（默认留空，不发起请求）；只有你触发查询时，选中内容才会发送到你所填写的接口，适用该第三方条款。没有配置接口时不会发出网络请求。<br />
+            · 悬浮模式的自定义形象从你本机插件目录或库内读取图片，不上传。</li>
           <li><strong>Obsidian Sync / 其他插件</strong>：由你启用，按 Obsidian 与相应服务的条款处理。</li>
           <li><strong>公开站点</strong>：托管在 GitHub Pages，访问日志（如 IP、User-Agent）由 GitHub 按其隐私政策处理；站点的微信 / 支付宝 / QQ 二维码会跳转到对应第三方服务。</li>
         </ul>
