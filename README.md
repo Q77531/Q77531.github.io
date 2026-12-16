@@ -2,14 +2,14 @@
 
 这是 Q Section 的公开介绍页仓库，不是插件源码仓库。
 
-- 网站：https://q77531.github.io/
-- 插件介绍：https://q77531.github.io/#features
-- 新手教程：https://q77531.github.io/guide.html
-- 购买 / 授权：https://q77531.github.io/#buy
-- 打赏 / 联系：https://q77531.github.io/#support
+- 网站：https://qsection-docs.pages.dev/
+- 插件介绍：https://qsection-docs.pages.dev/#features
+- 新手教程：https://qsection-docs.pages.dev/guide.html
+- 购买 / 授权：https://qsection-docs.pages.dev/#buy
+- 打赏 / 联系：https://qsection-docs.pages.dev/#support
 - 更新记录：https://github.com/Q77531/Q77531
-- 用户授权协议 / 售后：https://q77531.github.io/terms.html
-- 隐私说明：https://q77531.github.io/privacy.html
+- 用户授权协议 / 售后：https://qsection-docs.pages.dev/terms.html
+- 隐私说明：https://qsection-docs.pages.dev/privacy.html
 - 内容：个人介绍、Q-Section 插件介绍、Desktop Pet 介绍、更新记录、获取方式、用户协议与隐私说明
 - 不包含：`main.js`、`styles.css`、`manifest.json`、`data.json`、私有笔记或密钥
 
