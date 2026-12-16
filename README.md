@@ -3,7 +3,7 @@
 这是 Q Section 的公开介绍页仓库，不是插件源码仓库。
 
 - 网站：https://q77531.github.io/
-- 插件介绍：https://q77531.github.io/#plugin
+- 插件介绍：https://q77531.github.io/#features
 - 新手教程：https://q77531.github.io/guide.html
 - 购买 / 授权：https://q77531.github.io/#buy
 - 打赏 / 联系：https://q77531.github.io/#support

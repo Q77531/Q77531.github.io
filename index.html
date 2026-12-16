@@ -6,9 +6,14 @@
   <title>Q-Section · 把 Obsidian 笔记库变成一套能跑的系统</title>
   <meta name="description" content="Q-Section：Q 截面、Q 操作台、Q 日历、Q 复盘、手机日历导出、自动路由、复习闭环、Starter Vault 和 Desktop Pet（悬挂像素挂饰 / 查词 / 自定义形象）。私有开发，公开介绍与获取方式。" />
   <meta name="theme-color" content="#111318" />
+  <link rel="canonical" href="https://q77531.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://q77531.github.io/" />
+  <meta property="og:site_name" content="Q-Section" />
+  <meta property="og:locale" content="zh_CN" />
   <meta property="og:title" content="Q-Section · 把 Obsidian 笔记库变成一套能跑的系统" />
   <meta property="og:description" content="不是再收藏一套模板，而是把新建、字段、路由、日历、复习和复盘接到一条流程里。" />
-  <meta property="og:image" content="assets/q-brand-og.png" />
+  <meta property="og:image" content="https://q77531.github.io/assets/q-brand-og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <link rel="icon" href="assets/avatar.svg" type="image/svg+xml" />
@@ -105,6 +110,9 @@
     .update-card h3 { margin: 8px 0; font-size: 18px; }
     .update-card p { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
     .update-link { font-size: 12px; color: var(--accent); text-decoration: none; }
+    .update-more { margin-top: 18px; }
+    .update-more > summary { cursor: pointer; color: var(--accent); font-size: 13px; padding: 10px 0; }
+    .update-more[open] > summary { margin-bottom: 14px; }
     .buy { display: grid; grid-template-columns: 1.05fr .95fr; gap: 30px; }
     .buy-box { padding: 28px; border: 1px solid rgba(90,200,250,.32); border-radius: 16px; background: linear-gradient(145deg, rgba(90,200,250,.08), rgba(17,19,24,.72)); }
     .buy-box h3 { margin: 0 0 14px; font-size: 22px; letter-spacing: -.03em; }
@@ -160,7 +168,6 @@
       .workflow { grid-template-columns: repeat(2, minmax(0,1fr)); }
     }
     @media (max-width: 640px) {
-      .wrap { width: min(100% - 30px, 1120px); }
       body { width: 100%; overflow-x: hidden; }
       .wrap { width: calc(100vw - 30px); max-width: calc(100vw - 30px); }
       h1 { width: 100%; font-size: clamp(31px, 9.2vw, 38px); max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
@@ -206,7 +213,7 @@
         <a href="#updates">更新</a>
         <a href="#buy">购买</a>
         <a href="#contact">联系</a>
-        <a class="nav-cta" href="https://github.com/Q77531/Q77531" target="_blank" rel="me">更新记录 ↗</a>
+        <a class="nav-cta" href="https://github.com/Q77531/Q77531" target="_blank" rel="noopener">更新记录 ↗</a>
       </nav>
     </header>
 
@@ -218,16 +225,17 @@
           <p class="hero-meta">Q-Section 0.22.1 · Starter Vault 2026-12-15 · Desktop Pet 1.1.16（可选）</p>
           <div class="actions"><a class="button primary" href="#buy">获取 / 授权</a><a class="button" href="guide.html">新手教程</a><a class="button" href="#contact">先聊聊</a></div>
         </div>
-        <div class="hero-art" aria-label="Q-Section 界面示意">
+        <div class="hero-art">
           <div class="hero-glow"></div>
           <div class="app-card">
             <div class="app-top"><span class="app-title">Q 截面</span><span class="app-sub">READ ONLY · 6 MODULES</span></div>
             <div class="app-tabs" role="tablist" aria-label="Q 截面模块">
-              <button type="button" role="tab" id="tab-jie" aria-selected="true" tabindex="0" data-module="jie">截面</button>
-              <button type="button" role="tab" id="tab-tuijin" aria-selected="false" tabindex="-1" data-module="tuijin">推进</button>
-              <button type="button" role="tab" id="tab-chanchu" aria-selected="false" tabindex="-1" data-module="chanchu">产出</button>
-              <button type="button" role="tab" id="tab-shuru" aria-selected="false" tabindex="-1" data-module="shuru">输入</button>
-              <button type="button" role="tab" id="tab-jiezou" aria-selected="false" tabindex="-1" data-module="jiezou">节奏</button>
+              <button type="button" role="tab" id="tab-jie" aria-selected="true" tabindex="0" data-module="jie" aria-controls="app-panel">截面</button>
+              <button type="button" role="tab" id="tab-tuijin" aria-selected="false" tabindex="-1" data-module="tuijin" aria-controls="app-panel">推进</button>
+              <button type="button" role="tab" id="tab-chanchu" aria-selected="false" tabindex="-1" data-module="chanchu" aria-controls="app-panel">产出</button>
+              <button type="button" role="tab" id="tab-shuru" aria-selected="false" tabindex="-1" data-module="shuru" aria-controls="app-panel">输入</button>
+              <button type="button" role="tab" id="tab-jiezou" aria-selected="false" tabindex="-1" data-module="jiezou" aria-controls="app-panel">节奏</button>
+              <button type="button" role="tab" id="tab-xitong" aria-selected="false" tabindex="-1" data-module="xitong" aria-controls="app-panel">系统</button>
             </div>
             <div class="app-module-panel" id="app-panel" role="tabpanel" aria-labelledby="tab-jie" tabindex="0">
               <div class="app-grid" id="app-grid">
@@ -244,7 +252,7 @@
             </div>
           </div>
           <button class="pet-button" id="hero-pet-button" type="button" aria-label="播放桌宠待机动画">
-            <img class="pet-float" id="hero-pet" src="assets/desktop-pet.png" alt="Q Section 桌宠：年轮切片师" />
+            <img class="pet-float" id="hero-pet" src="assets/desktop-pet.png" alt="Q Section 桌宠：年轮切片师" width="1024" height="1024" />
           </button>
         </div>
       </section>
@@ -296,18 +304,22 @@
 
       <section id="series" aria-labelledby="series-title">
         <div class="series">
-          <img class="cover" src="assets/qsection-cover.png" alt="Q的截面内容封面" />
+          <img class="cover" src="assets/qsection-cover.png" alt="Q的截面内容封面" loading="lazy" width="1080" height="1440" />
           <div class="series-copy"><h2 id="series-title">Q的截面：把流程切开，看看里面怎么运作。</h2><p>Q-Section 是这套系统的工具层；《Q的截面》是它的内容层。每期拆一条真实流程：文件夹、属性、模板、Base、自动路由、复盘。</p><p>不卖焦虑，不写“月入”；只展示 Q 自己正在跑的库、数据和踩坑。</p><div class="tags"><span class="tag">Obsidian</span><span class="tag">AI workflow</span><span class="tag">真实库</span><span class="tag">可复现</span></div></div>
         </div>
       </section>
 
       <section id="updates" aria-labelledby="updates-title">
-        <div class="section-head"><div><h2 id="updates-title">更新记录</h2></div><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank" rel="me">在 Q77531 看完整更新记录 ↗</a></div>
+        <div class="section-head"><div><h2 id="updates-title">更新记录</h2></div><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank" rel="noopener">在 Q77531 看完整更新记录 ↗</a></div>
         <div class="update-grid">
           <article class="update-card"><span class="version">Q-SECTION / 0.22.1</span><h3>私人分类词表</h3><p>词表移到库内 <code>06_System/分类词表.md</code>，可随时增删；深度编译「内容类型」支持词表 + 全库已有 categories 联想与「加入词表」按钮；重复词不重复添加、不改文件，只提醒；Q 操作台 → 系统新增「分类词表」弹窗。Starter 只带词表模板，不包含个人词表。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.22.0</span><h3>内容分类 categories</h3><p><code>note_kind</code> 继续表示媒体形态（视频 / 播客 / 文章 / 课程 / 图文 / 书籍），多值 <code>categories</code> 写内容类型（方法 / 教程 / 工具 / 访谈 / 演讲 / 观点 / 评测 / 案例 / 复盘 / 科普 / 资讯 / 辩论）和文化主题；自动清单显示 categories 并提供「按内容类型」「按形态」两个分组视图；深度编译弹窗可填内容类型并透传 Q-Digest。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.21.9</span><h3>收件箱轻编译修复</h3><p>修复 Windows 下收件箱轻编译：完整 prompt、UTF-8、失败检查；Q 本机走 <code>claude-q</code>，客户机走 <code>claude</code>，首次使用先登录 Claude Code CLI。客户版 prompt 改为自包含，视频 / 播客 / 文章卡统一 <code>type: note</code>。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.21.8</span><h3>移动端保护 + 收件箱空状态</h3><p>自动日笔记 / 任务内容同步改为只在桌面端运行，手机端不再在后台自动改写日笔记，避免双端同步时反复产生冲突副本。收件箱入口在队列文件尚未同步到本机时保留并显示说明，不再静默消失；客户库没有收件箱目录时，入口保持隐藏。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
+        </div>
+        <details class="update-more">
+          <summary>展开更早的 22 条更新记录</summary>
+          <div class="update-grid">
           <article class="update-card"><span class="version">Q-SECTION / 0.21.7</span><h3>已有文字稿 + 抖音图文编译</h3><p>Q Digest 新增「编译文字稿」：已有中 / 英文字稿直接生成笔记，不抓字幕、不跑 ASR；带时间码时按时间码分段。新增「编译图文」：抖音图文 / 幻灯片保存简介和全部图片，不跑 ASR；首图是视频时只存封面并注明回原帖看。收件箱按钮按条目显示「编译文字稿 / 编译图文 / 深度编译」。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.21.6</span><h3>文化视频深编译：自动生成读后感想入口</h3><p>Q Digest 生成的 Info 页自动加「我的读后感想」嵌入；确认落库时自动在「视频读后感想」补对应小节（对应 Info + MOC，可行动项 / 回看问题从摘要 seed，我的判断待补），已有标题跳过。文化视频的 related 自动指向视频 MOC。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.21.5</span><h3>总页自动清单：预设与附加过滤</h3><p>插入总页自动清单现在先弹窗：通用保持原行为，课程 / 播客待看 / 视频清单可一键加过滤，也可自定义每行条件。仍然只插内联 <code>base</code>，不新建 <code>.base</code> 文件；命令和 Q 操作台按钮共用弹窗，重复执行原地更新。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
@@ -330,7 +342,8 @@
           <article class="update-card"><span class="version">DESKTOP PET / 1.1.15</span><h3>顶部悬挂像素挂饰</h3><p>新增悬挂显示模式（默认）：像素挂饰挂在窗口顶部，点挂饰弹出菜单；拖挂饰上下改绳子长度、左右改位置，设置里可调悬挂长度、水平位置与图案。四款 16×16 像素挂饰：一盆花 / 星星和月亮 / 太阳 / 灯笼；1.1.15 将月亮改为弯月并新增灯笼。原悬浮桌宠保留，可随时切回；手机端支持触摸拖动与窄屏适配。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">DESKTOP PET / 1.1.13</span><h3>合规清理（1.1.16 已改为可配置入口）</h3><p>1.1.13 曾移除内置第三方词典 / 机翻默认请求与随包彩虹猫；1.1.16 起查词 / 翻译接口改由用户在设置里自填 URL、形象支持自定义本地图片，并保留《用户授权协议》《隐私说明》《售后与退款说明》。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">DESKTOP PET / 1.1.12</span><h3>用欧路查、生词本与分组</h3><p>单词弹窗新增「用欧路查」，用官方深链打开欧路词典；句子译文可以复制。Markdown 生词本和欧路分组继续保留，设置里刷新 / 新建分组，查词时可按次选择。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
-        </div>
+          </div>
+        </details>
       </section>
 
       <section id="buy" aria-labelledby="buy-title">
@@ -357,12 +370,12 @@
                 <a class="button" href="#contact">加好友登记</a>
               </div>
               <p class="price-note">个人授权，最多 2 台设备，含 1 年更新；禁止转售 / 重新分发 / 公开源码。2027-03-01 12:00 后恢复 ¥99 / ¥19 / ¥99；进阶标准 ¥169。</p>
-              <p class="price-note"><strong>更新方式：</strong>不自动更新。每次发版发新分发包；购买后加入更新名单；更新时替换代码文件，保留 <code>data.json</code>。更新记录在 <a href="https://github.com/Q77531/Q77531" target="_blank" rel="me">Q77531</a>。</p><ol class="buy-steps"><li>通过 QQ、微信好友二维码，或 <a href="https://xhslink.cn/o/8Wc3BM7jurz" target="_blank" rel="me">小红书</a> / <a href="https://b23.tv/naQyCbb" target="_blank" rel="me">B站</a> 私信联系；说明你想购买，或只是想聊 Obsidian / 让我看看你的库。</li>
+              <p class="price-note"><strong>更新方式：</strong>不自动更新。每次发版发新分发包；购买后加入更新名单；更新时替换代码文件，保留 <code>data.json</code>。更新记录在 <a href="https://github.com/Q77531/Q77531" target="_blank" rel="noopener">Q77531</a>。</p><ol class="buy-steps"><li>通过 QQ、微信好友二维码，或 <a href="https://xhslink.cn/o/8Wc3BM7jurz" target="_blank" rel="noopener">小红书</a> / <a href="https://b23.tv/naQyCbb" target="_blank" rel="noopener">B站</a> 私信联系；说明你想购买，或只是想聊 Obsidian / 让我看看你的库。</li>
                 <li>如果购买：确认版本、设备和授权范围；如果只是交流：直接说你在卡什么。</li>
                 <li>购买用微信支付或支付宝付款；交流不用付款。</li>
                 <li>购买后收分发包和安装 / 更新说明；交流随时聊。</li></ol></div>
           <div class="contact-stack">
-            <a class="contact-card" href="https://github.com/Q77531/Q77531" target="_blank" rel="me"><span class="contact-icon">Q</span><span><b>Q77531 · 更新记录</b><span>插件版本与 changelog</span></span></a>
+            <a class="contact-card" href="https://github.com/Q77531/Q77531" target="_blank" rel="noopener"><span class="contact-icon">Q</span><span><b>Q77531 · 更新记录</b><span>插件版本与 changelog</span></span></a>
             <a class="contact-card" href="#contact"><span class="contact-icon">QQ</span><span><b>QQ 3605153474</b><span>购买 / 授权 / 预约进阶版 / 也可以先聊你的库</span></span></a>
             <a class="contact-card" href="#support"><span class="contact-icon">WX</span><span><b>微信好友二维码</b><span>扫码添加；购买、预约、不买也能聊</span></span></a>
           </div>
@@ -383,12 +396,12 @@
         <div class="section-head"><div><h2 id="contact-title">找到我</h2></div></div>
         <div class="grid-3">
           <article class="card"><h3>QQ</h3><p><strong>3605153474</strong><br />购买、授权、安装问题；也可以先聊你的库。</p></article>
-          <article class="card"><h3>GitHub</h3><p><a href="https://github.com/Q77531/Q77531" target="_blank" rel="me">Q77531 / Q77531</a><br />插件介绍与更新记录；源码私有。</p></article>
+          <article class="card"><h3>GitHub</h3><p><a href="https://github.com/Q77531/Q77531" target="_blank" rel="noopener">Q77531 / Q77531</a><br />插件介绍与更新记录；源码私有。</p></article>
           <article class="card"><h3>内容平台</h3><p>
-            小红书：<a href="https://xhslink.cn/o/8Wc3BM7jurz" target="_blank" rel="me">主页</a><br />
-            B站：<a href="https://b23.tv/naQyCbb" target="_blank" rel="me">空间</a><br />
+            小红书：<a href="https://xhslink.cn/o/8Wc3BM7jurz" target="_blank" rel="noopener">主页</a><br />
+            B站：<a href="https://b23.tv/naQyCbb" target="_blank" rel="noopener">空间</a><br />
             公众号：搜索「Q的截面」<br />
-            Obsidian 论坛：<a href="https://forum.obsidian.md/u/qsection" target="_blank" rel="me">qsection</a>
+            Obsidian 论坛：<a href="https://forum.obsidian.md/u/qsection" target="_blank" rel="noopener">qsection</a>
           </p></article>
         </div>
       </section>
@@ -409,7 +422,7 @@
       </section>
     </main>
 
-    <footer><span><span class="dot"></span>Q Section · 先跑通，再优化。</span><span><a href="https://q77531.github.io/">q77531.github.io</a> · <a href="https://github.com/Q77531/Q77531" target="_blank" rel="me">Q77531 更新记录</a> · <a href="terms.html">用户协议</a> · <a href="privacy.html">隐私说明</a></span></footer>
+    <footer><span><span class="dot"></span>Q Section · 先跑通，再优化。</span><span><a href="https://q77531.github.io/">q77531.github.io</a> · <a href="https://github.com/Q77531/Q77531" target="_blank" rel="noopener">Q77531 更新记录</a> · <a href="terms.html">用户协议</a> · <a href="privacy.html">隐私说明</a></span></footer>
   </div>
   <script src="assets/interactive.js?v=20261129b" defer></script>
 </body>

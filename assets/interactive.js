@@ -19,6 +19,10 @@
     jiezou: {
       tiles: [["专注", "计划 / 实际"], ["打卡", "每天勾一下"], ["日程", "今日安排"], ["倒数日", "生日 / 节点"]],
       rows: [["专注 · 胶囊 / 面板 / 专注集", "FOCUS"], ["日历 · 月 / 周 / 3 天 / 日", "CAL"], ["桌面小窗 · 置顶计时", "POPOUT"]]
+    },
+    xitong: {
+      tiles: [["插件版本", "当前版本"], ["Markdown", "数量统计"], ["附件", "数量统计"], ["授权", "只读信息"]],
+      rows: [["README · 路由规则 · 交接文件入口", "DOCS"], ["授权 · 编号 / edition，缺失显示开发版", "LICENSE"], ["只读统计 · 不写文件", "SAFE"]]
     }
   };
 
@@ -94,6 +98,15 @@
       pet.src = staticSrc;
     }, 2800);
   });
+
+  if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    const warmIdle = () => {
+      const img = new Image();
+      img.src = idleSrc;
+    };
+    if ('requestIdleCallback' in window) window.requestIdleCallback(warmIdle, { timeout: 3000 });
+    else window.addEventListener('load', () => window.setTimeout(warmIdle, 1500), { once: true });
+  }
 
   render('jie');
 })();
