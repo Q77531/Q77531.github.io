@@ -222,7 +222,7 @@
         <div>
           <h1 id="hero-title">把 Obsidian 笔记库<br />变成<em>一套能跑的系统</em>。</h1>
           <p class="lede">不是再收藏一套模板。Q-Section 把「新建 → 字段 → 路由 → 日历 → 复习 → 复盘」接到一条流程里，让你的笔记库自己知道下一步该去哪。</p>
-          <p class="hero-meta">Q-Section 0.22.3 · Starter Vault 2026-12-17 · Desktop Pet 1.1.16（可选）</p>
+          <p class="hero-meta">Q-Section 0.22.4 · Starter Vault 2026-12-18 · Desktop Pet 1.1.16（可选）</p>
           <div class="actions"><a class="button primary" href="#buy">获取 / 授权</a><a class="button" href="guide.html">新手教程</a><a class="button" href="#contact">先聊聊</a></div>
         </div>
         <div class="hero-art">
@@ -312,14 +312,15 @@
       <section id="updates" aria-labelledby="updates-title">
         <div class="section-head"><div><h2 id="updates-title">更新记录</h2></div><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank" rel="noopener">在 Q77531 看完整更新记录 ↗</a></div>
         <div class="update-grid">
+          <article class="update-card"><span class="version">Q-SECTION / 0.22.4</span><h3>批量编译每条独立选择</h3><p>一键编译批量弹窗去掉统一设置：每条待编译原料可单独选择归类、笔记类型、关联项目和内容类型 categories（带词表联想 + 加入词表），默认按该条规则填好，仍可逐条修改；运行中行内控件禁用。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.22.3</span><h3>收件箱批量编译与批量决策</h3><p>Q 操作台 → 收件箱待处理卡片可勾选多条：一键编译（批量弹窗顺序调用 Q Digest，逐条状态与日志，可停止 / 继续，完成后全部确认落库）、一键合并、一键只建卡、一键建索引、一键跳过；按钮只对已勾选条目生效，按所选适用条目计数；勾选框改为清晰边框与强调色填充。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.22.2</span><h3>收件箱与操作台滚动保持</h3><p>Q 操作台重绘时保留收件箱、专注集、最近专注记录、打卡列表、最近速记、收藏 / 写作 / 草稿页签等内部滚动位置；收件箱按钮改为原地禁用 / 恢复，不再整页重绘、不再跳回收件箱顶部；从 Q 截面「去处理」跳转时仍定位到当前条目。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.22.1</span><h3>私人分类词表</h3><p>词表移到库内 <code>06_System/分类词表.md</code>，可随时增删；深度编译「内容类型」支持词表 + 全库已有 categories 联想与「加入词表」按钮；重复词不重复添加、不改文件，只提醒；Q 操作台 → 系统新增「分类词表」弹窗。Starter 只带词表模板，不包含个人词表。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
-          <article class="update-card"><span class="version">Q-SECTION / 0.22.0</span><h3>内容分类 categories</h3><p><code>note_kind</code> 继续表示媒体形态（视频 / 播客 / 文章 / 课程 / 图文 / 书籍），多值 <code>categories</code> 写内容类型（方法 / 教程 / 工具 / 访谈 / 演讲 / 观点 / 评测 / 案例 / 复盘 / 科普 / 资讯 / 辩论）和文化主题；自动清单显示 categories 并提供「按内容类型」「按形态」两个分组视图；深度编译弹窗可填内容类型并透传 Q-Digest。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
         </div>
         <details class="update-more">
-          <summary>展开更早的 24 条更新记录</summary>
+          <summary>展开更早的 25 条更新记录</summary>
           <div class="update-grid">
+          <article class="update-card"><span class="version">Q-SECTION / 0.22.0</span><h3>内容分类 categories</h3><p><code>note_kind</code> 继续表示媒体形态（视频 / 播客 / 文章 / 课程 / 图文 / 书籍），多值 <code>categories</code> 写内容类型（方法 / 教程 / 工具 / 访谈 / 演讲 / 观点 / 评测 / 案例 / 复盘 / 科普 / 资讯 / 辩论）和文化主题；自动清单显示 categories 并提供「按内容类型」「按形态」两个分组视图；深度编译弹窗可填内容类型并透传 Q-Digest。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.21.9</span><h3>收件箱轻编译修复</h3><p>修复 Windows 下收件箱轻编译：完整 prompt、UTF-8、失败检查；Q 本机走 <code>claude-q</code>，客户机走 <code>claude</code>，首次使用先登录 Claude Code CLI。客户版 prompt 改为自包含，视频 / 播客 / 文章卡统一 <code>type: note</code>。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.21.8</span><h3>移动端保护 + 收件箱空状态</h3><p>自动日笔记 / 任务内容同步改为只在桌面端运行，手机端不再在后台自动改写日笔记，避免双端同步时反复产生冲突副本。收件箱入口在队列文件尚未同步到本机时保留并显示说明，不再静默消失；客户库没有收件箱目录时，入口保持隐藏。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.21.7</span><h3>已有文字稿 + 抖音图文编译</h3><p>Q Digest 新增「编译文字稿」：已有中 / 英文字稿直接生成笔记，不抓字幕、不跑 ASR；带时间码时按时间码分段。新增「编译图文」：抖音图文 / 幻灯片保存简介和全部图片，不跑 ASR；首图是视频时只存封面并注明回原帖看。收件箱按钮按条目显示「编译文字稿 / 编译图文 / 深度编译」。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
