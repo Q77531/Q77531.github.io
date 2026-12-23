@@ -47,20 +47,23 @@
       <p class="toc-group">进阶</p>
       <a href="guide/10-ai.html">10. 和 AI 一起用</a>
       <a href="guide/11-qdigest.html">11. Q Digest：收件箱与深度编译</a>
+      <a href="guide/12-voice-capture.html">12. 语音速记与 URL 快捷指令</a>
     </aside>
 
     <div class="guide-content">
       <header class="guide-hero">
         <h1>Q-Section 教程</h1>
         <p>从安装到第一次复盘。你不需要先读完所有章节，只要按顺序跑通一条最小流程：装好 → 建一个对象 → 让它自己移动 → 用一次日历和复习。</p>
-        <div class="guide-meta">Q-Section 0.22.9 · Starter Vault 2026-12-22 · Desktop Pet 1.1.16（可选）</div>
+        <div class="guide-meta">Q-Section 0.23.1 · Starter Vault 2026-12-22 · Desktop Pet 1.1.16（可选）</div>
         <div class="badges"><span class="badge">Obsidian</span><span class="badge">新手向</span><span class="badge">可当手册查</span></div>
       </header>
 
       <details class="version-notes">
-        <summary>近期版本更新（26 条）</summary>
+        <summary>近期版本更新（28 条）</summary>
 
-<div class="callout"><strong>Desktop Pet 1.1.16（查词接口自填 + 自定义形象）。</strong> 悬浮模式恢复查词 / 翻译与形象切换：单词词典接口 URL、句子翻译接口 URL 在设置里自行填写（默认留空、不请求）；新增「自定义形象图片路径」（插件目录或库内 GIF / PNG）；插件目录有 <code>pet.gif</code> 时可切回彩虹猫。1.1.15 悬挂挂饰保留。</div>
+<div class="callout"><strong>0.23.1 修复：相邻速记块无空行时被合并。</strong> Quick Capture / 快速捕捉连续追加速记时，两条 <code>&gt; [!flow-capture-…]</code> 之间没有空行会被合并解析；0.23.1 解析遇到新头行即停（删除 / 同步 / 转化只影响对应块），模板 <code>速记-语音.md</code> 开头补空行。手机语音速记完整教程见 <a href="guide/12-voice-capture.html">第 12 章</a>。</div>
+      <div class="callout"><strong>0.23.0 新增：跟随 Obsidian 1.16 的联动更新。</strong> 笔记内链右键「在 Q 操作台打开」；笔记属性右键「在 Q 操作台打开当前页 / 按 Q 规则路由当前文件」；Q 操作台 → 新建 → 空白笔记（遵循 Obsidian 默认新笔记位置与默认模板）；全部命令补中英文别名，手机端可加到 Navigation / Editor toolbar；支持 <code>obsidian://q-capture?text=...&amp;mode=daily|inbox</code> 协议速记。</div>
+      <div class="callout"><strong>Desktop Pet 1.1.16（查词接口自填 + 自定义形象）。</strong> 悬浮模式恢复查词 / 翻译与形象切换：单词词典接口 URL、句子翻译接口 URL 在设置里自行填写（默认留空、不请求）；新增「自定义形象图片路径」（插件目录或库内 GIF / PNG）；插件目录有 <code>pet.gif</code> 时可切回彩虹猫。1.1.15 悬挂挂饰保留。</div>
       <div class="callout"><strong>Desktop Pet 1.1.15（顶部悬挂挂饰）。</strong> 新增顶部悬挂显示模式（默认）：像素挂饰挂在窗口顶部，拖挂饰上下改长度、左右改位置；四款 16×16 像素挂饰：一盆花 / 星星和月亮 / 太阳 / 灯笼；原悬浮桌宠可在设置里切回。</div>
 <div class="callout"><strong>Desktop Pet 1.1.13 合规说明。</strong> 1.1.13 曾移除内置第三方词典 / 机翻默认调用与随包彩虹猫，并新增《用户授权协议》《隐私说明》《售后与退款说明》；1.1.16 起查词 / 翻译改为用户在设置里自填接口 URL，形象支持自定义本地图片。</div>
       <div class="callout"><strong>0.22.9 新增：专注与速记辅助折叠 + 橙色折叠三角标。</strong> Q 操作台「专注（番茄钟）」默认折叠为胶囊条，折叠时右侧显示状态 / 时间（进行中 / 已暂停 / 已完成），点标题原地展开；速记下方「收藏 / 写作 / 草稿」三个页签默认折叠为胶囊条；折叠胶囊保持原玻璃样式，折叠三角标（▸ / ▾）改为橙色。</div>
@@ -195,13 +198,19 @@
             <p>只读测试、安全提问公式、迁移 / 路由 / 复盘 / 内容五个场景和边界。</p>
             <span class="chapter-time">约 10 分钟</span>
           </a>
+          <a class="chapter-card" href="guide/12-voice-capture.html">
+            <span class="chapter-num">12</span>
+            <strong>语音速记与 URL 快捷指令</strong>
+            <p>iPhone Quick Capture 捕获位置、锁屏 Voice Capture 小组件、速记模板，以及 obsidian://q-capture URL 快捷指令。</p>
+            <span class="chapter-time">约 12 分钟</span>
+          </a>
         </div>
       </section>
 
       <section>
         <h2>版本和边界</h2>
         <ul>
-          <li>教程按 <strong>Q-Section 0.22.9</strong>、<strong>Desktop Pet 1.1.16</strong> 写；版本不同，以插件内「Q 截面 → 系统」显示的版本为准。</li>
+          <li>教程按 <strong>Q-Section 0.23.1</strong>、<strong>Desktop Pet 1.1.16</strong> 写；版本不同，以插件内「Q 截面 → 系统」显示的版本为准。</li>
           <li>Q-Section 目前是私人分发包，不在 Obsidian 社区插件目录里；安装和更新都是手动替换文件。</li>
           <li>插件不做自动更新。购买后加入更新名单，每个版本通过 QQ / 微信发分发包。</li>
           <li><code>data.json</code> 是你的插件设置，只保存在本地；笔记正文在你的库文件夹里，不会因为卸载插件消失。</li>
@@ -211,7 +220,7 @@
 
       <div class="guide-footer">
         <span>下一步：从 <a href="guide/01-install.html">第 1 章 · 安装、更新与卸载</a> 开始。</span>
-        <span>Q-Section 0.22.9 · Desktop Pet 1.1.16</span>
+        <span>Q-Section 0.23.1 · Desktop Pet 1.1.16</span>
       </div>
     </div>
   </main>

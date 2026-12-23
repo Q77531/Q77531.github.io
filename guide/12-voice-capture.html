@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>12. 语音速记与 URL 快捷指令 · Q-Section 教程</title>
+  <meta name="description" content="Q-Section 手机语音速记教程：iPhone Quick Capture 捕获位置、快捷指令、锁屏 Voice Capture 小组件、速记模板和 obsidian://q-capture URL 快捷指令。" />
+  <meta name="theme-color" content="#111318" />
+  <link rel="icon" href="../assets/avatar.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/guide.css" />
+  <link rel="canonical" href="https://qsection-docs.pages.dev/guide/12-voice-capture" />
+</head>
+<body>
+  <header class="guide-header">
+    <a class="brand" href="../index.html"><span class="brand-mark">Q</span><span>Q Section</span></a>
+    <nav class="guide-nav" aria-label="教程导航">
+      <a class="back" href="../guide.html">← 教程目录</a>
+      <a href="../index.html#buy">购买 / 授权</a>
+      <a href="../index.html#contact">联系</a>
+      <a href="../terms.html">用户协议</a>
+      <a href="../privacy.html">隐私说明</a>
+    </nav>
+  </header>
+
+  <main class="guide-wrap">
+    <aside class="guide-toc" aria-label="教程目录">
+      <p class="guide-toc-title">教程目录</p>
+      <a href="../guide.html">教程首页</a>
+      <p class="toc-group">开始使用</p>
+      <a href="01-install.html">1. 安装、更新与卸载</a>
+      <a href="02-vault.html">2. 库、目录与备份</a>
+      <a href="03-interfaces.html">3. 四个界面</a>
+      <p class="toc-group">搭起来</p>
+      <a href="04-objects.html">4. 对象、字段与关系</a>
+      <a href="05-routing.html">5. 路由、模板与 Base</a>
+      <p class="toc-group">每天用</p>
+      <a href="06-daily.html">6. 每天怎么用</a>
+      <a href="07-learning.html">7. 学习与复习</a>
+      <a href="08-content.html">8. 内容与产出</a>
+      <p class="toc-group">维护</p>
+      <a href="09-sync-faq.html">9. 同步、手机与排错</a>
+      <p class="toc-group">进阶</p>
+      <a href="10-ai.html">10. 和 AI 一起用</a>
+      <a href="11-qdigest.html">11. Q Digest：收件箱与深度编译</a>
+      <a href="12-voice-capture.html" class="is-current" aria-current="page">12. 语音速记与 URL 快捷指令</a>
+    </aside>
+
+    <div class="guide-content">
+      <header class="chapter-head">
+        <nav class="chapter-breadcrumb" aria-label="面包屑">
+          <a href="../guide.html">教程</a><span>/</span><span>第 12 章 · 手机语音速记</span>
+        </nav>
+        <h1>语音速记：iPhone 锁屏说一句，自动进 Obsidian</h1>
+        <p class="chapter-lede">想到什么先说一句，不用解锁、不用找 App、不用想放哪。声音变成文字，自动追加到今天的日笔记「快速捕捉」里；电脑同步后，在 Q 操作台最近速记或 Q 截面输入里继续处理。</p>
+        <div class="chapter-meta">约 12 分钟 · 需要：iOS / iPadOS 26+、Obsidian 1.16.2+、Q-Section 0.23.1</div>
+      </header>
+
+      <nav class="page-toc" aria-label="本页目录">
+        <p class="page-toc-title">本页内容</p>
+        <a href="#prereq">1. 先确认三件事</a>
+        <a href="#quick-capture">2. 语音速记：Quick Capture 写法</a>
+        <a href="#trigger">3. 怎么开始录</a>
+        <a href="#save">4. 录完怎么保存</a>
+        <a href="#template">5. 模板为什么这样写</a>
+        <a href="#url-shortcut">6. URL 快捷指令方案</a>
+        <a href="#faq">7. 常见问题</a>
+        <a href="#done">8. 完成标志</a>
+      </nav>
+
+      <section id="prereq">
+        <h2>1. 先确认三件事</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>检查项</th><th>要求</th><th>怎么确认</th></tr></thead>
+            <tbody>
+              <tr><td>手机系统</td><td>iPhone / iPad 使用 <strong>iOS / iPadOS 26 或更新版本</strong>，才有 Obsidian 的 Quick Capture（快速捕捉）和系统语音笔记入口。</td><td>设置 → 通用 → 关于本机。</td></tr>
+              <tr><td>Obsidian 手机端</td><td><strong>Obsidian 1.16.2 或更新版本</strong>。</td><td>Obsidian → 设置 → 关于。</td></tr>
+              <tr><td>Q-Section 插件</td><td>手机和电脑都同步到 <strong>Q-Section 0.23.1</strong>。模板 <code>速记-语音.md</code> 已在库里。</td><td>Q 截面 → 系统看版本号；文件树看 <code>06_System/模板/速记-语音.md</code>。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout"><strong>先电脑、后手机：</strong>插件更新先在电脑端替换三个代码文件（保留 <code>data.json</code>），等同步把 <code>main.js</code>、<code>styles.css</code>、<code>manifest.json</code> 和模板带到手机，再打开手机 Obsidian 重启一次。</div>
+        <p>Quick Capture 会把内容追加到<strong>今天的日笔记</strong>。Starter 的日笔记模板里已经有 <code>### 快速捕捉</code> 标题；如果你改过模板，请保留这个标题。没有今日日笔记也没关系，Obsidian 会先按日笔记模板创建。</p>
+      </section>
+
+      <section id="quick-capture">
+        <h2>2. 语音速记：Quick Capture 写法</h2>
+        <p>这一种用 Obsidian 原生 Quick Capture + 系统语音笔记，录完不打开 App 也能保存。先建一个专门的捕获位置：</p>
+        <ol class="steps">
+          <li><strong>打开 Quick Capture 设置</strong>：Obsidian 手机端进入设置里的 Quick Capture（快速捕捉），点 <code>New Location</code> / 新建捕获位置。</li>
+          <li><strong>Name</strong> 填 <code>Q 速记（语音）</code>；<strong>Vault</strong> 选你正在用的库（例如 <code>Q-Section-Starter</code>）。</li>
+          <li><strong>Behavior</strong> 选 <code>Add to Daily Note</code>（添加到日笔记）。</li>
+          <li><strong>Optional</strong> 里设置：<strong>Heading</strong> 选 <code>快速捕捉</code>；<strong>Position</strong> 选 <code>Append</code>（追加）；<strong>Template</strong> 选 <code>速记-语音.md</code>。</li>
+          <li><strong>Switch to Note after Capture</strong> 关掉（保存完不跳到笔记，保持锁屏 / 灵动岛状态）。</li>
+          <li>点右上角 <strong>Save</strong> 保存。</li>
+        </ol>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>设置项</th><th>填什么</th><th>为什么</th></tr></thead>
+            <tbody>
+              <tr><td>Name</td><td><code>Q 速记（语音）</code></td><td>触发语音笔记时选的名字。</td></tr>
+              <tr><td>Vault</td><td>你的库</td><td>Starter 库或你自己的库，不要选错。</td></tr>
+              <tr><td>Behavior</td><td><code>Add to Daily Note</code></td><td>写进今天日笔记。</td></tr>
+              <tr><td>Heading</td><td><code>快速捕捉</code></td><td>写到 <code>### 快速捕捉</code> 下面，Q 操作台最近速记读这里。</td></tr>
+              <tr><td>Position</td><td><code>Append</code></td><td>新的速记追加在旧速记后面。</td></tr>
+              <tr><td>Template</td><td><code>速记-语音.md</code></td><td>把文字包成 Q-Section 认识的速记块。</td></tr>
+              <tr><td>Switch to Note after Capture</td><td>关</td><td>保存后不打断；Live Activity 里也说明锁屏保存时不生效。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">Quick Capture 不会改你的 <code>data.json</code> 或日程。它只往今天日笔记的 <code>### 快速捕捉</code> 下面追加一个速记块。</div>
+      </section>
+
+      <section id="trigger">
+        <h2>3. 怎么开始录</h2>
+        <p>建好位置后，用下面任意一种方式开始语音笔记，选刚才建的 <strong>Q 速记（语音）</strong>：</p>
+        <ul>
+          <li><strong>快捷指令</strong>：打开 iPhone「快捷指令」App，使用（或新建）<code>开始语音笔记</code> 快捷指令，运行后选 <code>Q 速记（语音）</code>。</li>
+          <li><strong>控制中心</strong>：把「开始语音笔记」加到控制中心，下拉或锁屏右滑直接点。</li>
+          <li><strong>锁屏小组件</strong>：在锁屏编辑里加入 <strong>Voice Capture</strong> 小组件，点一下就开始。</li>
+        </ul>
+        <figure class="guide-figure">
+          <img src="../assets/voice-shortcut-start.png" alt="iPhone 快捷指令「开始语音笔记到上次使用的位置」界面" loading="lazy" style="max-width:360px" />
+          <figcaption>快捷指令里的「开始语音笔记」：运行时先选捕获位置，第一次选「Q 速记（语音）」后下次可以直接用「上次使用的位置」。</figcaption>
+        </figure>
+      </section>
+
+      <section id="save">
+        <h2>4. 录完怎么保存</h2>
+        <ol class="steps">
+          <li><strong>先解锁手机</strong>：在 Obsidian 1.16.2 的 iPhone 上，原生语音速记仍需要先解锁手机；开始后可以锁屏。</li>
+          <li>开始说话。锁屏 / 灵动岛的 <strong>Live Activity</strong> 会显示实时转写。</li>
+          <li>说完点 <strong>✓ 保存</strong>。不要点通知或灵动岛<strong>本体</strong>，点本体可能只是打开 Obsidian。</li>
+          <li>保存后内容会写进今天的日笔记 <code>### 快速捕捉</code>。等同步到电脑，在 Q 操作台「最近速记」或 Q 截面 → 输入 →「收集」就能看到。</li>
+        </ol>
+        <div class="callout warn"><strong>别点错：</strong>锁屏 / 灵动岛上要保存就点 <strong>✓</strong>；点通知或灵动岛本体是打开 App，会打断锁屏保存。</div>
+      </section>
+
+      <section id="template">
+        <h2>5. 模板为什么这样写</h2>
+        <p>Q-Section 的语音速记模板 <code>06_System/模板/速记-语音.md</code> 只有两行（第一行是空行）：</p>
+        <div class="code-block"><pre><code>
+&gt; [!flow-capture-{{date:YYYYMMDD}}{{time:HHmmss}}] {{time:HH:mm}}
+&gt; {{content}}</code></pre></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>部分</th><th>作用</th></tr></thead>
+            <tbody>
+              <tr><td>开头空行</td><td>把新速记块和上一条速记在 Markdown 里分开，日笔记更好读；0.23.1 起就算没有空行，解析也不会把两条合并。</td></tr>
+              <tr><td><code>[!flow-capture-…]</code></td><td>Q-Section 识别速记块的标记。后面的 <code>{{date:YYYYMMDD}}{{time:HHmmss}}</code> 是唯一编号，最近速记、转化、删除和同步都靠它定位。</td></tr>
+              <tr><td><code>{{time:HH:mm}}</code></td><td>显示在速记卡片上的时间。</td></tr>
+              <tr><td><code>&gt; {{content}}</code></td><td>你录/写的内容，放进引用块里显示成卡片。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>每条速记会变成一个引用块，例如：</p>
+        <div class="code-block"><pre><code>
+&gt; [!flow-capture-20261223182638] 18:26
+&gt; 测试语音速记不用打开。软件。</code></pre></div>
+        <div class="callout"><strong>0.23.1 修复了合并问题：</strong>旧版若两条速记之间没有空行，连续两行 <code>&gt;</code> 会被当成同一个引用块。0.23.1 解析遇到新的 <code>&gt; [!flow-capture-…]</code> 头行就会结束上一条；模板开头也补了空行。请同时升级插件和模板。</div>
+      </section>
+
+      <section id="url-shortcut">
+        <h2>6. URL 快捷指令方案</h2>
+        <p>不想用 Quick Capture，或者想完全自己控制格式时，可以用快捷指令 + <code>obsidian://q-capture</code>。Q-Section 0.23.0 起注册了这个协议；默认写今日日笔记 <code>### 快速捕捉</code>，也可以改成 <code>mode=inbox</code> 建一条 Inbox 速记。</p>
+        <p>在「快捷指令」App 新建一个快捷指令，依次放 4 个动作：</p>
+        <ol class="steps">
+          <li><strong>听写文本</strong>：语言选 <code>中文（中国）</code>，停止聆听选「在轻点时」（或你习惯的方式）。</li>
+          <li><strong>URL 编码</strong>：把上一步「听写的文本」变成编码后的文本。</li>
+          <li><strong>文本</strong>：内容写 <code>obsidian://q-capture?mode=daily&amp;text=</code>，接着插入上一步的蓝色变量 <strong>URL 编码后的文本</strong>。不要手打 <code>[编码后的文本]</code> 这种字面文字。</li>
+          <li><strong>打开 URL</strong>：选择刚刚那个「文本」。</li>
+        </ol>
+        <figure class="guide-figure">
+          <img src="../assets/url-shortcut.png" alt="正确的 URL 快捷指令：听写文本、URL 编码、文本（obsidian://q-capture?mode=daily&amp;text= + URL 编码后的文本）、打开 URL" loading="lazy" style="max-width:360px" />
+          <figcaption>正确写法：文本卡片里是「obsidian://q-capture?mode=daily&amp;text=」+ 蓝色变量「URL 编码后的文本」。如果显示的是灰色字面 <code>[编码后的文本]</code>，说明没有插入变量。</figcaption>
+        </figure>
+        <p>运行快捷指令说一句话，停止听写后会自动打开 Obsidian，把文字写进今天的 <code>### 快速捕捉</code>。地址格式：</p>
+        <div class="code-block"><pre><code>obsidian://q-capture?mode=daily&amp;text=URL编码后的文本
+obsidian://q-capture?mode=inbox&amp;text=URL编码后的文本</code></pre></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>参数</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td><code>mode=daily</code></td><td>默认。追加到今日日笔记 <code>### 快速捕捉</code>，和 Q 操作台速记同一个列表。</td></tr>
+              <tr><td><code>mode=inbox</code></td><td>在 <code>00_Inbox/</code> 新建一条 <code>速记 YYYY-MM-DD HHmmss.md</code>。</td></tr>
+              <tr><td><code>text</code></td><td>速记正文；中文、空格、换行等必须先做 URL 编码（所以快捷指令里要保留「URL 编码」动作）。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn"><strong>正确 vs 错误：</strong>文本卡片里必须是蓝色变量块。手打 <code>[编码后的文本]</code> 会把这串字面文字写进日笔记，甚至变成乱码；这就是第 5 步「插入变量」不能省的原因。</div>
+        <p>可以把这个快捷指令加到主屏幕、锁屏或操作按钮；需要时点一下直接说。它和 Quick Capture 方案可以同时存在，写进的是同一个 <code>### 快速捕捉</code>。</p>
+      </section>
+
+      <section id="faq">
+        <h2>7. 常见问题</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>现象</th><th>原因与处理</th></tr></thead>
+            <tbody>
+              <tr><td>Quick Capture 里找不到 <code>速记-语音.md</code></td><td>确认 Starter / 你的库已更新到 0.23.1 且 <code>06_System/模板/速记-语音.md</code> 存在；在 Obsidian 里重开一次或重新同步。</td></tr>
+              <tr><td>两条语音速记合成一条</td><td>升级 Q-Section 到 0.23.1；同时确认模板开头有一个空行（Starter 的 0.23.1 模板已带）。</td></tr>
+              <tr><td>录完点保存没写进日笔记</td><td>检查捕获位置：Behavior 是 <code>Add to Daily Note</code>、Heading 是 <code>快速捕捉</code>、Vault 选对、今日日笔记存在。</td></tr>
+              <tr><td>点 ✓ 后打开了 Obsidian，没有保存</td><td>你点的可能是通知或灵动岛本体；保存请点 <strong>✓</strong>，并且先在解锁状态下启动语音笔记。</td></tr>
+              <tr><td>URL 快捷指令打开 Obsidian 但没加文字</td><td>文本卡片里检查是否是蓝色变量「URL 编码后的文本」；不要写字面 <code>[编码后的文本]</code>；确认 <code>mode=daily</code> 参数和 <code>&amp;</code> 没丢。</td></tr>
+              <tr><td>想进 Inbox 而不是日笔记</td><td>把 URL 里的 <code>mode=daily</code> 改成 <code>mode=inbox</code>。</td></tr>
+              <tr><td>手机端看不到新版本 / 新模板</td><td>先在电脑更新并同步，等文件到手机后重启 Obsidian；Q 截面 → 系统确认版本号。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="done">
+        <h2>8. 完成标志</h2>
+        <p class="done"><strong>完成标志：</strong>你用 Quick Capture 或 URL 快捷指令说了一句话，今日日笔记 <code>### 快速捕捉</code> 里出现一条单独的速记块；电脑同步后，Q 操作台「最近速记」能看到它，并能照常转化 / 复制 / 删除。</p>
+        <div class="callout warn"><strong>卡住了？</strong>先按上表排查；仍然卡住，购买后可约安装 / 排错咨询（¥20/次，30 分钟内），购买前的基础选型 / 兼容性问题免费。</div>
+      </section>
+
+      <nav class="chapter-nav" aria-label="章节翻页">
+        <a class="prev" href="11-qdigest.html"><span>上一章</span><strong>Q Digest：收件箱与深度编译</strong></a>
+        <a class="next" href="../guide.html"><span>回到</span><strong>教程首页</strong></a>
+      </nav>
+    </div>
+  </main>
+
+  <script src="../assets/guide.js" defer></script>
+</body>
+</html>

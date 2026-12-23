@@ -222,7 +222,7 @@
         <div>
           <h1 id="hero-title">把 Obsidian 笔记库<br />变成<em>一套能跑的系统</em>。</h1>
           <p class="lede">不是再收藏一套模板。Q-Section 把「新建 → 字段 → 路由 → 日历 → 复习 → 复盘」接到一条流程里，让你的笔记库自己知道下一步该去哪。</p>
-          <p class="hero-meta">Q-Section 0.22.9 · Starter Vault 2026-12-22 · Desktop Pet 1.1.16（可选）</p>
+          <p class="hero-meta">Q-Section 0.23.1 · Starter Vault 2026-12-22 · Desktop Pet 1.1.16（可选）</p>
           <div class="actions"><a class="button primary" href="#buy">获取 / 授权</a><a class="button" href="guide.html">新手教程</a><a class="button" href="#contact">先聊聊</a></div>
         </div>
         <div class="hero-art">
@@ -271,7 +271,7 @@
         <div class="section-head"><div><h2 id="features-title">把系统接成一条链。</h2></div><p class="section-note">Q-Section 不是“再做一个面板”，而是让对象、路由、时间和复盘互相知道对方存在。</p></div>
         <div class="grid-3">
           <article class="card"><h3>Q 截面</h3><p>只读六模块：截面 / 推进 / 产出 / 输入 / 节奏 / 系统。项目、领域、内容、任务、复习状态一眼看完。</p></article>
-          <article class="card"><h3>Q 操作台</h3><p>专注、打卡、速记、写作目标、关系、新建、路由和体检。Q 的唯一通用写入入口；最近专注记录可改开始 / 结束时间（支持跨天）/ 删除单条，新建里可批量建日志、铺固定时间块。</p></article>
+          <article class="card"><h3>Q 操作台</h3><p>专注、打卡、速记、写作目标、关系、新建、路由和体检。Q 的唯一通用写入入口；最近专注记录可改开始 / 结束时间（支持跨天）/ 删除单条，新建里可批量建日志、铺固定时间块。0.23.0 起跟随 Obsidian 1.16：内链 / 属性右键打开 Q 操作台，新建含空白笔记，全部命令带中英文别名，支持 <code>obsidian://q-capture</code> 协议速记。</p></article>
           <article class="card"><h3>Q 日历</h3><p>月 / 周 / 3 天 / 日视图；日程写回日笔记，倒数日和生日进入 data.json，专注计时联动时间轴；一键导出 <code>.ics</code> 到手机日历。</p></article>
           <article class="card"><h3>Q 复盘</h3><p>日 / 周 / 月 / 季 / 年复盘；日复盘写今日经过（上午 / 中午 / 下午 / 晚上）+ 做成 / 卡点 / 明天 + 状态；周 / 月 / 季 / 年写三项判断、列出子复盘卡片，并有本期现场统计（月 / 季 / 年按日历边界，周按 ISO 8601 / GB/T 7408 周年）。只写复盘段，不碰速记、日程、打卡。</p></article>
           <article class="card"><h3>Q 阅读</h3><p>EPUB 书架、目录、章节阅读、进度；四色划线 / 读后感自动写入 <code>03_Resources/阅读/</code>，不参与自动路由。</p></article>
@@ -312,14 +312,16 @@
       <section id="updates" aria-labelledby="updates-title">
         <div class="section-head"><div><h2 id="updates-title">更新记录</h2></div><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank" rel="noopener">在 Q77531 看完整更新记录 ↗</a></div>
         <div class="update-grid">
+          <article class="update-card"><span class="version">Q-SECTION / 0.23.1</span><h3>修复：相邻速记块无空行时被合并</h3><p>Quick Capture / 快速捕捉连续追加速记时，两条 <code>&gt; [!flow-capture-…]</code> 之间没有空行会被合并解析；0.23.1 解析遇到新头行即停（删除 / 同步 / 转化只影响对应块），模板 <code>速记-语音.md</code> 开头补空行。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
+          <article class="update-card"><span class="version">Q-SECTION / 0.23.0</span><h3>跟随 Obsidian 1.16：右键菜单 / 空白笔记 / 命令别名 / q-capture 协议</h3><p>笔记内链右键「在 Q 操作台打开」；笔记属性右键「在 Q 操作台打开当前页 / 按 Q 规则路由当前文件」；Q 操作台 → 新建 → 空白笔记（遵循 Obsidian 默认新笔记位置与默认模板）；全部命令补中英文别名，手机端可加到 Navigation / Editor toolbar；支持 <code>obsidian://q-capture?text=...&amp;mode=daily|inbox</code> 协议速记。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.22.9</span><h3>专注与速记辅助折叠 + 橙色折叠三角标</h3><p>Q 操作台「专注（番茄钟）」默认折叠为胶囊条，折叠时右侧显示专注状态 / 时间（进行中 / 已暂停 / 已完成），点标题原地展开计时卡；速记下方「收藏 / 写作 / 草稿」三个页签默认折叠为胶囊条，点开才展开；折叠胶囊保持原玻璃样式，折叠三角标（▸ / ▾）改为橙色。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.22.8</span><h3>最近速记收成按钮 + 折叠胶囊原地展开</h3><p>Q 操作台「速记」去掉右栏列表、输入占满整宽，按钮行新增「最近速记 (N)」弹窗（最近 8 条，可转化 / 复制 / 删除）；点折叠胶囊改为原地展开 / 收起，不再跳回页面顶部、也不用点两次；切换笔记只原地刷新「当前页」。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
-          <article class="update-card"><span class="version">Q-SECTION / 0.22.7</span><h3>Q 操作台：今日待办 + 工具区折叠</h3><p>Q 操作台新增「今日待办」：直接读写今天日笔记 <code>### 今日待办</code>，打勾完成、输入新建、每行 × 删除；专注集合与最近专注记录收成计时卡下方两个弹窗按钮；收件箱 / 关系与推进 / 新建 / 打开总览 / 路由 / Q 截面 / 插入关联 Base / 系统 / 插件命令 默认折叠为两列胶囊条（收件箱带待处理数徽标），点开才展开。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
-          <article class="update-card"><span class="version">Q-SECTION / 0.22.6</span><h3>Q 操作台：插件命令区</h3><p>Q 操作台底部新增「插件命令」区：自动列出 Q-Section 自己注册、但操作台里还没有按钮的命令（补 MOC 回链、导出 Q 日历 .ics、插入总页自动清单、Q 日历、Q 阅读、切换玻璃主题、切换 Q 主题、撤回上次路由），点击即执行；后续新增命令自动出现。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
         </div>
         <details class="update-more">
-          <summary>展开更早的 30 条更新记录</summary>
+          <summary>展开更早的 32 条更新记录</summary>
           <div class="update-grid">
+          <article class="update-card"><span class="version">Q-SECTION / 0.22.7</span><h3>Q 操作台：今日待办 + 工具区折叠</h3><p>Q 操作台新增「今日待办」：直接读写今天日笔记 <code>### 今日待办</code>，打勾完成、输入新建、每行 × 删除；专注集合与最近专注记录收成计时卡下方两个弹窗按钮；收件箱 / 关系与推进 / 新建 / 打开总览 / 路由 / Q 截面 / 插入关联 Base / 系统 / 插件命令 默认折叠为两列胶囊条（收件箱带待处理数徽标），点开才展开。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
+          <article class="update-card"><span class="version">Q-SECTION / 0.22.6</span><h3>Q 操作台：插件命令区</h3><p>Q 操作台底部新增「插件命令」区：自动列出 Q-Section 自己注册、但操作台里还没有按钮的命令（补 MOC 回链、导出 Q 日历 .ics、插入总页自动清单、Q 日历、Q 阅读、切换玻璃主题、切换 Q 主题、撤回上次路由），点击即执行；后续新增命令自动出现。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.22.5</span><h3>深编译修复 + MOC 自动回补</h3><p>深编译落库后自动写入 MOC 来源链接，修复 <code>related</code> 路径不带 <code>.md</code> 时找不到 MOC 的问题；落库按笔记 <code>transcript_status</code> 写回 <code>queue.json</code>（OCR 笔记写 <code>ocr</code>），收件箱字幕标签新增「画面OCR」；启动时自动回补历史 <code>related</code> 笔记到对应 MOC 手工链接区（幂等，命令 <code>Backfill MOC links</code> 可手动重跑）。Starter 内 Q-Digest 同步更新：无音频视频自动 2 fps 全片抽帧 + Windows OCR 生成画面文字稿再摘要。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.22.4</span><h3>批量编译每条独立选择</h3><p>一键编译批量弹窗去掉统一设置：每条待编译原料可单独选择归类、笔记类型、关联项目和内容类型 categories（带词表联想 + 加入词表），默认按该条规则填好，仍可逐条修改；运行中行内控件禁用。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.22.3</span><h3>收件箱批量编译与批量决策</h3><p>Q 操作台 → 收件箱待处理卡片可勾选多条：一键编译（批量弹窗顺序调用 Q Digest，逐条状态与日志，可停止 / 继续，完成后全部确认落库）、一键合并、一键只建卡、一键建索引、一键跳过；按钮只对已勾选条目生效，按所选适用条目计数；勾选框改为清晰边框与强调色填充。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
@@ -363,7 +365,7 @@
                 <div class="price-card"><span>Desktop Pet</span><strong>¥19</strong><small>可选加购</small></div>
                 <div class="price-card is-bundle"><span>套装</span><del>¥99</del><strong>¥89</strong><small>基础版 + Desktop Pet</small></div>
               </div>
-              <p class="price-note"><strong>基础版包含：</strong>Q-Section 插件 + Starter Vault + 新手教程 + 可选 Q Digest 工具包。Starter Vault 已预装插件，包含 00–09 目录、11 个模板、8 个 Bases、路由规则和示例对象，解压打开就能用。基础版不含 AI skills。</p>
+              <p class="price-note"><strong>基础版包含：</strong>Q-Section 插件 + Starter Vault + 新手教程 + 可选 Q Digest 工具包。Starter Vault 已预装插件，包含 00–09 目录、12 个模板、8 个 Bases、路由规则和示例对象，解压打开就能用。基础版不含 AI skills。</p>
               <p class="price-note"><strong>套装：</strong>基础版 + Desktop Pet。Desktop Pet 是可选加购，不在基础版 zip 里。</p>
               <p class="price-note"><strong>购买前请阅读：</strong><a href="terms.html">《用户授权协议》与《售后与退款说明》</a> · <a href="privacy.html">《隐私说明》</a>。数字商品交付后不适用七天无理由退货；付款即表示你已确认版本、设备数与授权范围。</p>
               <p class="price-note"><strong>技术 / 安装咨询：</strong>¥20/次（30 分钟内）。购买前的基础选型 / 兼容性问题免费；购买后的安装、配置、排错按次收费；不远程代装，不抵扣插件款。</p>
