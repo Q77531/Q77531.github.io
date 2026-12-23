@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Q-Section · 把 Obsidian 笔记库变成一套能跑的系统</title>
-  <meta name="description" content="Q-Section：Q 截面、Q 操作台、Q 日历、Q 复盘、手机日历导出、自动路由、复习闭环、Starter Vault 和 Desktop Pet（悬挂像素挂饰 / 查词 / 自定义形象）。私有开发，公开介绍与获取方式。" />
+  <meta name="description" content="Q-Section：Q 截面、Q 操作台、Q 日历、Q 复盘、手机日历导出、自动路由、复习闭环、库方法论（七类对象 / 字段决定位置 / LLM Wiki 知识编译）、Starter Vault 和 Desktop Pet（悬挂像素挂饰 / 查词 / 自定义形象）。私有开发，公开介绍与获取方式。" />
   <meta name="theme-color" content="#111318" />
   <link rel="canonical" href="https://qsection-docs.pages.dev/" />
   <meta property="og:type" content="website" />
@@ -207,6 +207,7 @@
       <a class="brand" href="#top" aria-label="Q Section 首页"><span class="brand-mark">Q</span><span>Q Section</span></a>
       <nav class="site-nav" aria-label="页面导航">
         <a href="#pain">痛点</a>
+        <a href="#method">方法</a>
         <a href="#features">功能</a>
         <a href="#workflow">工作流</a>
         <a href="guide.html">教程</a>
@@ -265,6 +266,21 @@
           <article class="card"><h3>背过的东西，不知道什么时候该回来</h3><p>没有到期视图，也没有轮次；复习变成“想起来才做”。</p></article>
           <article class="card"><h3>日历、专注、打卡、速记各一个插件</h3><p>数据不互通，操作入口到处找，最后又回到手动维护。</p></article>
         </div>
+      </section>
+
+      <section id="method" aria-labelledby="method-title">
+        <div class="section-head"><div><h2 id="method-title">插件之前，先有库。</h2></div><p class="section-note">Q-Section 只是把方法自动化。方法本身是 Markdown、frontmatter 和文件夹——不装插件也能照着跑。</p></div>
+        <div class="workflow">
+          <div class="step"><b>01 / PLACE</b><strong>放哪</strong><span>00–09 十个区、七类对象；一个 <code>type</code> 决定家，几个字段决定房间。</span></div>
+          <div class="step"><b>02 / ROUTE</b><strong>字段决定位置</strong><span>改 <code>status</code> / <code>topic</code> / <code>content_stage</code>，文件自己搬；不手动拖文件夹。</span></div>
+          <div class="step"><b>03 / VIEW</b><strong>一个入口写</strong><span>操作台是唯一通用写入入口；截面只读，日历管时间，复盘管周期。</span></div>
+          <div class="step"><b>04 / REVIEW</b><strong>复盘回到行动</strong><span>日 → 周 → 月 → 季 → 年；复盘只写复盘段，下一轮任务回到系统。</span></div>
+        </div>
+        <div class="grid-2" style="margin-top:12px">
+          <article class="card"><h3>一条信息的一生</h3><p>速记先接住 → 字段决定去哪 → 变成笔记 / 任务 / 项目 / 内容 → 复习按 1 / 2 / 4 / 7 / 15 / 30 天回来 → 复盘把下一轮放回系统。</p></article>
+          <article class="card"><h3>知识编译：LLM Wiki</h3><p>raw 只读，wiki 持续改写，schema 是规则；Ingest → Query → Lint。知识编译一次，之后保持更新，而不是每次提问都从原材料重新捞。</p></article>
+        </div>
+        <p style="margin-top:18px"><a class="button" href="guide/00-methodology.html">读第 0 章：方法论 →</a></p>
       </section>
 
       <section id="features" aria-labelledby="features-title">
