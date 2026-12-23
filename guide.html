@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Q-Section 教程中心 · 从安装到第一次复盘</title>
-  <meta name="description" content="Q-Section 教程中心：库方法论、安装、更新、库与备份、五个界面、对象与路由、日常使用、复习、内容产出、同步排错和 AI 联动。" />
+  <meta name="description" content="Q-Section 教程中心：库方法论、安装、更新、库与备份、六个界面、对象与路由、日常使用、复习、内容产出、同步排错和 AI 联动。" />
   <meta name="theme-color" content="#111318" />
   <link rel="icon" href="assets/avatar.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="assets/guide.css" />
@@ -36,7 +36,7 @@
       <p class="toc-group">开始使用</p>
       <a href="guide/01-install.html">1. 安装、更新与卸载</a>
       <a href="guide/02-vault.html">2. 库、目录与备份</a>
-      <a href="guide/03-interfaces.html">3. 五个界面</a>
+      <a href="guide/03-interfaces.html">3. 六个界面</a>
       <p class="toc-group">搭起来</p>
       <a href="guide/04-objects.html">4. 对象、字段与关系</a>
       <a href="guide/05-routing.html">5. 路由、模板与 Base</a>
@@ -56,13 +56,18 @@
       <header class="guide-hero">
         <h1>Q-Section 教程</h1>
         <p>从安装到第一次复盘。你不需要先读完所有章节，只要按顺序跑通一条最小流程：装好 → 建一个对象 → 让它自己移动 → 用一次日历和复习。</p>
-        <div class="guide-meta">Q-Section 0.23.1 · Starter Vault 2026-12-22 · Desktop Pet 1.1.16（可选）</div>
+        <div class="guide-meta">Q-Section 0.24.4 · Starter Vault 2026-12-22 · Desktop Pet 1.1.16（可选）</div>
         <div class="badges"><span class="badge">Obsidian</span><span class="badge">新手向</span><span class="badge">可当手册查</span></div>
       </header>
 
       <details class="version-notes">
-        <summary>近期版本更新（28 条）</summary>
+        <summary>近期版本更新（33 条）</summary>
 
+<div class="callout"><strong>0.24.4 新增：Q 日历读今日待办。</strong> Q 日历除了 <code>### 今日安排</code>，也会读日笔记的 <code>### 今日待办</code>：带 <code>[startTime:: HH:mm]</code> 的待办按时间进时间轴（默认 30 分钟，可写 <code>[endTime:: HH:mm]</code>），没时间的进全天区；已完成淡显；点击打开对应任务或日笔记；只读，不导出 <code>.ics</code>。</div>
+      <div class="callout"><strong>0.24.3 新增：今日工作台紧凑单屏全览。</strong> 顶栏合并（昨天留给今天 + 记一句）、今日安排改成单行 chip、底部收成胶囊条；宽屏（容器 ≥ 981px）下撑满一屏不滚动，卡片内容多了在卡片内部滚动。</div>
+      <div class="callout"><strong>0.24.2 新增：今日工作台内容补充 7 项。</strong> 昨天留给今天（读昨天日复盘的「明天最重要的一件事」）、今日安排全量时间线、记一句（回车写入今天的快速捕捉）、近 7 天日复盘点阵、继续阅读、倒数日、未来 7 天到期任务。</div>
+      <div class="callout"><strong>0.24.1 新增：今日工作台视觉改版 + 待办可切换日期。</strong> 工作台改成 12 列 bento 布局：大日期和进度环、卡片图标与主题色、专注大数字、复盘五格；工作台和 Q 操作台的今日待办都支持切日期（‹ / 日期 / › / 回到今天），读写所选日期的日笔记。</div>
+      <div class="callout"><strong>0.24.0 新增：今日工作台（打开即见）。</strong> 用了几个月自己的插件和系统，执行起来养成习惯很难——主要原因是少一个提醒和「今日工作台」：不用再去各个界面点按钮、一打开被一堆待复习 / 待编译劝退，而是打开 Obsidian 就能看到今天。桌面 + 移动端自动打开（设置 <code>openTodayOnStartup</code> 可关）；六卡：今日待办（勾选 / 新增 / 删除 / 点时间写 <code>[startTime:: HH:mm]</code>）、今日待复习（每日上限 <code>todayReviewLimit</code> 默认 3 张，点「完成」按 1 / 2 / 4 / 7 / 15 / 30 推进）、今日待编译（每日上限 <code>todayCompileLimit</code> 默认 2 条）、今日待打卡、今日待复盘（日 / 周 / 月 / 季 / 年）、今日待专注（预设一键开始）；不显示待复习 / 待编译总数。</div>
 <div class="callout"><strong>0.23.1 修复：相邻速记块无空行时被合并。</strong> Quick Capture / 快速捕捉连续追加速记时，两条 <code>&gt; [!flow-capture-…]</code> 之间没有空行会被合并解析；0.23.1 解析遇到新头行即停（删除 / 同步 / 转化只影响对应块），模板 <code>速记-语音.md</code> 开头补空行。手机语音速记完整教程见 <a href="guide/12-voice-capture.html">第 12 章</a>。</div>
       <div class="callout"><strong>0.23.0 新增：跟随 Obsidian 1.16 的联动更新。</strong> 笔记内链右键「在 Q 操作台打开」；笔记属性右键「在 Q 操作台打开当前页 / 按 Q 规则路由当前文件」；Q 操作台 → 新建 → 空白笔记（遵循 Obsidian 默认新笔记位置与默认模板）；全部命令补中英文别名，手机端可加到 Navigation / Editor toolbar；支持 <code>obsidian://q-capture?text=...&amp;mode=daily|inbox</code> 协议速记。</div>
       <div class="callout"><strong>Desktop Pet 1.1.16（查词接口自填 + 自定义形象）。</strong> 悬浮模式恢复查词 / 翻译与形象切换：单词词典接口 URL、句子翻译接口 URL 在设置里自行填写（默认留空、不请求）；新增「自定义形象图片路径」（插件目录或库内 GIF / PNG）；插件目录有 <code>pet.gif</code> 时可切回彩虹猫。1.1.15 悬挂挂饰保留。</div>
@@ -97,8 +102,8 @@
         <h2>先跑通这条最小路线</h2>
         <p>第一次用不要从第 1 章读到第 10 章。先做这 5 步，剩下的当手册查。</p>
         <ol>
-          <li><a href="guide/01-install.html">打开库 / 装好插件</a><span>能看到五个入口</span></li>
-          <li><a href="guide/03-interfaces.html">打开五个界面</a><span>知道去哪写、去哪看</span></li>
+          <li><a href="guide/01-install.html">打开库 / 装好插件</a><span>能看到六个入口</span></li>
+          <li><a href="guide/03-interfaces.html">打开六个界面</a><span>知道去哪写、去哪看</span></li>
           <li><a href="guide/04-objects.html">建一个项目 / 任务</a><span>字段能被识别</span></li>
           <li><a href="guide/05-routing.html">让它自己路由</a><span>看文件移动到目标目录</span></li>
           <li><a href="guide/07-learning.html">复习一次</a><span>确认到期字段会更新</span></li>
@@ -121,7 +126,7 @@
           </div>
           <div class="route-card">
             <strong>已经装好，但不会用</strong>
-            <p>先认五个界面，再建第一个对象。</p>
+            <p>先认六个界面，再建第一个对象。</p>
             <a href="guide/03-interfaces.html">从第 3 章开始 →</a>
           </div>
           <div class="route-card">
@@ -148,7 +153,7 @@
           <a class="chapter-card" href="guide/00-methodology.html">
             <span class="chapter-num">00</span>
             <strong>方法论：这套库为什么这样跑</strong>
-            <p>四个问题、七类对象、一条信息的一生、五个界面分工、LLM Wiki 知识编译，以及三条上手路线。</p>
+            <p>四个问题、七类对象、一条信息的一生、六个界面分工、LLM Wiki 知识编译，以及三条上手路线。</p>
             <span class="chapter-time">约 15 分钟</span>
           </a>
           <a class="chapter-card" href="guide/01-install.html">
@@ -165,9 +170,9 @@
           </a>
           <a class="chapter-card" href="guide/03-interfaces.html">
             <span class="chapter-num">03</span>
-            <strong>五个界面</strong>
-            <p>Q 操作台写入、Q 截面只读、Q 日历写日程、Q 复盘写复盘段；一页看懂每个按钮去哪。</p>
-            <span class="chapter-time">约 8 分钟</span>
+            <strong>六个界面</strong>
+            <p>今日工作台看今天、Q 操作台写入、Q 截面只读、Q 日历写日程、Q 复盘写复盘段；一页看懂每个按钮去哪。</p>
+            <span class="chapter-time">约 10 分钟</span>
           </a>
           <a class="chapter-card" href="guide/04-objects.html">
             <span class="chapter-num">04</span>
@@ -184,7 +189,7 @@
           <a class="chapter-card" href="guide/06-daily.html">
             <span class="chapter-num">06</span>
             <strong>每天怎么用</strong>
-            <p>速记、任务、项目、打卡、专注、倒数日、收藏、写作和每周回顾。</p>
+            <p>今日工作台开始一天；速记、任务、项目、打卡、专注、倒数日、收藏、写作和每周回顾。</p>
             <span class="chapter-time">约 15 分钟</span>
           </a>
           <a class="chapter-card" href="guide/07-learning.html">
@@ -229,7 +234,7 @@
       <section>
         <h2>版本和边界</h2>
         <ul>
-          <li>教程按 <strong>Q-Section 0.23.1</strong>、<strong>Desktop Pet 1.1.16</strong> 写；版本不同，以插件内「Q 截面 → 系统」显示的版本为准。</li>
+          <li>教程按 <strong>Q-Section 0.24.4</strong>、<strong>Desktop Pet 1.1.16</strong> 写；版本不同，以插件内「Q 截面 → 系统」显示的版本为准。</li>
           <li>Q-Section 目前是私人分发包，不在 Obsidian 社区插件目录里；安装和更新都是手动替换文件。</li>
           <li>插件不做自动更新。购买后加入更新名单，每个版本通过 QQ / 微信发分发包。</li>
           <li><code>data.json</code> 是你的插件设置，只保存在本地；笔记正文在你的库文件夹里，不会因为卸载插件消失。</li>
@@ -239,7 +244,7 @@
 
       <div class="guide-footer">
         <span>下一步：先看 <a href="guide/00-methodology.html">第 0 章 · 方法论</a>，或直接 <a href="guide/01-install.html">第 1 章 · 安装、更新与卸载</a>。</span>
-        <span>Q-Section 0.23.1 · Desktop Pet 1.1.16</span>
+        <span>Q-Section 0.24.4 · Desktop Pet 1.1.16</span>
       </div>
     </div>
   </main>

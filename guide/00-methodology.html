@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>0. 方法论：这套库为什么这样跑 · Q-Section 教程</title>
-  <meta name="description" content="Q 库方法论：库只回答的四个问题、七类对象与字段决定位置、一条信息的一生、五个界面的分工、LLM Wiki 知识编译，以及三条上手路线。" />
+  <meta name="description" content="Q 库方法论：库只回答的四个问题、七类对象与字段决定位置、一条信息的一生、六个界面的分工、LLM Wiki 知识编译，以及三条上手路线。" />
   <meta name="theme-color" content="#111318" />
   <link rel="icon" href="../assets/avatar.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../assets/guide.css" />
@@ -31,7 +31,7 @@
       <p class="toc-group">开始使用</p>
       <a href="01-install.html">1. 安装、更新与卸载</a>
       <a href="02-vault.html">2. 库、目录与备份</a>
-      <a href="03-interfaces.html">3. 五个界面</a>
+      <a href="03-interfaces.html">3. 六个界面</a>
       <p class="toc-group">搭起来</p>
       <a href="04-objects.html">4. 对象、字段与关系</a>
       <a href="05-routing.html">5. 路由、模板与 Base</a>
@@ -63,7 +63,7 @@
         <a href="#four">1. 库只回答四个问题</a>
         <a href="#objects">2. 七类对象，字段决定位置</a>
         <a href="#life">3. 一条信息的一生</a>
-        <a href="#views">4. 五个界面的分工</a>
+        <a href="#views">4. 六个界面的分工</a>
         <a href="#wiki">5. 知识编译：LLM Wiki</a>
         <a href="#routes">6. 三条上手路线</a>
       </nav>
@@ -148,21 +148,22 @@
       </section>
 
       <section id="views">
-        <h2>4. 五个界面的分工，就是方法的边界</h2>
+        <h2>4. 六个界面的分工，就是方法的边界</h2>
         <p>方法能长期跑下去，靠的不是自觉，而是每个界面只做一件事：</p>
         <div class="table-wrap">
           <table>
             <thead><tr><th>界面</th><th>管什么</th><th>不做什么</th></tr></thead>
             <tbody>
+              <tr><td><strong>今日工作台</strong></td><td>只放今天：今日待办（勾选 / 新增 / 删除 / 设时间 / 切日期）、今日待复习（每日上限 3 张）、今日待编译（每日上限 2 条）、今日待打卡、今日待复盘（日 / 周 / 月 / 季 / 年）、今日待专注（预设一键）</td><td>不写复盘正文、不改日程、不改任务状态；不显示待复习 / 待编译总数</td></tr>
               <tr><td><strong>Q 截面</strong></td><td>只读六模块：截面 / 推进 / 产出 / 输入 / 节奏 / 系统</td><td>不写、不转化、不删</td></tr>
-              <tr><td><strong>Q 操作台</strong></td><td>唯一通用写入入口：专注、打卡、速记、新建、关系、路由、体检</td><td>不替你做判断</td></tr>
-              <tr><td><strong>Q 日历</strong></td><td>日程写日笔记「今日安排」，倒数日写 <code>data.json</code> 的 <code>countdowns</code>，专注计时联动时间轴</td><td>打卡 / 速记 / 任务 / 项目 / 内容只读</td></tr>
+              <tr><td><strong>Q 操作台</strong></td><td>通用写入入口：今日待办、专注、打卡、速记、新建、关系、路由、体检</td><td>不替你做判断</td></tr>
+              <tr><td><strong>Q 日历</strong></td><td>日程写日笔记「今日安排」，倒数日写 <code>data.json</code> 的 <code>countdowns</code>，专注计时联动时间轴；也读 <code>### 今日待办</code></td><td>打卡 / 速记 / 任务 / 项目 / 内容只读</td></tr>
               <tr><td><strong>Q 复盘</strong></td><td>只写 <code>07_Journal</code> 的复盘段：今日经过 + 做成 / 卡点 / 明天 + 状态；周期三项判断</td><td>不碰速记、日程、打卡、任务状态</td></tr>
               <tr><td><strong>Q 阅读</strong></td><td>EPUB 书架、目录、章节阅读、进度；四色划线 / 读后感自动写入 <code>03_Resources/阅读/</code></td><td>不参与自动路由；不把书塞进 Markdown 文件树</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="callout">边界写死在界面里，而不是靠记性：该写的只有一处能写，其他视图只读，所以不会出现「两份数据不一致」。五个入口的按钮地图见 <a href="03-interfaces.html">第 3 章</a>。</div>
+        <div class="callout">边界写死在界面里，而不是靠记性：复盘只写复盘段，日程只写「今日安排」，今日待办只在今日工作台 / Q 操作台改，其他视图只读，所以不会出现「两份数据不一致」。六个入口的按钮地图见 <a href="03-interfaces.html">第 3 章</a>。</div>
       </section>
 
       <section id="wiki">

@@ -31,7 +31,7 @@
       <p class="toc-group">开始使用</p>
       <a href="01-install.html" class="is-current" aria-current="page">1. 安装、更新与卸载</a>
       <a href="02-vault.html">2. 库、目录与备份</a>
-      <a href="03-interfaces.html">3. 五个界面</a>
+      <a href="03-interfaces.html">3. 六个界面</a>
       <p class="toc-group">搭起来</p>
       <a href="04-objects.html">4. 对象、字段与关系</a>
       <a href="05-routing.html">5. 路由、模板与 Base</a>
@@ -53,7 +53,7 @@
           <a href="../guide.html">教程</a><span>/</span><span>第 1 章 · 先把插件装起来</span>
         </nav>
         <h1>安装、更新与卸载</h1>
-        <p class="chapter-lede">这一章只做一件事：让你的 Obsidian 里出现「Q 操作台」「Q 截面」「Q 日历」「Q 复盘」「Q 阅读」五个入口。更新时最容易出错，所以后面会单独讲清楚哪些文件要换、哪些必须留下。</p>
+        <p class="chapter-lede">这一章只做一件事：让你的 Obsidian 里出现「今日工作台」「Q 操作台」「Q 截面」「Q 日历」「Q 复盘」「Q 阅读」六个入口。更新时最容易出错，所以后面会单独讲清楚哪些文件要换、哪些必须留下。</p>
         <div class="chapter-meta">约 8 分钟 · 需要：电脑、Obsidian、分发包</div>
       </header>
 
@@ -84,7 +84,7 @@
         <h2>2. 基础包里有什么</h2>
         <p>解压后你会看到 <code>Q-Section-Starter</code> 文件夹，里面已经包含：</p>
         <ul>
-          <li><strong>Q-Section 0.18.7</strong>：预装在 <code>.obsidian/plugins/qsection/</code></li>
+          <li><strong>Q-Section 0.24.4</strong>：预装在 <code>.obsidian/plugins/qsection/</code></li>
           <li><strong>Starter Vault</strong>：00–09 目录、12 个模板、8 个 Bases、路由规则和示例对象</li>
           <li><strong>教程入口</strong>：<code>README-开始这里.md</code> 和 <code>VERSION.md</code></li>
         </ul>
@@ -93,22 +93,23 @@
 
       <section id="enable">
         <h2>3. 第一次启用</h2>
-        <p>Q-Section 已经预装并在社区插件列表里启用；没有看到五个图标时，先执行一次「Reload app without saving」。</p>
-        <p>启用后，左侧 ribbon 会出现五个图标；命令面板里也能搜到同名命令：</p>
+        <p>Q-Section 已经预装并在社区插件列表里启用；没有看到六个图标时，先执行一次「Reload app without saving」。</p>
+        <p>启用后，左侧 ribbon 会出现六个图标；命令面板里也能搜到同名命令：</p>
         <div class="table-wrap">
           <table>
             <thead><tr><th>入口</th><th>图标 / 命令</th><th>用途</th></tr></thead>
             <tbody>
-              <tr><td><strong>Q 操作台</strong></td><td><code>diamond</code> · Open Q console</td><td>唯一通用写入入口：专注、打卡、速记、新建、关系、路由。</td></tr>
+              <tr><td><strong>今日工作台</strong></td><td><code>sun</code> · Open today workbench</td><td>打开 Obsidian 自动打开，只放今天：今日待办 / 待复习 / 待编译 / 待打卡 / 待复盘 / 待专注。</td></tr>
+              <tr><td><strong>Q 操作台</strong></td><td><code>diamond</code> · Open Q console</td><td>通用写入入口：今日待办、专注、打卡、速记、新建、关系、路由。</td></tr>
               <tr><td><strong>Q 截面</strong></td><td><code>bar-chart-3</code> · Open Q view</td><td>只读数据视图，看六个模块。</td></tr>
-              <tr><td><strong>Q 日历</strong></td><td><code>calendar-range</code> · Open Q calendar</td><td>日程、倒数日、专注入口；可导出 <code>.ics</code> 到手机日历。</td></tr>
+              <tr><td><strong>Q 日历</strong></td><td><code>calendar-range</code> · Open Q calendar</td><td>日程、倒数日、专注入口；也读今日待办；可导出 <code>.ics</code> 到手机日历。</td></tr>
               <tr><td><strong>Q 复盘</strong></td><td><code>notebook-pen</code> · Open Q review</td><td>日 / 周 / 月 / 季 / 年复盘；只写复盘段。</td></tr>
               <tr><td><strong>Q 阅读</strong></td><td><code>book-open</code> · Open Q reader</td><td>EPUB 书架、阅读、划线 / 读后感。</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="callout"><strong>先把 Q 主题设为「跟随」：</strong>设置 → Q-Section → Q theme → <code>Auto / 跟随</code>。这样 Obsidian 切浅色 / 深色时，Q 操作台、Q 截面、Q 日历、Q 阅读会一起变；固定浅色或深色在相反主题下会很难看。</div>
-        <p class="done"><strong>完成标志：</strong>五个入口都能打开，Q 截面 → 系统里能看到版本号，控制台没有红色报错。</p>
+        <div class="callout"><strong>先把 Q 主题设为「跟随」：</strong>设置 → Q-Section → Q theme → <code>Auto / 跟随</code>。这样 Obsidian 切浅色 / 深色时，今日工作台、Q 操作台、Q 截面、Q 日历、Q 阅读会一起变；固定浅色或深色在相反主题下会很难看。</div>
+        <p class="done"><strong>完成标志：</strong>六个入口都能打开，Q 截面 → 系统里能看到版本号，控制台没有红色报错。</p>
       </section>
 
       <section id="update">
