@@ -224,7 +224,7 @@
         <div>
           <h1 id="hero-title">把 Obsidian 笔记库<br />变成<em>一套能跑的系统</em>。</h1>
           <p class="lede">不是再收藏一套模板。Q-Section 把「新建 → 字段 → 路由 → 日历 → 复习 → 复盘」接到一条流程里，让你的笔记库自己知道下一步该去哪。</p>
-          <p class="hero-meta">Q-Section 0.25.0 · Starter Vault 2026-12-22 · Desktop Pet 1.1.16（可选）</p>
+          <p class="hero-meta">Q-Section 0.25.1 · Starter Vault 2026-12-22 · Desktop Pet 1.1.16（可选）</p>
           <div class="actions"><a class="button primary" href="#buy">获取 / 授权</a><a class="button" href="guide.html">新手教程</a><a class="button" href="#contact">先聊聊</a></div>
         </div>
         <div class="hero-art">
@@ -290,7 +290,7 @@
           <article class="card"><h3>今日工作台</h3><p>打开 Obsidian 就看到今天：今日待办（行内设时间）、待复习（每日上限 3 张）、待编译（每日上限 2 条）、待打卡、待复盘（日 / 周 / 月 / 季 / 年）、待专注（预设一键）。不用再跑各个界面，也不会一上来被一堆待复习 / 待编译劝退。</p></article>
           <article class="card"><h3>Q 截面</h3><p>只读六模块：截面 / 推进 / 产出 / 输入 / 节奏 / 系统。项目、领域、内容、任务、复习状态一眼看完；节奏 → 专注为专注森林种树场景。</p></article>
           <article class="card"><h3>Q 操作台</h3><p>今日待办、专注、打卡、速记、写作目标、关系、新建、路由和体检。Q 的通用写入入口；最近专注记录可改开始 / 结束时间（支持跨天）/ 删除单条，新建里可批量建日志、铺固定时间块。0.23.0 起跟随 Obsidian 1.16：内链 / 属性右键打开 Q 操作台，新建含空白笔记，全部命令带中英文别名，支持 <code>obsidian://q-capture</code> 协议速记。</p></article>
-          <article class="card"><h3>Q 日历</h3><p>月 / 周 / 3 天 / 日视图；日程写回日笔记，倒数日和生日进入 data.json，专注计时联动时间轴；0.24.4 起也读今日待办（有时间的进时间轴、没时间的进全天），一键导出 <code>.ics</code> 到手机日历；手机端 Up Next 在前且限高，日历居中。</p></article>
+          <article class="card"><h3>Q 日历</h3><p>月 / 周 / 3 天 / 日视图；日程写回日笔记，倒数日和生日进入 data.json，专注计时联动时间轴；0.24.4 起也读今日待办（有时间的进时间轴、没时间的进全天），一键导出 <code>.ics</code> 到手机日历；手机端 Up Next 为横滑胶囊，周视图为周条 + 当日日程清单。</p></article>
           <article class="card"><h3>Q 复盘</h3><p>日 / 周 / 月 / 季 / 年复盘；日复盘写今日经过（上午 / 中午 / 下午 / 晚上）+ 做成 / 卡点 / 明天 + 状态；周 / 月 / 季 / 年写三项判断、列出子复盘卡片，并有本期现场统计（月 / 季 / 年按日历边界，周按 ISO 8601 / GB/T 7408 周年）。只写复盘段，不碰速记、日程、打卡。</p></article>
           <article class="card"><h3>Q 阅读</h3><p>EPUB 书架、目录、章节阅读、进度；四色划线 / 读后感自动写入 <code>03_Resources/阅读/</code>，不参与自动路由；手机端顶部栏紧凑，底部固定「上一章 / 下一章」。</p></article>
           <article class="card"><h3>自动路由</h3><p>读 frontmatter 的 type / status / topic / content_stage，用 Obsidian FileManager 移动文件，链接自动更新。</p></article>
@@ -329,16 +329,17 @@
 
       <section id="updates" aria-labelledby="updates-title">
         <div class="section-head"><div><h2 id="updates-title">更新记录</h2></div><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank" rel="noopener">在 Q77531 看完整更新记录 ↗</a></div>
-        <p class="update-lead"><strong>0.25.0 是一次「自己先用，挑毛病再改」的更新。</strong>手机端 Q 阅读被顶部栏挤、左右滑动翻章又被 Obsidian 的侧栏手势抢走；倒计时结束不够醒目；用快捷指令开 25 分钟倒计时后，Q 操作台还停在正计时；手机 Q 日历的 Up Next 占满了首屏……这一版把这些挨个修了，也把 Q 截面的专注记录换成了「专注森林」。</p>
+        <p class="update-lead"><strong>0.25.1 是被手机上的 Q 日历「逼」出来的。</strong>0.25.0 发出后，先发现 Up Next 上面有一道被压出来的文字印子；接着又觉得整体还是很难看、信息一览做得也不好。这一版参考常见手机日历的做法重做手机 Q 日历：头部两行不再重叠，Up Next 收成一排可横滑的胶囊，周视图换成「本周日期条 + 选中日期的日程清单」——哪天有安排一眼看到，点哪天就展开哪天的安排。</p>
         <div class="update-grid">
+          <article class="update-card"><span class="version">Q-SECTION / 0.25.1</span><h3>手机 Q 日历改版：周条 + 当日日程清单</h3><p>修掉手机头部被压扁后压在 Up Next 上的文字印子；Up Next 从大卡片改成一行可横滑的胶囊；周视图改为「本周日期条 + 选中日期的日程清单」——7 天周条带事件点、今日高亮，点哪天就显示哪天的全部安排（全天在前、定时按时间排、44px 行高、按类型带颜色边线），并显示本周项目数、可一键打开日笔记。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.25.0</span><h3>专注森林、手机 Q 阅读与 25 分钟专注快捷指令</h3><p>Q 截面「节奏 → 专注」改为专注森林：最近 30 场专注每场一棵树，按分钟长高，点击树打开当天日笔记。手机 Q 阅读顶部栏收紧，底部固定「上一章 / 下一章」（去掉与 Obsidian 侧栏冲突的左右滑动）。专注：倒计时结束应用内醒目提示 + 提示音（桌面另发系统通知并闪烁小窗）；<code>obsidian://q-focus?minutes=25</code> 开 25 分钟倒计时并沿用当前专注名称，开始后 Q 操作台自动切换模式。今日工作台和 Q 操作台加「打开今日待办」。手机 Q 日历 Up Next 在前且限高、日历居中；工作台「今日待编译」在窄屏排到最后。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.24.4</span><h3>Q 日历读今日待办：有时间的进时间轴，没时间的进全天</h3><p>Q 日历现在同时读日笔记的 <code>### 今日待办</code>：带 <code>[startTime:: HH:mm]</code> 的待办按时间进时间轴（默认 30 分钟，可写 <code>[endTime:: HH:mm]</code>），没时间的进全天区；已完成的淡显；点击打开对应任务或日笔记；只读，不导出 <code>.ics</code>。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.24.3</span><h3>今日工作台：紧凑单屏，一屏看全</h3><p>顶栏合并（昨天留给今天 + 记一句），今日安排变成单行 chip，底部收成胶囊条；宽屏（容器 ≥ 981px）下撑满一屏不滚动，卡片内容多了在卡片内部滚动。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
-          <article class="update-card"><span class="version">Q-SECTION / 0.24.2</span><h3>今日工作台内容补 7 项</h3><p>昨天留给今天（读昨天「明天最重要的一件事」）、今日安排全量时间线、记一句（回车写进今天的「快速捕捉」）、近 7 天日复盘点阵、继续阅读、倒数日、未来 7 天到期任务。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
         </div>
         <details class="update-more">
-          <summary>展开更早的 38 条更新记录</summary>
+          <summary>展开更早的 39 条更新记录</summary>
           <div class="update-grid">
+          <article class="update-card"><span class="version">Q-SECTION / 0.24.2</span><h3>今日工作台内容补 7 项</h3><p>昨天留给今天（读昨天「明天最重要的一件事」）、今日安排全量时间线、记一句（回车写进今天的「快速捕捉」）、近 7 天日复盘点阵、继续阅读、倒数日、未来 7 天到期任务。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.24.1</span><h3>今日工作台视觉改版 + 待办可切换日期</h3><p>工作台改成 12 列 bento 布局：大日期和进度环、卡片图标与主题色、专注大数字、复盘五格；工作台和 Q 操作台的今日待办都能切日期（‹ / 日期 / › / 回到今天），读写所选日期的日笔记。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.24.0</span><h3>今日工作台：打开 Obsidian 就看到今天</h3><p>用了几个月自己的插件和系统，执行起来养成习惯很难——主要原因是少一个提醒和「今日工作台」：不用去各个界面操作、点各种按钮，也不用一打开就被一堆待复习 / 待编译劝退，而是打开 Obsidian 就在屏幕上看到今天。桌面 + 移动端自动打开（设置 <code>openTodayOnStartup</code> 可关）；六卡：今日待办（勾选 / 新增 / 删除 / 点时间写 <code>[startTime:: HH:mm]</code>）、今日待复习（每日上限 <code>todayReviewLimit</code> 默认 3 张，点「完成」按 1 / 2 / 4 / 7 / 15 / 30 推进）、今日待编译（每日上限 <code>todayCompileLimit</code> 默认 2 条）、今日待打卡、今日待复盘（日 / 周 / 月 / 季 / 年）、今日待专注（预设一键开始）；不显示待复习 / 待编译总数。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
           <article class="update-card"><span class="version">Q-SECTION / 0.23.1</span><h3>修复：相邻速记块无空行时被合并</h3><p>Quick Capture / 快速捕捉连续追加速记时，两条 <code>&gt; [!flow-capture-…]</code> 之间没有空行会被合并解析；0.23.1 解析遇到新头行即停（删除 / 同步 / 转化只影响对应块），模板 <code>速记-语音.md</code> 开头补空行。</p><a class="update-link" href="https://github.com/Q77531/Q77531" target="_blank">查看完整 changelog ↗</a></article>
