@@ -56,13 +56,16 @@
       <header class="guide-hero">
         <h1>Q-Section 教程</h1>
         <p>从安装到第一次复盘。你不需要先读完所有章节，只要按顺序跑通一条最小流程：装好 → 建一个对象 → 让它自己移动 → 用一次日历和复习。</p>
-        <div class="guide-meta">Q-Section 0.25.2 · Starter Vault 2026-12-22 · Desktop Pet 1.1.16（可选）</div>
+        <div class="guide-meta">Q-Section 0.26.2 · Starter Vault 2026-12-22 · Desktop Pet 1.1.16（可选）</div>
         <div class="badges"><span class="badge">Obsidian</span><span class="badge">新手向</span><span class="badge">可当手册查</span></div>
       </header>
 
       <details class="version-notes">
-        <summary>近期版本更新（36 条）</summary>
+        <summary>近期版本更新（39 条）</summary>
 
+<div class="callout"><strong>0.26.2 新增：Q 阅读自动记录读书时长。</strong> 打开书进入正文先等 5 秒再开始计时（防误触，暂停 / 失焦恢复也重等 5 秒）；只有正在读这本书、窗口聚焦、10 分钟内有鼠标 / 键盘 / 滚动操作才计入，切走 / 失焦 / 无操作自动暂停，回来接着计；已有专注计时时不双计。工具栏显示「阅读计时 MM:SS」；结束后写入今日安排和专注记录（名称「阅读《书名》」，带「阅读」徽章），进入 Q 截面统计、专注宠物今日目标和最近专注。设置 → Q-Section → Q 阅读可开关自动记录、调整无操作暂停分钟（默认 10）。</div>
+      <div class="callout"><strong>0.26.1 新增：Q 截面专注统计 + 全局滚动位置守卫。</strong> 「节奏 → 专注」参考番茄钟 App 重排：今日 / 累计 / 连续 / 日均四张核心卡、一周专注纵览、本月热力图（‹ › 翻月，按每日目标 4 档着色）、专注时长分布（前 5 名 + 其他，分段条 + 明细）、24 小时时段分布（连续 3 小时高效时段）；全部只读，不改数据。所有界面重排或点按钮后保持当前滚动位置，不再跳回顶部（Q 操作台切倒计时 / 正计时只原地更新专注卡）。</div>
+      <div class="callout"><strong>0.26.0 新增：专注宠物（替换专注森林）。</strong> Q 截面「节奏 → 专注」改为只读宠物卡（像素猫 / 自定义形象、等级徽章、今日目标进度、饱食 4 格、连续达标、里程碑计数、近 7 天小格），并恢复「最近专注」列表（最近 12 条）。Q 操作台把宠物条与专注计时合并为一张卡（喂食 / 装扮 / 里程碑 / 改名 / 设置 / 领养），喂饱后开心表情 + 冒 3 颗爱心；等级 Lv.1 奶猫 → Lv.5 猫宗师（按领养以来累计专注分钟），6 件装扮、10 个里程碑；今日工作台今日待专注卡显示宠物一行；设置 → Q-Section → 专注宠物可设每日目标（默认 60 分钟）、饿死宽限（默认 3 天）、每周猫罐头、形象；只出现在 Q 操作台、Q 截面和今日工作台，不做悬浮形象。</div>
 <div class="callout"><strong>0.25.2 修复：工作台专注跳顶 + 手机专注小窗。</strong> 在工作台点专注集开始专注后保持当前滚动位置，不再跳回最上面；手机端专注小窗按当前屏幕重新定位，开始专注后能看到小窗。</div>
       <div class="callout"><strong>0.25.1 新增：手机 Q 日历改版。</strong> 头部两行不再重叠（修掉压在 Up Next 上的文字印子）；Up Next 改为一行可横滑的胶囊；周视图改为「本周日期条 + 选中日期的日程清单」——周条带事件点、今日高亮，点日期切换当天安排，显示本周项数，可打开日笔记。</div>
       <div class="callout"><strong>0.25.0 新增：专注森林 / 手机 Q 阅读 / 25 分钟专注快捷指令。</strong> Q 截面「节奏 → 专注」改为专注森林（每场专注一棵树，点击打开当天）；Q 阅读手机端顶部栏收紧、底部固定「上一章 / 下一章」；倒计时结束应用内提醒 + 提示音（桌面另发系统通知并闪烁小窗）；快捷指令只需 <code>obsidian://q-focus?minutes=25</code>（沿用当前专注名称，Q 操作台自动切换模式）；今日工作台 / Q 操作台待办加「打开今日待办」；手机 Q 日历 Up Next 限高可滚、日历居中，工作台待编译排最后。</div>
@@ -237,7 +240,7 @@
       <section>
         <h2>版本和边界</h2>
         <ul>
-          <li>教程按 <strong>Q-Section 0.25.2</strong>、<strong>Desktop Pet 1.1.16</strong> 写；版本不同，以插件内「Q 截面 → 系统」显示的版本为准。</li>
+          <li>教程按 <strong>Q-Section 0.26.2</strong>、<strong>Desktop Pet 1.1.16</strong> 写；版本不同，以插件内「Q 截面 → 系统」显示的版本为准。</li>
           <li>Q-Section 目前是私人分发包，不在 Obsidian 社区插件目录里；安装和更新都是手动替换文件。</li>
           <li>插件不做自动更新。购买后加入更新名单，每个版本通过 QQ / 微信发分发包。</li>
           <li><code>data.json</code> 是你的插件设置，只保存在本地；笔记正文在你的库文件夹里，不会因为卸载插件消失。</li>
@@ -247,7 +250,7 @@
 
       <div class="guide-footer">
         <span>下一步：先看 <a href="guide/00-methodology.html">第 0 章 · 方法论</a>，或直接 <a href="guide/01-install.html">第 1 章 · 安装、更新与卸载</a>。</span>
-        <span>Q-Section 0.25.2 · Desktop Pet 1.1.16</span>
+        <span>Q-Section 0.26.2 · Desktop Pet 1.1.16</span>
       </div>
     </div>
   </main>
