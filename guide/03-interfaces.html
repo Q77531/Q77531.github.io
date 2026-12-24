@@ -98,7 +98,7 @@
           <table>
             <thead><tr><th>卡片</th><th>今天在这里做什么</th></tr></thead>
             <tbody>
-              <tr><td><strong>今日待办</strong></td><td>勾选、新增、删除日笔记 <code>### 今日待办</code> 的行；点时间写行内 <code>[startTime:: HH:mm]</code>，按时间排序；日期栏可切到前一天 / 后一天 / 回到今天，读写所选日期的待办。只改日笔记，不改任务文件。</td></tr>
+              <tr><td><strong>今日待办</strong></td><td>勾选、新增、删除日笔记 <code>### 今日待办</code> 的行；点时间写行内 <code>[startTime:: HH:mm]</code>，按时间排序；日期栏可切到前一天 / 后一天 / 回到今天，读写所选日期的待办；右上角「打开今日待办」打开对应日笔记并定位到待办段。只改日笔记，不改任务文件。</td></tr>
               <tr><td><strong>今日待复习</strong></td><td>按 Q 截面同一到期口径，每天最多显示 3 张（设置 <code>todayReviewLimit</code>）；点「完成」按 1 / 2 / 4 / 7 / 15 / 30 天推进。</td></tr>
               <tr><td><strong>今日待编译</strong></td><td>读收件箱 <code>queue.json</code> 里待处理的条目，每天最多显示 2 条（设置 <code>todayCompileLimit</code>）；去收件箱在 Q 操作台。</td></tr>
               <tr><td><strong>今日待打卡</strong></td><td>今天要打卡的项目，直接勾选。</td></tr>
@@ -145,6 +145,7 @@
           </table>
         </div>
         <div class="callout">Q 操作台会随当前笔记变化。「当前页」区块只显示适合当前类型的动作，所以换一篇笔记后，按钮变少是正常的。</div>
+        <p class="small-note">专注提醒与快捷指令（0.25.0）：倒计时结束应用内弹出约 12 秒「专注完成」+ 提示音（桌面版另发系统通知并闪烁专注小窗）。快捷指令只需要一条 <code>obsidian://q-focus?minutes=25</code>：开 25 分钟倒计时，名称沿用当前专注名称；开始后 Q 操作台会自动切到倒计时模式。</p>
       </section>
 
       <section id="view">
@@ -158,18 +159,20 @@
               <tr><td><strong>推进</strong></td><td>哪些任务进行中、待办、逾期？每个领域挂了多少项目？</td></tr>
               <tr><td><strong>产出</strong></td><td>内容管线走到哪一步？草稿箱里有什么？写作目标完成了多少字？</td></tr>
               <tr><td><strong>输入</strong></td><td>阅读 / 播客进度；速记收集月历；哪些学习卡今天到期。</td></tr>
-              <tr><td><strong>节奏</strong></td><td>今天专注了多少分钟？打卡完成率、连续天数、月度打卡。</td></tr>
+              <tr><td><strong>节奏</strong></td><td>今天专注了多少分钟？专注森林里种了几棵树；打卡完成率、连续天数、月度打卡。</td></tr>
               <tr><td><strong>系统</strong></td><td>插件版本、Markdown / 附件数量；README、路由规则、交接文件入口。</td></tr>
             </tbody>
           </table>
         </div>
         <p class="small-note">「输入 → 阅读 → 待复习」会显示所有到期学习卡，不只前几条；英语和高数会交错出现，列表可滚动。</p>
+        <p class="small-note">0.25.0 起，「节奏 → 专注」把最近记录换成「专注森林」：最近 30 场专注每场一棵树，按分钟数长高，点击树打开当天日笔记；上方 KPI 保留。</p>
       </section>
 
       <section id="calendar">
         <h2>5. Q 日历：日程、倒数日与今日待办</h2>
         <p>Q 日历负责「时间」。它只写两处：日笔记的 <code>### 今日安排</code>，以及 <code>data.json</code> 里的 <code>countdowns</code>。任务、项目、打卡、速记仍然只读，点击会打开来源笔记。</p>
         <p>0.24.4 起，Q 日历也读取日笔记的 <code>### 今日待办</code>：带 <code>[startTime:: HH:mm]</code> 的待办按时间进时间轴（默认 30 分钟，可写 <code>[endTime:: HH:mm]</code>），没时间的进全天区；已完成的淡显；点击打开对应任务或日笔记。待办在日历里只读，也不会导出到 <code>.ics</code>。</p>
+        <p>手机端（≤820px）：Up Next 放到最前并限高，内部可滚动；日历居中；Mini Calendar、专注集、倒数日排在后面。</p>
         <h3>四种视图</h3>
         <ul>
           <li><strong>月</strong>：看整月分布，点日期进入日视图。</li>
@@ -206,6 +209,7 @@
       <section id="reader">
         <h2>7. Q 阅读：书和划线</h2>
         <p>Q 阅读负责「书」。它有自己的 EPUB 书架，不把书塞进 Markdown 文件树；左侧 <code>book-open</code> 图标或命令 <code>Open Q reader</code> 打开。</p>
+        <p>手机端顶部栏收成紧凑两行，底部固定「上一章 / 下一章」按钮；不再使用左右滑动翻章（会和 Obsidian 的左右栏手势冲突）。</p>
         <ul>
           <li><strong>书架</strong>：扫描库里的 EPUB，显示书名、路径和阅读进度；点一本打开。</li>
           <li><strong>阅读</strong>：目录、上一章 / 下一章、字号、行距；新书会跳过封面、目录和版权页。</li>
