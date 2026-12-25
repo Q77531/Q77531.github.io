@@ -56,13 +56,14 @@
       <header class="guide-hero">
         <h1>Q-Section 教程</h1>
         <p>从安装到第一次复盘。你不需要先读完所有章节，只要按顺序跑通一条最小流程：装好 → 建一个对象 → 让它自己移动 → 用一次日历和复习。</p>
-        <div class="guide-meta">Q-Section 0.26.2 · Starter Vault 2026-12-22 · Desktop Pet 1.1.16（可选）</div>
+        <div class="guide-meta">Q-Section 0.27.0 · Starter Vault 2026-12-22 · Desktop Pet 1.1.16（可选）</div>
         <div class="badges"><span class="badge">Obsidian</span><span class="badge">新手向</span><span class="badge">可当手册查</span></div>
       </header>
 
       <details class="version-notes">
-        <summary>近期版本更新（39 条）</summary>
+        <summary>近期版本更新（40 条）</summary>
 
+<div class="callout"><strong>0.27.0 新增：系统维护点击自动做 + 快捷动作 + 离线授权。</strong> 今日工作台新增「系统维护」固定待办（每周 / 每月 / 每季，存插件数据、不写日笔记）：点击维护项自动执行动作——编译周报脚本、全库健康检查、全库编译脚本、一键备份；脚本弹窗显示日志，成功才记本期完成；管理里可改动作 / 脚本 / 参数。手机版工作台头部收成单行 + 统一状态胶囊、工具行占满宽度（电脑端布局不变）。Q 操作台新增快捷动作：加入艾宾浩斯复习、快速速记、添加今日待办、导入 .ics 日历、导入 EPUB、创建 Base、选中文本新建学习卡 / 任务、一键备份；Q 日历头部「导入」、Q 阅读书架「导入 EPUB」。客户版打包默认压缩 + 买家水印 + Ed25519 离线签名验签。</div>
 <div class="callout"><strong>0.26.2 新增：Q 阅读自动记录读书时长。</strong> 打开书进入正文先等 5 秒再开始计时（防误触，暂停 / 失焦恢复也重等 5 秒）；只有正在读这本书、窗口聚焦、10 分钟内有鼠标 / 键盘 / 滚动操作才计入，切走 / 失焦 / 无操作自动暂停，回来接着计；已有专注计时时不双计。工具栏显示「阅读计时 MM:SS」；结束后写入今日安排和专注记录（名称「阅读《书名》」，带「阅读」徽章），进入 Q 截面统计、专注宠物今日目标和最近专注。设置 → Q-Section → Q 阅读可开关自动记录、调整无操作暂停分钟（默认 10）。</div>
       <div class="callout"><strong>0.26.1 新增：Q 截面专注统计 + 全局滚动位置守卫。</strong> 「节奏 → 专注」参考番茄钟 App 重排：今日 / 累计 / 连续 / 日均四张核心卡、一周专注纵览、本月热力图（‹ › 翻月，按每日目标 4 档着色）、专注时长分布（前 5 名 + 其他，分段条 + 明细）、24 小时时段分布（连续 3 小时高效时段）；全部只读，不改数据。所有界面重排或点按钮后保持当前滚动位置，不再跳回顶部（Q 操作台切倒计时 / 正计时只原地更新专注卡）。</div>
       <div class="callout"><strong>0.26.0 新增：专注宠物（替换专注森林）。</strong> Q 截面「节奏 → 专注」改为只读宠物卡（像素猫 / 自定义形象、等级徽章、今日目标进度、饱食 4 格、连续达标、里程碑计数、近 7 天小格），并恢复「最近专注」列表（最近 12 条）。Q 操作台把宠物条与专注计时合并为一张卡（喂食 / 装扮 / 里程碑 / 改名 / 设置 / 领养），喂饱后开心表情 + 冒 3 颗爱心；等级 Lv.1 奶猫 → Lv.5 猫宗师（按领养以来累计专注分钟），6 件装扮、10 个里程碑；今日工作台今日待专注卡显示宠物一行；设置 → Q-Section → 专注宠物可设每日目标（默认 60 分钟）、饿死宽限（默认 3 天）、每周猫罐头、形象；只出现在 Q 操作台、Q 截面和今日工作台，不做悬浮形象。</div>
@@ -240,7 +241,7 @@
       <section>
         <h2>版本和边界</h2>
         <ul>
-          <li>教程按 <strong>Q-Section 0.26.2</strong>、<strong>Desktop Pet 1.1.16</strong> 写；版本不同，以插件内「Q 截面 → 系统」显示的版本为准。</li>
+          <li>教程按 <strong>Q-Section 0.27.0</strong>、<strong>Desktop Pet 1.1.16</strong> 写；版本不同，以插件内「Q 截面 → 系统」显示的版本为准。</li>
           <li>Q-Section 目前是私人分发包，不在 Obsidian 社区插件目录里；安装和更新都是手动替换文件。</li>
           <li>插件不做自动更新。购买后加入更新名单，每个版本通过 QQ / 微信发分发包。</li>
           <li><code>data.json</code> 是你的插件设置，只保存在本地；笔记正文在你的库文件夹里，不会因为卸载插件消失。</li>
@@ -250,7 +251,7 @@
 
       <div class="guide-footer">
         <span>下一步：先看 <a href="guide/00-methodology.html">第 0 章 · 方法论</a>，或直接 <a href="guide/01-install.html">第 1 章 · 安装、更新与卸载</a>。</span>
-        <span>Q-Section 0.26.2 · Desktop Pet 1.1.16</span>
+        <span>Q-Section 0.27.0 · Desktop Pet 1.1.16</span>
       </div>
     </div>
   </main>
